@@ -1,3 +1,5 @@
+<!doctype html>
+<html lang="zh-CN">
 <title>暮光军团</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -642,7 +644,8 @@ body.no-dmg-numbers #fx-text { display: none !important; }
 /* 暮光军团 · P1c-1 layout (docs/UI.md). Tiers come from src/ui/layout.js as #app[data-tier]:
    wide ≥1600 · desk 1280–1599 · narrow 1024–1279 · phone (≤1023 or touch) · land (visible height ≤500).
    Sizes are CSS variables set there (--top-h, --intel-h, --res-h, --body-h, --battle-h, --items-w, --tabs-w,
-   --start-w, --item-cell). Nothing in this file puts a panel over the battlefield (#stage). */
+   --start-w, --item-cell). Nothing in this file puts a panel over the battlefield (#stage) — except the card popup at the
+   end (docs/tasks/ui-v3.md §二, 【用户已定·12-11】: the one exception). */
 
 /* ───────────────────────────── grid */
 #app.in-game { grid-template-rows: var(--top-h, 48px) var(--intel-h, 36px) minmax(0, 1fr) auto; grid-template-columns: 100%; }
@@ -2113,6 +2116,197 @@ html[data-lang="en"] .gr-card .gr-row { grid-template-columns: 2.6em auto 1fr; }
 .up-ab.n4 .gr-cards::-webkit-scrollbar { display: none; }
 .up-ab.n4 .gr-card { flex: 0 0 calc((100% - 16px) / 3); }
 .up-ab .ab-back .gr-more { height: 44px; min-width: 44px; padding: 0 12px; border-radius: 8px; margin-right: 0; font-size: 13px; }
+
+/* ═════════════════════════════ 掉卡弹窗 · 预览 A (docs/tasks/ui-v3.md §二, 【用户已定·12-11】) — the one panel allowed
+   over the battlefield: #pickpop sits in the battlefield's grid cell, a dim layer over #stage and the box in its middle;
+   the top bar and the dock are not dimmed (gold, income, population and 开战 stay in view, 11-08). Desktop sizes are the
+   1600×900 ones × --ps (pick.js scaleOf); text never under 12 px, mouse targets ≥ 24, touch ≥ 44. */
+#app .pickpop { grid-row: 3; grid-column: 1; position: relative; z-index: 15; min-width: 0; min-height: 0; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; }
+#app[data-tier="land"] .pickpop { grid-row: 2; grid-column: 1; }
+.kp-dim { position: absolute; inset: 0; background: rgba(8, 6, 12, 0.64); }
+#app.kp-on .foot-marks { display: none; }
+.kp-box { --ps: 1; position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 0;
+  width: calc(1120px * var(--ps)); max-width: calc(100% - 16px); max-height: calc(100% - 12px);
+  padding: 0 calc(24px * var(--ps)) calc(8px * var(--ps)); gap: calc(12px * var(--ps));
+  border-radius: calc(16px * var(--ps)); border: 2px solid var(--gold); color: var(--ink);
+  background: linear-gradient(180deg, #2c2218 0%, #1b150e 100%);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), 0 18px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 230, 170, 0.16); }
+.kp-box.nudge { animation: kpnudge 0.35s ease; }
+@keyframes kpnudge { 30% { transform: scale(1.012); box-shadow: 0 0 0 2px var(--gold-hi), 0 18px 60px rgba(0, 0, 0, 0.7); } }
+.kp-head { flex: none; display: flex; align-items: center; gap: calc(14px * var(--ps)); min-height: calc(60px * var(--ps)); min-width: 0;
+  margin: 0 calc(-24px * var(--ps)); padding: calc(8px * var(--ps)) calc(24px * var(--ps));
+  border-radius: calc(14px * var(--ps)) calc(14px * var(--ps)) 0 0; border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(66, 48, 26, 0.96), rgba(40, 30, 17, 0.92)); }
+.kp-face { flex: none; position: relative; width: max(36px, calc(52px * var(--ps))); height: max(36px, calc(52px * var(--ps)));
+  border-radius: 50%; border: 2px solid var(--gold); background: #1a1424; }
+.kp-face img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 12%; }
+.kp-face.boss { border-color: #ffd76a; box-shadow: 0 0 0 2px rgba(255, 215, 106, 0.35), 0 0 16px rgba(255, 190, 80, 0.6); }
+.kp-crown { position: absolute; left: 50%; top: -13px; transform: translateX(-50%); line-height: 0; color: #ffd76a; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.8)); }
+.kp-crown .ico { width: 24px; height: 20px; fill: #ffd76a; stroke: #6b4a10; stroke-width: 1.2; }
+.kp-tt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.kp-title { font-size: max(15px, calc(20px * var(--ps))); font-weight: 800; line-height: 1.25; color: #fff; white-space: nowrap; overflow: hidden; }
+.kp-time { font-size: max(12px, calc(14px * var(--ps))); font-weight: 700; line-height: 1.3; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kp-time[data-k="wait"] { color: var(--gold-hi); }
+.kp-time[data-k="tut"] { color: var(--good); }
+.kp-time[data-k="late"] { color: #ff8a76; }
+.kp-box.late .kp-head { box-shadow: inset 0 -2px 0 rgba(255, 110, 90, 0.7); }
+.kp-time.flash { animation: kpflash 0.45s ease 2; }
+@keyframes kpflash { 50% { color: #fff; text-shadow: 0 0 10px rgba(255, 220, 140, 0.95); } }
+.kp-btns { flex: none; display: flex; gap: calc(10px * var(--ps)); }
+.kp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: max(28px, calc(38px * var(--ps)));
+  padding: 0 max(10px, calc(16px * var(--ps))); border-radius: calc(10px * var(--ps)); border: 1px solid var(--line); cursor: pointer;
+  background: rgba(0, 0, 0, 0.35); color: var(--ink); font-size: max(13px, calc(15px * var(--ps))); font-weight: 700; white-space: nowrap; }
+.kp-btn:hover { border-color: var(--gold); color: #fff; }
+.kp-btn.warn { border-color: #ff9a86; background: rgba(140, 40, 25, 0.65); color: #fff; }
+.kp-btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+#app.touch .kp-btn { min-height: 44px; }
+#app.touch .kp-btns { gap: max(8px, calc(10px * var(--ps))); }
+.kp-cards { flex: 0 1 auto; min-height: 0; display: flex; justify-content: center; gap: calc(28px * var(--ps)); }
+.kp-foot { flex: none; min-height: calc(2.7em); display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 8px;
+  font-size: max(12px, calc(13px * var(--ps))); line-height: 1.35; color: var(--muted); }
+.kp-foot.exact { color: var(--ink); }
+/* the big card (cardface.js 'p'): medal · 新 · name · who · plain effect · note */
+.cf.cf-p { flex: 0 1 calc(316px * var(--ps)); min-width: 0; height: calc(284px * var(--ps)); display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: calc(6px * var(--ps)); padding: calc(16px * var(--ps)) calc(14px * var(--ps)) calc(12px * var(--ps)); border-width: 2px; border-radius: calc(14px * var(--ps));
+  background: linear-gradient(180deg, #30261a, #17110b); font-size: max(12px, calc(14px * var(--ps))); overflow: hidden; }
+.cf.cf-p:hover, .cf.cf-ps:hover { border-color: var(--gold-hi); box-shadow: 0 0 0 2px var(--gold), 0 0 18px rgba(255, 210, 110, 0.45); }
+.cf.cf-p:hover { transform: translateY(-2px); }
+.cf.kp-card.arm { border-color: #ff9a86; }
+.kp-box.wait .cf-p, .kp-box.wait .cf-ps { filter: grayscale(0.6) brightness(0.72); cursor: not-allowed; }
+.kp-box.wait .cf-p:hover, .kp-box.wait .cf-ps:hover { transform: none; box-shadow: none; border-color: rgba(232, 196, 110, 0.4); }
+.cf.kp-card.shake { animation: kpshake 0.4s ease; }
+@keyframes kpshake { 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+.pc-medal { position: relative; flex: none; display: grid; place-items: center; width: calc(72px * var(--ps)); height: calc(72px * var(--ps)); color: var(--gold-hi); }
+.pc-shape { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--gold); background: radial-gradient(circle at 50% 35%, rgba(255, 220, 150, 0.2), rgba(0, 0, 0, 0.4)); }
+.k-item .pc-shape { inset: 15%; border-radius: 6px; transform: rotate(45deg); }
+.k-gold .pc-shape { border-color: #ffd76a; }
+.pc-medal .ico { position: relative; width: calc(34px * var(--ps)); height: calc(34px * var(--ps)); }
+.pc-corner { position: absolute; top: calc(10px * var(--ps)); right: calc(10px * var(--ps)); z-index: 1; font-style: normal; font-size: 12px; font-weight: 800; line-height: 18px;
+  padding: 0 7px; border-radius: 9px; background: #2f7d4a; color: #eafff0; white-space: nowrap; }
+.pc-corner b { color: #fff; }
+.pc-name { flex: none; max-width: 100%; font-size: max(14px, calc(21px * var(--ps))); font-weight: 800; line-height: 1.2; color: #fff; }
+.pc-fit { flex: none; max-width: 100%; font-size: max(12px, calc(14px * var(--ps))); line-height: 1.3; color: var(--muted); }
+.pc-fit .pc-n { color: var(--good); font-weight: 700; }
+.pc-fit .pc-n.none { color: #ff9a86; }
+.cf-p .pc-fit:not(.nofor) .pc-for + .pc-n::before { content: ' · '; color: var(--muted); font-weight: 400; }
+.pc-arm { color: #fff; background: rgba(140, 40, 25, 0.65); padding: 0 6px; border-radius: 6px; font-weight: 700; }
+.pc-eff { flex: 1 1 auto; min-height: 0; align-self: stretch; overflow: hidden; margin-top: calc(2px * var(--ps)); padding-top: calc(8px * var(--ps)); border-top: 1px solid var(--line-2);
+  font-size: max(12px, calc(16px * var(--ps))); line-height: 1.4; color: var(--ink); word-break: normal; line-break: strict; overflow-wrap: anywhere; }
+.pc-eff b { color: var(--gold-hi); }
+.pc-note { flex: none; font-size: max(12px, calc(13px * var(--ps))); font-weight: 800; line-height: 1.3; color: #8fc8ff; }
+.k-item .pc-note { color: #ffd76a; }
+.k-gold .pc-note { color: var(--gold-hi); }
+/* 首领战利品: deep red, a gold banner, the portrait crowned (the header's red channel well above the elite's) */
+.kp-box.boss { border-color: #ffd76a; background: linear-gradient(180deg, #4d1713 0%, #280b0a 100%);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), 0 18px 60px rgba(0, 0, 0, 0.7), 0 0 44px rgba(255, 90, 60, 0.25); }
+.kp-box.boss .kp-head { background: linear-gradient(180deg, #932b21, #5e1913); border-bottom-color: rgba(255, 215, 106, 0.55); }
+.kp-box.boss .cf-p, .kp-box.boss .cf-ps { background: linear-gradient(180deg, #3d1814, #1d0a09); }
+.kp-banner { position: absolute; left: 50%; top: 0; z-index: 2; transform: translate(-50%, -50%); pointer-events: none; }
+.kp-banner span { display: block; padding: calc(4px * var(--ps)) calc(34px * var(--ps)); font-size: max(13px, calc(16px * var(--ps))); font-weight: 800; line-height: 1.35;
+  letter-spacing: 0.25em; text-indent: 0.25em; white-space: nowrap; color: #2a1406; background: linear-gradient(180deg, #ffeab0, #d6a248);
+  clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%); }
+.kp-box.boss.m-desk .kp-head { padding-top: calc(16px * var(--ps)); }
+/* phones and sideways phones: width = visible width − 16; tall cards (visible height ≥ 781), strips below; the bottom row
+   holds 跳过 · a hint · 稍后 (gold and population stay in the dock's resource row) */
+.kp-box.m-phone, .kp-box.m-land { width: calc(100% - 16px); max-width: 560px; padding: 0 8px 8px; gap: 8px; border-radius: 14px; }
+.m-phone .kp-head, .m-land .kp-head { min-height: 46px; margin: 0 -8px; padding: 4px 8px; gap: 8px; border-radius: 12px 12px 0 0; }
+.kp-box.boss.m-phone .kp-head, .kp-box.boss.m-land .kp-head { padding-top: 12px; }
+.m-phone .kp-face, .m-land .kp-face { width: 38px; height: 38px; }
+.m-phone .kp-crown, .m-land .kp-crown { top: -11px; }
+.m-phone .kp-crown .ico, .m-land .kp-crown .ico { width: 20px; height: 16px; }
+.m-phone .kp-title, .m-land .kp-title { font-size: 15px; }
+.m-phone .kp-time, .m-land .kp-time { font-size: 12px; }
+.m-phone .kp-reroll, .m-land .kp-reroll { flex: none; min-width: 52px; min-height: 44px; padding: 0 8px; font-size: 15px; border-radius: 10px; }
+.m-phone .kp-banner span, .m-land .kp-banner span { font-size: 13px; padding: 2px 24px; }
+.kp-row { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; }
+.kp-row .kp-btn { min-height: 44px; min-width: 96px; padding: 0 12px; font-size: 15px; border-radius: 10px; }
+.kp-hint { flex: 1 1 auto; min-width: 0; text-align: center; font-size: 12px; line-height: 1.25; color: var(--muted); }
+.kp-detail { position: absolute; left: 8px; right: 8px; top: 54px; bottom: 62px; z-index: 3; display: flex; align-items: center; justify-content: center; padding: 12px;
+  border-radius: 10px; border: 1px solid var(--gold); background: rgba(22, 16, 10, 0.97); font-size: 13px; line-height: 1.45; text-align: center; overflow: auto; }
+.m-phone.t-big .kp-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.m-phone.t-big .cf-p { height: 276px; padding: 10px 6px 8px; gap: 4px; border-radius: 12px; font-size: 12px; }
+.m-phone.t-big .pc-medal { width: 44px; height: 44px; }
+.m-phone.t-big .pc-medal .ico { width: 22px; height: 22px; }
+.m-phone.t-big .pc-corner { top: 6px; right: 6px; padding: 0 5px; }
+.m-phone.t-big .pc-name { font-size: 15px; }
+.m-phone.t-big .pc-fit { font-size: 12px; }
+.m-phone.t-big .pc-fit > span { display: block; }
+.m-phone.t-big .pc-fit .pc-n::before, .m-phone.t-big .cf-p .pc-fit:not(.nofor) .pc-for + .pc-n::before { content: none; }
+.m-phone.t-big .pc-eff { font-size: 13px; line-height: 1.35; padding-top: 6px; }
+.m-phone.t-big .pc-note { font-size: 12px; }
+.m-phone.t-big .pc-note > span { display: block; }
+/* a level-up corner (「Lv1→Lv2」) is wider than the room beside the medal on narrow cards: it goes under the name */
+.m-phone.t-big .cf-p > .pc-medal, .kp-box.small .cf-p > .pc-medal { order: 1; }
+.m-phone.t-big .cf-p > .pc-name, .kp-box.small .cf-p > .pc-name { order: 2; }
+.m-phone.t-big .cf-p > .pc-corner.lv, .kp-box.small .cf-p > .pc-corner.lv { order: 3; position: static; align-self: center; flex: none; }
+.m-phone.t-big .cf-p > .pc-fit, .kp-box.small .cf-p > .pc-fit { order: 4; }
+.m-phone.t-big .cf-p > .pc-eff, .kp-box.small .cf-p > .pc-eff { order: 5; }
+.m-phone.t-big .cf-p > .pc-note, .kp-box.small .cf-p > .pc-note { order: 6; }
+/* strips (cardface.js 'ps'): medal │ name + 「场上 n 名可装」 │ the effect │ the note at the right end */
+.kp-box.m-phone:not(.t-big) .kp-cards, .kp-box.m-land .kp-cards { flex-direction: column; gap: 8px; overflow-y: auto; }
+.cf.cf-ps { flex: none; flex-direction: row; align-items: center; gap: 8px; min-height: 60px; padding: 6px 10px 6px 8px; border-width: 2px; border-radius: 12px;
+  background: linear-gradient(180deg, #30261a, #17110b); text-align: left; }
+.cf-ps .pc-medal { width: 44px; height: 44px; }
+.cf-ps .pc-medal .ico { width: 22px; height: 22px; }
+.cf-ps .pc-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cf-ps .pc-l1 { display: flex; align-items: baseline; gap: 6px; min-width: 0; white-space: nowrap; overflow: hidden; }
+.cf-ps .pc-name { flex: 0 1 auto; min-width: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cf-ps .pc-corner { position: static; flex: none; align-self: center; }
+.cf-ps .pc-fit { flex: 0 1 auto; min-width: 0; font-size: 12px; white-space: nowrap; overflow: hidden; }
+.cf-ps .pc-for { display: none; }
+.cf-ps .pc-eff { flex: none; margin: 0; padding: 0; border: 0; font-size: 13px; line-height: 16px; max-height: 32px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.cf-ps .pc-note { flex: none; width: 74px; font-size: 12px; line-height: 15px; text-align: right; }
+.cf-ps .pc-note > span { display: block; }
+.m-phone.t-small .cf-ps, .m-land .cf-ps { min-height: 48px; padding: 4px 8px 4px 6px; }
+.m-phone.t-small .cf-ps .pc-medal, .m-land .cf-ps .pc-medal { width: 36px; height: 36px; }
+.m-phone.t-small .cf-ps .pc-medal .ico, .m-land .cf-ps .pc-medal .ico { width: 18px; height: 18px; }
+.m-phone.t-small .cf-ps .pc-eff, .m-land .cf-ps .pc-eff { max-height: 16px; -webkit-line-clamp: 1; }
+.m-phone.t-small .kp-cards, .m-land .kp-cards { gap: 6px; }
+.m-phone.t-small .kp-head, .m-land .kp-head { min-height: 44px; }
+.m-phone.t-small .kp-row, .m-land .kp-row { min-height: 44px; }
+.m-land .cf-ps { min-height: 52px; }
+/* the dock while the popup is up: the shop, tabs, item bar, 囊 and 撤销 fade and take no clicks (dock.js sets inert);
+   a reward card in hand: the tabs and the item bar the same, the content area works (the hold page, 装卡确认) */
+.dock[data-kp="popup"] .items, .dock[data-kp="popup"] .tabs, .dock[data-kp="popup"] .content, .dock[data-kp="popup"] .rb-undo, .dock[data-kp="popup"] .rb-bag,
+.dock[data-kp="hold"] .items, .dock[data-kp="hold"] .tabs, .dock[data-kp="hold"] .rb-undo, .dock[data-kp="hold"] .rb-bag { opacity: 0.36; filter: saturate(0.5); }
+/* the hold page (a reward card in hand): the card · what to do · 「‹ 放回」 */
+.kh { display: flex; align-items: center; gap: 16px; height: 100%; padding: 0 8px; }
+.kh .kh-card { flex: 0 1 380px; min-width: 0; height: 64px; cursor: default; }
+.kh .kh-card:hover { border-color: rgba(232, 196, 110, 0.4); }
+.kh-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.kh-txt b { font-size: 17px; font-weight: 800; line-height: 1.3; color: var(--gold-hi); }
+.kh-txt span { font-size: 13px; line-height: 1.3; color: var(--ink-2); }
+.kh .kh-back { flex: none; min-height: 36px; padding: 0 16px; font-size: 14px; }
+.kh.phone { flex-direction: column; align-items: stretch; gap: 8px; padding: 0; }
+.kh-head { display: flex; align-items: center; gap: 8px; height: 44px; flex: none; }
+.kh-tw { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; }
+.kh-title { font-size: 14px; font-weight: 800; line-height: 1.25; color: var(--gold-hi); }
+.kh.phone .kh-back { flex: none; min-height: 44px; }
+.kh.phone .kh-card { flex: none; height: auto; min-height: 56px; }
+.kh.phone .kh-card .cf-res { -webkit-line-clamp: 2; }
+/* 「稍后再选」 之后 (ui-v3 §二 4): the gold 「★ 奖励待选」 above 开战 (desktop, ≥ 104×56), the start button gold 「★ 先选奖励」
+   (phones); with a reward unchosen 开战 needs two presses — the first turns it amber 「再按开战 · 奖励换 +8 金」 */
+.dock[data-phase="build"] .startcol.has-pend { flex-direction: column; gap: 8px; padding-left: 6px; padding-right: 6px; }   /* 1280: 120 − 1 − 12 = 107 ≥ 104 */
+.start-pend { flex: none; height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 0 6px; border-radius: 12px; cursor: pointer;
+  color: #2a1a06; border: 1px solid #fff0bf; background: linear-gradient(180deg, #ffe29a 0%, #e8b955 50%, #b9842f 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 0 0 1px rgba(90, 55, 10, 0.6), 0 4px 14px rgba(232, 180, 80, 0.35); animation: pendglow 1.6s ease-in-out infinite; }
+#app[data-tier="desk"] .start-pend, #app[data-tier="narrow"] .start-pend { height: 56px; }
+.start-pend:hover { filter: brightness(1.08); }
+.sp-l1 { font-size: 16px; font-weight: 800; line-height: 1.25; white-space: nowrap; }
+.sp-l2 { font-size: 12px; font-weight: 700; line-height: 1.25; color: #4a3008; white-space: nowrap; }
+@keyframes pendglow { 50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 0 0 2px #fff1c4, 0 0 18px rgba(255, 215, 106, 0.85); } }
+.startcol.has-pend .start-big .sb-ico { display: none; }
+.start-big .sb-key { font-size: 12px; }   /* ui-v3 §二 7: no text under 12 px on the start button either (「空格」 was 11) */
+.start-big.arm { border-color: #ffd28a; background: linear-gradient(180deg, #b8781f 0%, #8a5212 60%, #5a3108 100%); animation: none; }
+.start-big.arm .sb-lbl { white-space: nowrap; max-width: 100%; overflow: hidden; }
+.start-big.arm .sb-key { font-size: 12px; font-weight: 700; color: #fff1c4; opacity: 1; white-space: nowrap; }
+#app .rb-start.pend { border-color: #fff0bf; color: #2a1a06; background: linear-gradient(180deg, #ffe29a, #c8963c); animation: pendglow 1.6s ease-in-out infinite; }
+#app .rb-start.pend .start-lbl { font-size: 13px; white-space: nowrap; }
+#app .rb-start.pend .start-time { color: #4a3008; font-weight: 700; }
+#app .rb-start.pend .start-time:empty { display: none; }
+#app .rb-start.arm { border-color: #ffd28a; background: linear-gradient(180deg, #b8781f, #5a3108); }
+#app .rb-start.arm .start-time { color: #fff1c4; font-weight: 700; white-space: nowrap; }
 
 </style>
 <script>
@@ -3615,9 +3809,15 @@ const { MAX_WAVES, MAX_OVERTIME_WAVES, OVERTIME_STEP } = __m[0];
 // the waves leak as often as they did in P1b (CARDS §11 ③0 acceptance).
 // Second card-off recalibration (after ③b's three creep rows, CARDS §11; tests/out/p1c3/c12-*): wave 13 ×1.40 (the
 // shades lost their death burst), wave 15 ×0.96 (the naga gained the vortex), wave 19 1.22 → 1.24.
+// 0.6 (aggro-v06.md §3 step 3, 12-10): after the 0.6 aggro rules (row alert, war3 targeting, the atHome fix, the AI's
+// front line) the regular waves leaked less; waves 7 1.29 → 1.48, 9 1.32 → 1.70, 11 1.94 → 2.16, 12 1.51 → 1.66,
+// 14 1.82 → 1.85, 16 1.01 → 1.15, 17 1.76 → 1.96, 18 1.05 → 1.10 and 20 0.69 → 0.65 bring waves 6–20 back within ±5
+// points of P1b's leak rates (card-off, normal AI, the share of games that leak in a wave, both races averaged — the
+// CARDS §11 ③0 line; tests/out/aggro-v06/retune-impl/s3-w*-compare.txt). Waves 1–5 now leak less and are kept (the
+// first matches only get easier); waves 21–23 follow §3 step 2 instead (OVERTIME_ADJ below, frozen).
  const WAVE_ADJ = [0,
-  0.60, 1.08, 1.63, 1.23, 1.23, 0.79, 1.29, 1.11, 1.32, 0.68,
-  1.94, 1.51, 2.19, 1.82, 0.51, 1.01, 1.76, 1.05, 1.24, 0.69];
+  0.60, 1.08, 1.63, 1.23, 1.23, 0.79, 1.48, 1.11, 1.70, 0.68,
+  2.16, 1.66, 2.19, 1.85, 0.51, 1.15, 1.96, 1.10, 1.24, 0.65];
 
 /** Smooth trend of WAVE_ADJ: a least-squares line over the 20 regular waves (single-wave spikes barely move it).
  *  The throne (kingScale) follows it, and later the camps / raids (GDD §6.1 note "平滑强度"). */
@@ -3745,10 +3945,23 @@ const OVERTIME_HOSTS = [
   { name: '暮光潮汐 · 箭雨', nameEn: 'Twilight Tide · Arrow Storm',
     groups: [{ creep: 'dusk_shade', count: 3 }, { creep: 'dusk_horsearcher', count: 3 }, { creep: 'dusk_pike', count: 3 }, { creep: 'dusk_guard', count: 3 }] },
 ];
- const OVERTIME_ADJ = (WAVE_ADJ[16] + WAVE_ADJ[17] + WAVE_ADJ[18] + WAVE_ADJ[19]) / 4 * 0.85;
+// 0.6 retune (aggro-v06.md §3 step 2, 12-10): × 1.4 on top. With the atHome fix (a parked Shade Assassin used to let
+// overtime creeps through) and the war3 rule the overtime barely hurt a throne: half the games were decided by the damage
+// taken, 4.5 % were draws. With × 1.4 and the final RACE_ADJ (800 games, cards on): mean throne damage per match 3352
+// (P1c fh-k 2913, but the median is 2562 against fh-k's 1576), decided by the damage taken 14.2 % (+ 0.1 % draws), the
+// sends' share of all throne damage 26.2 % (GDD §10: 25–35 %); 21 → 22 +25 % and the softer wave 23 (OVERTIME_WAVE_ADJ)
+// are unchanged (tests/out/aggro-v06/retune-impl/s2-ot*.json, r4-final-*.json). Re-measured after step 3 (m = 1.2 / 1.3 /
+// 1.4 against the fh-k distribution).
+// Frozen (0.6 retune §3 step 3, 12-10): it used to follow WAVE_ADJ[16..19], which step 3 retunes for their own leak rates;
+// the overtime creeps keep their step-2 strength = the mean of WAVE_ADJ[16..19] before step 3 (1.01, 1.76, 1.05, 1.24) ×
+// 0.85 × 1.4 = 1.50535 (the same double as that expression). Only the creeps: the throne's HP and its altar follow
+// kingScale (the ADJ_FIT line through all of WAVE_ADJ, held at its wave-20 value in overtime), so step 3 still moves them.
+ const OVERTIME_ADJ = 1.50535;
 /** P1c-3 ③0: per-wave multipliers on OVERTIME_ADJ for waves 21, 22, 23. 21 and 22 share one factor (matched to P1b's leak
  *  rates; the CONTRACT's +25 % from one Twilight Tide wave to the next stays); 23 — the last 暮光潮汐 — is softened on purpose
- *  (brief §3, user 11-26 「Soften last wave」) so the sends' share of all throne damage moves toward GDD §10's 25–35 %. */
+ *  (brief §3, user 11-26 「Soften last wave」) so the sends' share of all throne damage moves toward GDD §10's 25–35 %.
+ *  0.6: OVERTIME_ADJ × 1.4 on top, and waves 21 / 22 are no longer matched to P1b's leak rates (most of P1b's overtime
+ *  leaks came from the atHome bug); the overtime is held to the §3 step-2 targets instead. */
 // Second card-off recalibration (after ③b's three creep rows): 21 / 22 0.852 → 0.866, wave 23 0.531 → 0.51 (≈ ×0.48 of
 // its matched strength; tests/out/p1c3/c12-*). Redone under the 11-27 tie-break (equal HP % → less damage taken wins):
 // wave 23 → 0.40 (≈ ×0.38; wave 22 × ≈0.58) so the sends keep ≥ 25 % of all throne damage (tests/out/p1c3/t6-*, f-*).
@@ -3830,12 +4043,16 @@ __m[9] = await (async () => {
 // The throne's barracks 兵营 (GDD §5): hire mercenaries 雇佣兵 during the build phase and send them 派兵 / 出兵 to the
 // opponent's main lane. Nine mercenaries shared by every race: attack type (pierce / impact / magic) × tier (1–3).
 // Rules: unlock wave, price, permanent income per send, slot cost (1/2/3) under a per-wave slot cap, cancel for a full
-// refund before the battle. Sends walk the opponent's lane behind the first batch, hit only the throne (arrival), give
-// their sender vision (fog, GDD §9) while they are there. No population, not summons, no race factor (RACE_ADJ).
+// refund before the battle. Sends walk the opponent's lane behind the first batch, head for the throne (arrival) and
+// on the way fight the nearest fighters like creeps (war3 rule, 0.6 · 12-10); at the 75 s rush the ones on the lane
+// arrive, the ones still in the portal queue are dropped. They give their sender vision (fog, GDD §9) while they are
+// there. No population, not summons, no race factor (RACE_ADJ).
 // Stats are fixed (they do not grow with the wave). Starting point: the v1 mercenary of the same price; then tuned on
 // AI-vs-AI matches toward GDD §10 (sends ≈ 25–35% of the throne damage) — a merc has to walk through a whole defence
 // that just beat the wave, so the tiers carry HP ×2 / ×4 / ×8 and damage ×1.5 / ×2 / ×2.5 of that starting point
-// (docs/tasks/P1b-changelog.md). Tier 1–2 are mostly an income investment; tier 3 breaks through.
+// (docs/tasks/P1b-changelog.md). 0.6: a further damage × 0.6 on top of those tier multipliers, rounded, HP unchanged —
+// mercenaries now fight on the way (the starting point of the 0.6 retune, aggro-v06.md §3 step 0). Tier 1–2 are mostly
+// an income investment; tier 3 breaks through.
 // Armour follows the wild family (SKILLS §9): raiders light, trolls medium, ruins heavy, bog arcane.
 
 /** Slot cap per wave: none before wave 3; 4 from wave 3, then 6 / 8 / 10 from waves 6 / 11 / 16 (GDD §5 名额). */
@@ -3874,55 +4091,55 @@ __m[9] = await (async () => {
  const MERCS = {
   merc_cutthroat: {
     id: 'merc_cutthroat', tier: 1, family: 'raiders', name: '哥布林刀手', nameEn: 'Goblin Cutthroat', short: '刀手', shortEn: 'Cutthroat',
-    hp: 520, dmg: 16, atkInterval: 1.0, range: 0.6, speed: 1.0, radius: 0.32, attackType: 'pierce', armorType: 'light',
+    hp: 520, dmg: 10, atkInterval: 1.0, range: 0.6, speed: 1.0, radius: 0.32, attackType: 'pierce', armorType: 'light',
     abilities: [{ type: 'fast', speedMult: 1.25 }],
     desc: '掠夺团的快刀手，跑得快。', descEn: 'A quick raider blade that outruns the pack.',
   },
   merc_burrower: {
     id: 'merc_burrower', tier: 1, family: 'raiders', name: '地鼠', nameEn: 'Burrower', short: '地鼠', shortEn: 'Burrower',
-    hp: 600, dmg: 16, atkInterval: 1.1, range: 0.6, speed: 1.0, radius: 0.33, attackType: 'impact', armorType: 'light',
+    hp: 600, dmg: 10, atkInterval: 1.1, range: 0.6, speed: 1.0, radius: 0.33, attackType: 'impact', armorType: 'light',
     abilities: [],
     desc: '扛着矿镐的掠夺团地鼠，皮实。', descEn: 'A raider sapper with a pick: hard to put down.',
   },
   merc_bog_goblin: {
     id: 'merc_bog_goblin', tier: 1, family: 'bog', name: '腐沼哥布林', nameEn: 'Bog Goblin', short: '腐沼哥布林', shortEn: 'Bog Goblin',
-    hp: 440, dmg: 21, atkInterval: 1.3, range: 3.0, speed: 1.0, radius: 0.32, attackType: 'magic', armorType: 'arcane', projectile: 'nature',
+    hp: 440, dmg: 13, atkInterval: 1.3, range: 3.0, speed: 1.0, radius: 0.32, attackType: 'magic', armorType: 'arcane', projectile: 'nature',
     abilities: [],
     desc: '远程喷吐腐沼毒液。', descEn: 'Spits bog venom from range.',
   },
   merc_arbalist: {
     id: 'merc_arbalist', tier: 2, family: 'ruins', name: '石弩卫', nameEn: 'Stone Arbalist', short: '石弩卫', shortEn: 'Arbalist',
-    hp: 2880, dmg: 50, atkInterval: 1.5, range: 3.5, speed: 0.95, radius: 0.42, attackType: 'pierce', armorType: 'heavy', projectile: 'bolt',
+    hp: 2880, dmg: 30, atkInterval: 1.5, range: 3.5, speed: 0.95, radius: 0.42, attackType: 'pierce', armorType: 'heavy', projectile: 'bolt',
     abilities: [],
     desc: '遗迹守卫的石化弩手，重甲。', descEn: 'A petrified crossbow warden in heavy stone.',
   },
   merc_hill_troll: {
     id: 'merc_hill_troll', tier: 2, family: 'trolls', name: '山巨魔', nameEn: 'Hill Troll', short: '山巨魔', shortEn: 'Hill Troll',
-    hp: 3920, dmg: 42, atkInterval: 1.3, range: 0.8, speed: 0.95, radius: 0.48, attackType: 'impact', armorType: 'medium',
+    hp: 3920, dmg: 25, atkInterval: 1.3, range: 0.8, speed: 0.95, radius: 0.48, attackType: 'impact', armorType: 'medium',
     abilities: [],
     desc: '被裂隙震醒的山巨魔，见什么砸什么。', descEn: 'A hill troll woken by the rift; it smashes whatever it meets.',
   },
   merc_stone_mage: {
     id: 'merc_stone_mage', tier: 2, family: 'ruins', name: '石法师', nameEn: 'Stone Mage', short: '石法师', shortEn: 'Stone Mage',
-    hp: 2560, dmg: 54, atkInterval: 1.6, range: 3.5, speed: 0.95, radius: 0.36, attackType: 'magic', armorType: 'heavy', projectile: 'frost',
+    hp: 2560, dmg: 32, atkInterval: 1.6, range: 3.5, speed: 0.95, radius: 0.36, attackType: 'magic', armorType: 'heavy', projectile: 'frost',
     abilities: [],
     desc: '远古魔网的石化法师，远程施法。', descEn: 'A petrified mage of the old weave; casts from range.',
   },
   merc_frenzy_troll: {
     id: 'merc_frenzy_troll', tier: 3, family: 'trolls', name: '狂巨魔', nameEn: 'Frenzied Troll', short: '狂巨魔', shortEn: 'Frenzied Troll',
-    hp: 15200, dmg: 85, atkInterval: 1.1, range: 0.8, speed: 1.0, radius: 0.52, attackType: 'pierce', armorType: 'medium',
+    hp: 15200, dmg: 51, atkInterval: 1.1, range: 0.8, speed: 1.0, radius: 0.52, attackType: 'pierce', armorType: 'medium',
     abilities: [{ type: 'enrage', after: 15, atkSpeedMult: 1.2, skill: 'P13' }],   // P13 久战狂暴 Lv1
     desc: '久战狂暴（P13）：交战 15 秒后攻速 +20%。', descEn: 'Battle frenzy (P13): +20% attack speed after 15 s of battle.',
   },
   merc_bog_troll: {
     id: 'merc_bog_troll', tier: 3, family: 'bog', name: '腐沼巨魔', nameEn: 'Bog Troll', short: '腐沼巨魔', shortEn: 'Bog Troll',
-    hp: 14000, dmg: 90, atkInterval: 1.3, range: 0.8, speed: 0.95, radius: 0.52, attackType: 'impact', armorType: 'arcane',
+    hp: 14000, dmg: 54, atkInterval: 1.3, range: 0.8, speed: 0.95, radius: 0.52, attackType: 'impact', armorType: 'arcane',
     abilities: [{ type: 'split', self: true, count: 2, pct: 0.3, life: 6, skill: 'S07' }],   // S07 分裂 Lv1
     desc: '分裂（S07）：阵亡时分裂出 2 个幼体，各为原来的 30%，存在 6 秒；幼体不计抵达。', descEn: 'Split (S07): on death splits into 2 younglings at 30% each for 6 s; younglings do not count as arrivals.',
   },
   merc_bog_shaman: {
     id: 'merc_bog_shaman', tier: 3, family: 'bog', name: '腐沼萨满', nameEn: 'Bog Shaman', short: '腐沼萨满', shortEn: 'Bog Shaman',
-    hp: 10400, dmg: 100, atkInterval: 1.5, range: 3.5, speed: 0.95, radius: 0.4, attackType: 'magic', armorType: 'arcane', projectile: 'nature',
+    hp: 10400, dmg: 60, atkInterval: 1.5, range: 3.5, speed: 0.95, radius: 0.4, attackType: 'magic', armorType: 'arcane', projectile: 'nature',
     abilities: [{ type: 'curse', status: 'corrode', physMult: 1.05, dur: 5, skill: 'C08' }],   // C08 腐蚀 Lv1 (+5%, 1 stack)
     desc: '腐蚀（C08）：被击中的单位受物理伤害 +5%，5 秒，不叠加。', descEn: 'Corrode (C08): the struck unit takes +5% physical damage for 5 s (does not stack).',
   },
@@ -4227,8 +4444,9 @@ const GROWS = Math.ceil(LANE_LEN / GRID) + 1;
     aura: { dmgMult: 1, atkSpeedMult: 1, dmgTakenMult: 1, speedMult: 1 },
     m: { dmg: 1, atk: 1, taken: 1, phys: 1, spd: 1, life: 0, stunned: false },
     periodic: [], dotAcc: 0, regenAcc: 0, blinkCd: 0, waitT: 0, atHome: o.kind === 'fighter',
-    slotX: o.x, spawnRow: o.spawnRow ?? 0,
+    slotX: o.x, spawnRow: o.spawnRow ?? -1,   // formation row out of the portal (battle.js queueRows); −1 = none (splits, summons)
     summoner: o.summoner ?? null,
+    bornT: lane && lane.battleTime != null ? lane.battleTime : 0,   // battle second it appeared (soft rush, battle.js)
   };
   // periodic abilities get their own timers
   for (const a of st.abilities) {
@@ -4638,7 +4856,14 @@ __m[16] = await (async () => {
   // P1c-3: ③0 hp 1.45 → 1.55, second recalibration hp → 1.6, dmg 1.34 → 1.42 (routes, the softened last wave); redone under
   // the 11-27 tie-break (equal HP % → less throne damage taken wins — it favours the elves, whose sends hurt the orcs
   // mid-match): dmg 1.42 → 1.28 (tests/out/p1c3/t*-ef.json, hold-out f-*)
-  elf: { hp: 1.6, dmg: 1.28 },
+  // 0.6 (aggro-v06.md §3, 12-10): after the atHome fix (a Shade Assassin parked on the portal was what cost the elves the
+  // overtime) and the war3 targeting the elves won 79 % at 1.6 / 1.28 (measured before the AI's front-line fix §3 1a,
+  // overtime still × 1.0); retuned after 1a and overtime × 1.4 (§3 step 2).
+  // hp and dmg retuned together at P1a's ratio 1.35 : 1.32 (the factor makes up for the elves' low hp per
+  // gold; sticky targeting already focuses their front row, so not hp alone): 1.20 / 1.17 → 33.1 %, 1.24 / 1.21 → 43.6 %,
+  // 1.28 / 1.25 → 54.7 % (400 games each, seeds 40001); 1.26 / 1.23 → 50.6 % (47.1–54.0, 800 games on fresh seeds 50001;
+  // tests/out/aggro-v06/retune-impl/r4-*.json)
+  elf: { hp: 1.26, dmg: 1.23 },
   orc: { hp: 1, dmg: 1 },
 };
 /** Picking "random" race at the menu grants this much extra start gold (GDD §7). */
@@ -4668,7 +4893,9 @@ function raceAdjust(s, faction) {
 }
 
 const MELEE_AGGRO = 2.6, MELEE_LEASH = 3.2, RANGED_LEASH = 1.2;
-const CREEP_AGGRO = 2.2;
+// Creeps and mercenaries (with their splits, summons and younglings) see the whole lane and take the nearest fighter
+// (0.6 · user 12-09 / 12-11 "attack the nearest enemy", aggro-v3): 99 like summons, no aggro radius any more.
+const ATK_AGGRO = 99;
 
 function cloneAbilities(list) {
   return (list || []).map((a) => {
@@ -4823,7 +5050,7 @@ function mergeMods(m, add) {
     bounty: c.bounty * (wave ? wave.bountyMult : 1),
   };
   finishCommon(s);
-  s.aggro = s.ranged ? s.range + 0.5 : CREEP_AGGRO;
+  s.aggro = ATK_AGGRO;
   s.leash = 99;
   return s;
 }
@@ -4840,7 +5067,7 @@ function mergeMods(m, add) {
     bounty: m.cost * SEND_RULES.killBounty,
   };
   finishCommon(s);
-  s.aggro = s.ranged ? s.range + 0.5 : CREEP_AGGRO;
+  s.aggro = ATK_AGGRO;
   s.leash = 99;
   return s;
 }
@@ -6002,9 +6229,12 @@ function enemyNear(lane, e, r) {
 for (const f of __late[19] || []) f();
 // ── src/sim/battle.js
 __m[20] = await (async () => {
-// Lane battle: spawn (portal formation rows), movement (no pushing: side-step or queue), targeting with
-// limited aggro + leash, attacks / projectiles, leaks into the throne courtyard (the throne's altar strikes them),
-// soft & hard rush. The throne building is the lane's `king` entity.
+// Lane battle: spawn (portal formation rows), movement (no pushing: side-step or queue), targeting (war3 rule, 0.6:
+// the nearest enemy; equally near → the current target, then the one in front; creeps and mercenaries see the whole
+// lane, fighters keep aggro + leash), attacks / projectiles, leaks into the throne courtyard (the throne's altar
+// strikes them), soft & hard rush (at 75 s the mercenaries on the lane arrive, the ones still in the portal queue are
+// dropped).
+// The throne building is the lane's `king` entity.
 const { LEAK_Y, KING_X, KING_Y, SPAWN_Y, SPAWN_X0, SPAWN_X1, SOFT_RUSH_T, HARD_RUSH_T, SOFT_RUSH_SPEEDUP, CHAIN_BUDGET_PER_TICK, CORPSE_TIME, KING_FURY_T, BATTLE_CAP_T, cellCenter, LANE_W } = __m[0];
 const { KING_BASE } = __m[10];
 const { SEND_RULES } = __m[9];
@@ -6017,6 +6247,11 @@ const R1 = (v) => Math.round(v * 10) / 10;
 const SIDE_ANGLES = [0, 0.61, -0.61, 1.22, -1.22];
 const FIGHTER_MIN_Y = 1.5, FIGHTER_MAX_Y = LEAK_Y - 0.4;
 const THREAT_LEASH = 1.6;   // extra leash when answering an attacker that is hitting us or a neighbour
+// War3 targeting (0.6 · user 12-10, aggro-v06.md §2.2): every unit that picks its own target takes the nearest enemy
+// (acquire's scores, unchanged). Candidates scoring within TIE_EPS of the best count as equally near: the current
+// target stays if its score is within that bound (it need not be a candidate: a chased target may be out of aggro),
+// else the equally near one most in front (frontScore), then the lower id. Half a cell (12-10 prototype run).
+ const TIE_EPS = 0.5;
 const ARC_KINDS = { spear: 1, rock: 1, bomb: 1, goblin: 1, axe: 1 };
 const PROJ_SPEED = { arrow: 12, bolt: 14, spear: 9, holy: 9, nature: 9, shadow: 9, fire: 9, frost: 9, rock: 8, bomb: 7, goblin: 7, axe: 9 };
 
@@ -6153,7 +6388,8 @@ function spawnFromQueue(W, lane, q, x, y, leaked) {
 }
 
 /**
- * A mercenary reached the opponent's throne (crossed the leak line, or the 75 s rush): each slot takes
+ * A mercenary reached the opponent's throne (crossed the leak line, or alive on the lane at the 75 s rush; one still
+ * in the portal queue then is dropped as noArrive, hardRush): each slot takes
  * SEND_RULES.arrivePct of the defending throne's max HP, the sender earns price × arriveBounty, and the merc leaves
  * the field (it does not stay to fight the altar). Younglings of a split (S07) never count: they just fade.
  */
@@ -6433,10 +6669,9 @@ function validTarget(lane, e, t) {
     if (t.kind === 'king') return false;
     const tt = hasStatus(e, 'taunted');
     if (tt && tt.by === t.id) return true;
-    // a mercenary heads for the throne: it keeps fighting only what stands right in its way
-    if (e.kind === 'merc') return dist(e, t) - t.radius <= e.st.range + e.radius + 0.35;
-    if (lane.battleTime > SOFT_RUSH_T && t.y < e.y - 0.3) return false;
-    return dist(e, t) - t.radius <= e.st.aggro * 1.6 + e.st.range;
+    // creeps and mercenaries alike: a target is kept wherever it goes (they see the whole lane), except that after
+    // the soft rush an attacker out before 45 s never turns back (one born after 45 s still may)
+    return !(lane.battleTime > SOFT_RUSH_T && e.bornT <= SOFT_RUSH_T && t.y < e.y - 0.3);
   }
   if (!canHit(e, t)) return false;
   if (e.kind === 'summon') return true;
@@ -6444,7 +6679,8 @@ function validTarget(lane, e, t) {
   return dh <= e.st.leash + e.st.range + THREAT_LEASH;
 }
 
-/** An attacker hitting this fighter (or a fighter right next to it) is a threat worth answering. */
+/** An attacker hitting this fighter (or a fighter right next to it) is a threat worth answering. Fighters keep this
+ *  rule in 0.6 (only attackers' targeting changed): they hold their cell and help a neighbour within 1.6. */
 function isThreat(e, o) {
   const t = o.target;
   if (!t || t.side !== e.side) return false;
@@ -6452,7 +6688,46 @@ function isThreat(e, o) {
   return dist2xy(t.x, t.y, e.x, e.y) <= 1.6 * 1.6;
 }
 
-function acquire(W, lane, e) {
+// one pick's candidates and their scores (scratch: acquire is not re-entrant)
+const candO = [], candS = [];
+
+/** War3 tie-break b2 (aggro-v06.md §2.2): the cosine between e's front and the direction to o. f = +1 for attackers
+ *  (they face the throne, +y), −1 for fighters (they face the portal). */
+function frontScore(e, o, f) {
+  return ((o.y - e.y) * f) / Math.max(dist(e, o), 1e-6);
+}
+
+/** A fighter's score for an attacker at edge distance d: lower is better (preferStatus −3, hunter vs huntable −2.5). */
+function defScore(o, d, pref, hunt) {
+  if (pref && hasStatus(o, pref.status)) d -= 3;
+  if (hunt && (o.st._pre || pre(o.st)).huntable) d -= 2.5;
+  return d;
+}
+
+/** War3 pick over candO / candS (§2.2 b): equally near = score ≤ the best score + TIE_EPS. b1 the current target (act
+ *  passes it only while still valid) stays if its score by the same formula (curS) is within that bound; b2 else the
+ *  equally near candidate most in front; b3 then the lower id. No candidate → null (the caller's fallbacks apply).
+ *  The comparisons are fixed (§2.2 b5: lim first, one pass in lane.entities order, 1e-9): the prototype and this code
+ *  agree game by game — change them only with a game-by-game comparison. lane.entities is in increasing id order, so
+ *  "the lower id" is the one met first; at that point in the loop fs − bf > −1e-9 means |fs − bf| < 1e-9. */
+function pickWar3(e, cur, curS, f) {
+  const n = candO.length;
+  if (!n) return null;
+  let sMin = Infinity;
+  for (let i = 0; i < n; i++) if (candS[i] < sMin) sMin = candS[i];
+  const lim = sMin + TIE_EPS;
+  if (cur && curS <= lim) return cur;
+  let best = null, bf = 0;
+  for (let i = 0; i < n; i++) {
+    if (candS[i] > lim) continue;
+    const o = candO[i], fs = frontScore(e, o, f);
+    if (!best || fs - bf >= 1e-9 || (fs - bf > -1e-9 && o.id < best.id)) { best = o; bf = fs; }
+  }
+  return best;
+}
+
+/** The target e picks now (war3 rule). cur: e's current target while still valid (validTarget), else null. */
+function acquire(W, lane, e, cur) {
   if (e.side === 'atk') {
     if (e.leaked) return lane.king && lane.king.alive ? lane.king : null;
     const tt = hasStatus(e, 'taunted');
@@ -6460,20 +6735,20 @@ function acquire(W, lane, e) {
       const by = lane.byId.get(tt.by);
       if (by && by.alive) return by;
     }
-    // mercenaries (兵营, GDD §5) walk for the opponent's throne: they do not seek fights, they attack the fighter that
-    // blocks their way (side-stepping first, like every unit)
-    if (e.kind === 'merc') {
-      const b = e.blocker;
-      return b && b.alive && b.side === 'def' && b.kind !== 'king' && b.kind !== 'wall' ? b : null;
-    }
-    const rush = lane.battleTime > SOFT_RUSH_T;
-    let best = null, bd = e.st.aggro;
+    // creeps and mercenaries alike (兵营 GDD §5: a mercenary heads for the throne but engages fighters on the way)
+    // soft rush: from 45 s an attacker that was out before then ignores fighters behind it (splits, summons and late
+    // queue born after 45 s still take the nearest fighter, so nothing walks past a living fighter untouched)
+    const rush = lane.battleTime > SOFT_RUSH_T && e.bornT <= SOFT_RUSH_T;
+    const aggro = e.st.aggro;   // 99: the whole lane (stats.js ATK_AGGRO)
+    candO.length = 0; candS.length = 0;
     for (const o of lane.entities) {
       if (!o.alive || o.side !== 'def' || o.kind === 'king' || o.downedT > 0) continue;
       if (rush && o.y < e.y - 0.3) continue;
       const d = dist(e, o) - o.radius;
-      if (d < bd) { bd = d; best = o; }
+      if (d < aggro) { candO.push(o); candS.push(d); }
     }
+    let best = pickWar3(e, cur, cur ? dist(e, cur) - cur.radius : 0, 1);
+    // no fighter in aggro: the one blocking the way (side-stepping failed), however far its centre
     if (!best && e.blocker && e.blocker.alive && e.blocker.side === 'def' && e.blocker.kind !== 'king') best = e.blocker;
     return best;
   }
@@ -6482,7 +6757,7 @@ function acquire(W, lane, e) {
   const aggro = summon ? 99 : st.aggro;
   const pref = st.abilities.find((a) => a.type === 'preferStatus');
   const hunt = (st._pre || pre(st)).hunter;
-  let best = null, bs = Infinity;
+  candO.length = 0; candS.length = 0;
   for (const o of lane.entities) {
     if (!o.alive || o.side !== 'atk' || o.leaked) continue;
     if (e.avoidT > 0 && o.id === e.avoidId) continue;
@@ -6496,12 +6771,9 @@ function acquire(W, lane, e) {
       const dh = Math.sqrt(dist2xy(e.homeX, e.homeY, o.x, o.y)) - o.radius;
       if (dh > st.leash + st.range + (threat ? THREAT_LEASH : 0)) continue;
     }
-    let s = d;
-    if (pref && hasStatus(o, pref.status)) s -= 3;
-    if (hunt && (o.st._pre || pre(o.st)).huntable) s -= 2.5;
-    if (s < bs) { bs = s; best = o; }
+    candO.push(o); candS.push(defScore(o, d, pref, hunt));
   }
-  return best;
+  return pickWar3(e, cur, cur ? defScore(cur, dist(e, cur) - cur.radius, pref, hunt) : 0, -1);
 }
 
 // ---------------------------------------------------------------- attacks
@@ -6704,7 +6976,7 @@ function act(W, lane, e, dt) {
   if (t && !validTarget(lane, e, t)) { t = null; lost = true; }
   e.retarget -= dt;
   if (lost || e.retarget <= 0) {
-    const nt = acquire(W, lane, e);
+    const nt = acquire(W, lane, e, lost ? null : t);
     if (nt) t = nt;
     e.retarget = t ? 0.45 + (e.id % 5) * 0.03 : 0.2 + (e.id % 4) * 0.025;
   }
@@ -6731,7 +7003,10 @@ function act(W, lane, e, dt) {
   }
   if (e.waitT > 0) { e.waitT -= dt; e.blockT += dt; return; }
   if (e.side === 'def') {
-    if (e.atHome) return;
+    // atHome is trusted only while the fighter really stands on its home point (moveToward stops at 0.05 from it):
+    // a blink / dash / execute chain / revive moves a fighter without clearing the flag, and a fighter left parked
+    // on the portal spot used to hold the spawn queue until the 75 s hard rush (0.6 · item 1, aggro-v06.md §2.0)
+    if (e.atHome && Math.abs(e.x - e.homeX) + Math.abs(e.y - e.homeY) < 0.1) return;
     const r = moveToward(W, lane, e, e.homeX, e.homeY, 0.05, dt);
     if (r === 'arrived') { e.anim = 'idle'; e.facing = Math.PI; e.atHome = true; }
     return;
@@ -6775,7 +7050,10 @@ function hardRush(W, lane) {
   for (const q of lane.spawnQueue) {
     const spot = findFreeSpot(lane, q.x, LEAK_Y + 0.9, q.st.radius, 2.4);
     const e = spawnFromQueue(W, lane, q, spot.x, spot.y, false);
-    if (e.kind === 'merc') { arriveSend(W, lane, e); continue; }
+    // a mercenary that never got out of the portal does not arrive: dropped with no throne damage, no bounty and no
+    // arrival (the 4% regen stays); it still counts as sent in (12-10, aggro-v06.md §2.2 c: under the war3 rule the
+    // mercenaries out first fight at the portal and hold the rest in the queue)
+    if (e.kind === 'merc') { e.noArrive = true; arriveSend(W, lane, e); continue; }
     leakEntity(W, lane, e);
     ids.push(e.id);
   }
@@ -6872,7 +7150,7 @@ function hardRush(W, lane) {
   }
 }
 
-;return { "createLane": createLane, "newLaneStats": newLaneStats, "ensureKing": ensureKing, "startLaneBattle": startLaneBattle, "arriveSend": arriveSend, "leakEntity": leakEntity, "stepLane": stepLane, "laneDone": laneDone, "clearLane": clearLane };
+;return { "TIE_EPS": TIE_EPS, "createLane": createLane, "newLaneStats": newLaneStats, "ensureKing": ensureKing, "startLaneBattle": startLaneBattle, "arriveSend": arriveSend, "leakEntity": leakEntity, "stepLane": stepLane, "laneDone": laneDone, "clearLane": clearLane };
 })();
 // ── src/sim/combos.js
 __m[21] = await (async () => {
@@ -6919,7 +7197,8 @@ __m[22] = await (async () => {
 // throne's barracks (sends: income now, pressure on the opponent's throne).
 // Difficulties differ in decision quality:
 //   easy   — no counter-picking, clustered placement, leaves gold unspent.
-//   normal — counter-picks the next wave's armor, spreads the front line, fuses, upgrades efficiently, evolves.
+//   normal — counter-picks the next wave's armor, spreads the front line (no 4 open columns in a row, 0.6), fuses,
+//            upgrades efficiently, evolves.
 //   hard   — the normal playbook with far less decision noise. Documented handicap: +20% wave income
 //            (ECONOMY.hardIncomeBonus, applied in match.js).
 // The match calls think(match, p, moment) at build start ('start'), mid-build ('mid') and late build ('late').
@@ -6993,6 +7272,42 @@ let OVERRIDES = null;
     if (match.state.phase !== 'build') return;
     if (moment === 'start') { takeCards(match, p); hireSends(match, p); }
     buildDefense(match, p);
+    if (P.placement !== 'cluster') balanceFront(match, p);
+  }
+
+  // 0.6 (aggro-v06.md §3 1a, 12-10): keep the front rows from leaving 4 columns in a row without a melee fighter. The
+  // greedy spread (chooseCell) puts the first front fighter in the centre, so a second one always leaves 4 open columns
+  // on one side (the orc's wave 1: troll col 4 + raider col 1); this moves front fighters (free in the build phase)
+  // while one move shortens the longest open run — the move that shortens it most, then the shortest move.
+  // Added for the row alert (3 cells: an open side of 4 columns was walked past). Since 12-11 creeps and mercenaries see
+  // the whole lane (aggro-v06.md §2.3), so an open side no longer leaks, but a wave piles onto the nearest fighters and
+  // an even front still pays. Kept after the 12-11 retune's step 1a (800 games, cards on, same seeds, without → with:
+  // the orc's leaks −13.5 %, wave 14 leaked games 43 % → 17 %; the elf's about even; elf win rate 54.0 → 53.1 %).
+  function balanceFront(match, p) {
+    const pl = match.state.players[p];
+    for (let guard = 0; guard < 4; guard++) {
+      const front = pl.board.filter((b) => b.row <= 3 && isFrontline(resolveForm(b.unitId, b.level, b.legendary, b.route || null)));
+      if (front.length < 2) return;
+      const openRun = (colOf) => {
+        const has = new Set(front.map(colOf));
+        let run = 0, worst = 0;
+        for (let c = 0; c < BUILD_COLS; c++) { if (has.has(c)) run = 0; else worst = Math.max(worst, ++run); }
+        return worst;
+      };
+      const now = openRun((b) => b.col);
+      if (now < 4) return;
+      const occ = new Set(pl.board.map((b) => b.col * 100 + b.row));
+      let best = null;
+      for (const b of front) {
+        for (let c = 0; c < BUILD_COLS; c++) {
+          if (c === b.col || occ.has(c * 100 + b.row)) continue;
+          const run = openRun((x) => (x === b ? c : x.col)), d = Math.abs(c - b.col);
+          if (run >= now) continue;
+          if (!best || run < best.run || (run === best.run && (d < best.d || (d === best.d && b.uid < best.uid)))) best = { uid: b.uid, col: c, row: b.row, run, d };
+        }
+      }
+      if (!best || !match.command(p, { type: 'move', uid: best.uid, col: best.col, row: best.row }).ok) return;
+    }
   }
 
   // ---------------------------------------------------------- cards (CARDS §8)
@@ -28570,7 +28885,7 @@ const STR = {
   pickGuide2: ['点确认装上', 'Tap Equip'],
   pickGuide2Mouse: ['点确认装上', 'Click Equip'],
   slotCanTake: ['可装 {n} ›', '{n} ready ›'],
-  slotCanTakeTip: ['选卡页有 {n} 张可装 ›', '{n} card(s) in «Cards» fit here ›'],
+  slotCanTakeTip: ['奖励里有 {n} 张可装 ›', '{n} reward card(s) fit here ›'],
   cardOfferMsg: ['击败{who}：「选卡」里有一次三选一', 'Beat {who}: a three-choice waits in «Cards»'],
   cardOfferFirst: ['击败{who}，第一次三选一！选一张装给兵（倒计时等你选完）', 'Beat {who}: your first three-choice! Pick one for a fighter (the countdown waits)'],
   rerollNone: ['本局的 2 次重抽已用完', 'Both rerolls of this match are used'],
@@ -28588,6 +28903,49 @@ const STR = {
   fusePickConfirmTiny: ['合成 · −{lose}', 'Fuse · −{lose}'],
   fusePickConfirmCount: ['合成 · 失去 {n} 张', 'Fuse · −{n} cards'],   // P1c-3 终审 D-T1-BLIND probe: when two lines still do not fit
   pickWhat: ['{name} → {what}', '{name} → {what}'],
+  // ── 掉卡弹窗 · 预览 A (docs/tasks/ui-v3.md §二, 【用户已定·12-11】): the three-choice pops up over the dimmed field
+  kpHead: ['击败 {who} · 选 1 张', 'Defeated {who} · pick 1'],
+  kpHeadShort: ['击败 {who} · 选 1 张', '{who} · pick 1'],
+  kpPendHead: ['待装：{card}（撤销退回）', 'To equip: {card} (undone)'],
+  kpBossBanner: ['首领战利品', 'Boss loot'],
+  kpLeft: ['剩 {t}', '{t} left'],
+  kpWait: ['结算中 · {s} 秒后可选', 'Wave result · pick in {s} s'],
+  kpAuto: ['{s} 秒后自动跳过 · +{n} 金', 'Auto-skip in {s} s · +{n} gold'],
+  kpTut: ['第一次选卡 · 倒计时等你选完', 'First pick · the countdown waits'],
+  kpMore: ['还有 {n} 次', '{n} more'],
+  kpReroll: ['⇄ 重抽 {n}', '⇄ Reroll {n}'],
+  kpRerollShort: ['⇄ {n}', '⇄ {n}'],
+  kpSkip: ['跳过 +{n} 金', 'Skip +{n} gold'],
+  kpSkipArm: ['再按确认跳过', 'Press again to skip'],
+  kpLater: ['稍后再选', 'Later'],
+  kpFoot: ['点卡 → 点发光的兵 → 确认装上 · 1–3 选卡 · R 重抽 · X 跳过 · Esc 稍后 · 悬停看精确数值', 'Card → a glowing fighter → Equip · 1–3 pick · R reroll · X skip · Esc later · hover for exact numbers'],
+  kpFootTouch: ['点卡 → 点发光的兵 → 确认装上 · 长按看精确数值', 'Tap a card → a glowing fighter → Equip · hold for exact numbers'],
+  kpHintTouch: ['长按看数值', 'Hold for details'],
+  kpExact: ['{name}：{text}', '{name}: {text}'],
+  kpFitFor: ['给{fit}', 'For {fit}'],
+  kpFitN: ['场上 {n} 名可装', '{n} can take it'],
+  kpFitNone: ['场上还没有能装的兵', 'none on the field yet'],
+  kpNoteSkill: ['技能 · 卖兵时失去', 'Skill · lost when sold'],
+  kpNoteItem: ['道具 · 卖兵后留下', 'Item · kept when sold'],
+  kpNoteGold: ['金币 · 按两下拿', 'Gold · press twice'],
+  kpGoldArm: ['再按一次拿金', 'Press again for the gold'],
+  kpNoCarrier: ['场上没有能装这张卡的兵', 'No fighter on the field can take this card'],
+  kpHoldMsg: ['点发光的兵装上 · 右键或 Esc 放回', 'Click a glowing fighter · right-click or Esc puts it back'],
+  kpHoldHead: ['点一个发光的兵，把{card}装上', 'Click a glowing fighter to give it {card}'],
+  kpHoldHeadTouch: ['点一个发光的兵，把{card}装上', 'Tap a glowing fighter to give it {card}'],
+  kpHoldShort: ['点发光的兵装上', 'Tap a glowing fighter'],
+  kpHoldSub: ['右键或 Esc 放回，回到选卡', 'Right-click or Esc puts it back'],
+  kpHoldSubTouch: ['「‹ 放回」回到选卡', '«‹ Put back» to choose again'],
+  kpPutBack: ['‹ 放回', '‹ Put back'],
+  kpPend: ['★ 奖励待选', '★ Reward'],
+  kpPendSub: ['点开选卡', 'waiting'],
+  kpPendN: ['共 {n} 次', '{n} waiting'],
+  kpPendPhone: ['★ 先选奖励', '★ Reward'],
+  kpPendPhoneSub: ['', 'first'],
+  kpStartArm: ['再按开战', 'Confirm'],
+  kpStartArmSub: ['奖励换 +{n} 金', 'for +{n} gold'],
+  kpStartArmPhone: ['再按开战', 'Again'],
+  kpStartArmPhoneSub: ['奖励换 +{n}', 'reward +{n}'],
   'cam.lane': ['镜头：单路', 'Camera: lane'],
   'cam.home': ['镜头：本方全域', 'Camera: my whole side'],
   'cam.both': ['镜头：双方总览', 'Camera: both sides'],
@@ -28629,10 +28987,10 @@ const STR = {
   inspectHint: ['点 × 或按 Esc 返回商店', 'Press × or Esc to go back to the shop'],
   undo: ['撤销', 'Undo'],
   // P1c-3 发布前 R-3: the undo takes back the newest step — a recruit or a skill-card equip
-  undoTip: ['撤销上一步：招兵全额退钱，装上的技能卡回到「选卡」（Ctrl+Z）', 'Undo the last step: a recruit is refunded in full, a skill card goes back to Cards (Ctrl+Z)'],
+  undoTip: ['撤销上一步：招兵全额退钱，装上的技能卡回到「奖励待选」（Ctrl+Z）', 'Undo the last step: a recruit is refunded in full, a skill card goes back to your rewards (Ctrl+Z)'],
   undone: ['撤销招募 · +{n}', 'Recruit undone · +{n}'],
-  undoneCard: ['撤销装卡 · {card} 回到「选卡」', 'Equip undone · {card} is back in Cards'],   // P1c-3 发布前 R-1
-  undoneCardAnon: ['撤销装卡 · 卡回到「选卡」', 'Equip undone · the card is back in Cards'],
+  undoneCard: ['撤销装卡 · {card} 回到「奖励待选」', 'Equip undone · {card} is back in your rewards'],   // P1c-3 发布前 R-1
+  undoneCardAnon: ['撤销装卡 · 卡回到「奖励待选」', 'Equip undone · the card is back in your rewards'],
   nothingToUndo: ['本回合没有可撤销的招兵或装卡', 'Nothing to undo this phase'],
   shelfBattle: ['交战中 · 下个备战阶段再招募', 'Battle — recruit in the next build phase'],
   shelfResult: ['本波结束 · 马上进入备战', 'Wave over — build phase is next'],
@@ -29155,29 +29513,29 @@ const STR = {
 const HELP = {
   zh: [
     ['目标', '暮生者一波波从路线顶部的裂隙涌出。漏过防线的怪会攻击你的王座（王座的圣坛会迎战）；谁的王座先倒下，谁就输。20 波后是最多 3 波的「暮光潮汐」，之后王座血量高的一方获胜；血量相同时，整局承伤少的一方获胜（中途回血不抵扣）。'],
-    ['备战', '每波开战前有 30 秒备战（第一波 45 秒）。点兵种卡，再连点格子招募（或把卡拖到格子上），放下时才扣钱；Ctrl+Z 从最近一步往回撤本回合的招兵（全额退还）和装上的技能卡（卡回到「选卡」页）。兵种卡写着这次招募会带来什么。点自己的兵，底栏换成它的信息：右侧只列现在能做的升级（A 或 B）、合成、进化，先点一下看效果再确认，旁边是出售；拖动可换位，拖到底栏可出售。'],
-    ['交战', '战士自动迎战，漏怪只伤你自己的王座。点一名战士：脚下出现标记，底栏显示它的技能和冷却。按「开战」可提前开始，速度 1×/2×/3× 随时切换。'],
+    ['备战', '每波开战前有 30 秒备战（第一波 45 秒）。点兵种卡，再连点格子招募（或把卡拖到格子上），放下时才扣钱；Ctrl+Z 从最近一步往回撤本回合的招兵（全额退还）和装上的技能卡（卡回到「奖励待选」）。兵种卡写着这次招募会带来什么。点自己的兵，底栏换成它的信息：右侧只列现在能做的升级（A 或 B）、合成、进化，先点一下看效果再确认，旁边是出售；拖动可换位，拖到底栏可出售。'],
+    ['交战', '战士自动迎战，漏怪只伤你自己的王座。双方都先打最近的敌人；差不到半格时，先接着打正在打的，再打正前方的。怪和雇佣兵会直奔离它最近的兵，不会从空着的一边绕过去。点一名战士：脚下出现标记，底栏显示它的技能和冷却。按「开战」可提前开始，速度 1×/2×/3× 随时切换。'],
     ['经济', '只有金币：开局 250，每波基础收入 35+4×(波数−1)，每派 1 名雇佣兵再永久加收入，在自己路线上击杀还有赏金。金币用来招兵、升级、合成、进化、派兵和扩营。'],
     ['克制', '箭克轻甲（×1.4）、法克重甲（×1.4）、锤克灵甲（×1.4）。备战时顶部情报提示下一波的弱点，点弱点会高亮商店里对应的兵；交战时只显示当前波剩余的敌人。'],
     ['组合', '同种 3 个激活「集结」；3 个同种、同路线（都没升级，或都升了同一条）的兵合成「传说」；场上满足隐藏条件还能解锁「彩蛋进化」。'],
-    ['兵营', '点王座（或 T、底栏「兵营」）打开王座面板：雇佣兵按攻击类型 × 等级排成 3×3，第 3 波起可派兵。派出的兵跟在怪潮后面去对手路线，永久涨收入；越过对手漏怪线就扣它的王座，你得赏金。开战前可撤单全额退。本波没有敌方雇佣兵抵达，王座结算时回 4%。'],
+    ['兵营', '点王座（或 T、底栏「兵营」）打开王座面板：雇佣兵按攻击类型 × 等级排成 3×3，第 3 波起可派兵。派出的兵跟在怪潮后面去对手路线，路上和怪一样打最近的兵，永久涨收入；越过对手漏怪线就扣它的王座，你得赏金。开战前可撤单全额退。本波没有敌方雇佣兵抵达，王座结算时回 4%。'],
     ['迷雾与视角', '对手那边是迷雾，只有你的雇佣兵在对手路上时看得到它们周围；之后保留「最近所见」。Tab 看对手 / Esc 或「返回我方」回来 · Q 切换镜头（单路 / 本方全域 / 双方总览）· E 跟随派兵 · Z 跳到最新告警 · 按住 B 看记分板。'],
     ['人口', '起始 12，「强化」里扩营 4 次各 +4。1–2 阶兵占 1，3–5 阶占 2，6–7 阶占 3，传说 ×2；人口满了要先扩营。'],
-    ['卡牌', '精英（第 2、7、12、16 波）、扒手（第 3、8 波）和第 5、10、15 波的首领在它那一波被打死，下个备战期给一次三选一（每局最多 9 次）：在「选卡」页点一张卡，再点发光的兵、确认装上。每个兵 2 个技能卡槽、1 个道具槽，同一张技能卡再装给同一个兵会升一级。不要可以按两下跳过换金币，每局 2 次重抽；开战时还没选的自动换成金币。卖兵时技能卡消失，道具回到道具栏。'],
-    ['快捷键', '1–7 拿兵牌 · 兵营页 1–9 派兵 · 选卡页 1–3 选卡、R 重抽、按两下 X 跳过 · 空格 开战 · Ctrl+Z 撤销招兵或装上的技能卡 · Tab 看对手 · Esc 返回 · T 王座面板 · Q 镜头 · E 跟随派兵 · Z 告警 · 按住 B 记分板 · U 预览成长（← / → 换一项）、Enter 确认 · S 出售 · P 暂停 · +/− 速度'],
+    ['卡牌', '精英（第 2、7、12、16 波）、扒手（第 3、8 波）和第 5、10、15 波的首领在它那一波被打死，结算时弹出一次三选一（每局最多 9 次），在屏幕正中：点一张卡，再点发光的兵、确认装上；倒计时照走，按「稍后再选」收起后，点开战键旁的「★ 奖励待选」（手机：金色开战键）再打开。每个兵 2 个技能卡槽、1 个道具槽，同一张技能卡再装给同一个兵会升一级。不要可以按两下跳过换金币，每局 2 次重抽；开战时还没选的自动换成金币。卖兵时技能卡消失，道具回到道具栏。'],
+    ['快捷键', '1–7 拿兵牌 · 兵营页 1–9 派兵 · 选卡弹窗 1–3 选卡、R 重抽、按两下 X 跳过、Esc 稍后再选 · 空格 开战 · Ctrl+Z 撤销招兵或装上的技能卡 · Tab 看对手 · Esc 返回 · T 王座面板 · Q 镜头 · E 跟随派兵 · Z 告警 · 按住 B 记分板 · U 预览成长（← / → 换一项）、Enter 确认 · S 出售 · P 暂停 · +/− 速度'],
   ],
   en: [
     ['Goal', 'The Duskborn pour out of the rift at the top of your lane. Anything that slips past your line attacks your throne (its altar strikes back); whoever loses their throne first loses the match. After wave 20 come at most 3 Twilight Tide waves; then the higher throne HP wins; if equal, the throne that took less damage over the whole match wins (healing does not count).'],
-    ['Build', 'Each wave starts with 30 s of building (45 s before wave 1). Click a fighter card, then click cells to recruit (or drag the card onto a cell) — you pay when it lands; Ctrl+Z takes back this phase’s recruits (full refund) and skill-card equips (the card goes back to Cards), newest first. Each card says what that recruit changes. Click one of your fighters and the bottom panel shows it: the right side lists only what you can do now (route A or B, fuse, evolve) — click one to preview, then confirm; Sell is next to it. Drag fighters to swap, or onto the dock to sell.'],
-    ['Battle', 'Fighters engage on their own; leaks only hurt your own throne. Click a fighter: it is marked at its feet and the bottom bar shows its skills and cooldowns. Press Fight! to start early; switch speed 1×/2×/3× any time.'],
+    ['Build', 'Each wave starts with 30 s of building (45 s before wave 1). Click a fighter card, then click cells to recruit (or drag the card onto a cell) — you pay when it lands; Ctrl+Z takes back this phase’s recruits (full refund) and skill-card equips (the card goes back to your rewards), newest first. Each card says what that recruit changes. Click one of your fighters and the bottom panel shows it: the right side lists only what you can do now (route A or B, fuse, evolve) — click one to preview, then confirm; Sell is next to it. Drag fighters to swap, or onto the dock to sell.'],
+    ['Battle', 'Fighters engage on their own; leaks only hurt your own throne. Everyone attacks the nearest enemy; within half a cell, it keeps its current target, then takes the one ahead. Creeps and mercenaries go for the nearest fighter anywhere on the lane; they no longer slip past an open side. Click a fighter: it is marked at its feet and the bottom bar shows its skills and cooldowns. Press Fight! to start early; switch speed 1×/2×/3× any time.'],
     ['Economy', 'Gold is the only currency: 250 to start, a base 35 + 4 × (wave − 1) per wave plus what your sends add for good, and bounty for kills in your lane. Spend it on fighters, upgrades, fusions, evolutions, sends and expansions.'],
     ['Counters', 'Pierce beats light (×1.4), magic beats heavy (×1.4), impact beats arcane (×1.4). In the build phase the intel strip shows the next wave’s weakness — click it to highlight the matching shop units; in battle it only shows the enemies left in the current wave.'],
     ['Combos', 'Three of a kind trigger a Rally; three of a kind on the same route (none upgraded, or all on the same one) fuse into a Legend; meeting hidden conditions on the field unlocks an Evolution.'],
-    ['Barracks', 'Click your throne (or T, or the Barracks tab) for the throne panel: mercenaries in a 3 × 3 grid of attack type × tier, sendable from wave 3. Sends walk the enemy lane behind the wave and raise your income for good; crossing their leak line hurts their throne and pays you a bounty. Cancel for a full refund before the battle. If no enemy mercenary gets through in a wave, your throne recovers 4%.'],
+    ['Barracks', 'Click your throne (or T, or the Barracks tab) for the throne panel: mercenaries in a 3 × 3 grid of attack type × tier, sendable from wave 3. Sends walk the enemy lane behind the wave, fighting the nearest fighters on the way, like creeps, and raise your income for good; crossing their leak line hurts their throne and pays you a bounty. Cancel for a full refund before the battle. If no enemy mercenary gets through in a wave, your throne recovers 4%.'],
     ['Fog and view', 'The enemy side is mist: you see around your mercenaries while they walk their lane, then a “last seen” picture. Tab enemy lane / Esc or “Back to my side” · Q camera (lane / my side / both) · E follow your sends · Z latest alert · hold B scoreboard.'],
     ['Population', '12 to start; Expand (Upgrades tab) 4 times for +4 each. Tiers 1–2 take 1, 3–5 take 2, 6–7 take 3, legends × 2; when it is full, expand first.'],
-    ['Cards', 'Elites (waves 2, 7, 12, 16), pickpockets (waves 3, 8) and the wave 5 / 10 / 15 bosses beaten in their wave give a pick of three in the next build phase (9 a match at most): on the Cards tab click a card, then a glowing fighter, and confirm. Each fighter has 2 skill-card slots and 1 item slot; the same skill card on the same fighter levels it up. Skip (two clicks) for gold, or reroll (2 a match); an offer still open when the battle starts turns into gold. Selling a fighter loses its skill cards; its item goes back to the bag.'],
-    ['Hotkeys', '1–7 fighter cards · Barracks page: 1–9 sends · Cards page: 1–3 pick, R reroll, X twice to skip · Space fight · Ctrl+Z undo a recruit or skill-card equip · Tab enemy lane · Esc back · T throne panel · Q camera · E follow sends · Z alert · hold B scoreboard · U preview growth (← / → next), Enter confirm · S sell · P pause · +/− speed'],
+    ['Cards', 'Elites (waves 2, 7, 12, 16), pickpockets (waves 3, 8) and the wave 5 / 10 / 15 bosses beaten in their wave give a pick of three that pops up in the middle of the screen when the wave ends (9 a match at most): click a card, then a glowing fighter, and confirm. The countdown keeps running; «Later» puts it away until you press «★ Reward» by the Fight button (phones: the gold Fight button). Each fighter has 2 skill-card slots and 1 item slot; the same skill card on the same fighter levels it up. Skip (two clicks) for gold, or reroll (2 a match); an offer still open when the battle starts turns into gold. Selling a fighter loses its skill cards; its item goes back to the bag.'],
+    ['Hotkeys', '1–7 fighter cards · Barracks page: 1–9 sends · card popup: 1–3 pick, R reroll, X twice to skip, Esc later · Space fight · Ctrl+Z undo a recruit or skill-card equip · Tab enemy lane · Esc back · T throne panel · Q camera · E follow sends · Z alert · hold B scoreboard · U preview growth (← / → next), Enter confirm · S sell · P pause · +/− speed'],
   ],
 };
 
@@ -29841,6 +30199,45 @@ const ANY = { fit: '任意兵', fitEn: 'any fighter' }, MELEE = { fit: '近战',
   carrion: '毒 **5%** 攻击/秒，爆 **5%**，连锁 **{0}**',
 };
 
+/** 掉卡弹窗 (docs/tasks/ui-v3.md §二 2「白话效果，不写公式（公式放到悬停）」): what each card does in plain words —
+ *  [zh, en, zh short, en short]; the short ones go where the long one does not fit (phone strips, small cards). Same
+ *  {0} {1} / **bold** rules as `text`; the exact sentence (`text`) is the second layer (hover / long press). */
+ const EASY = {
+  poison_blade: ['普攻让目标**中毒**，4 秒内持续掉血，最多叠 **{1}** 层', 'Hits **poison** the target: it keeps losing HP for 4 s, up to **{1}** stacks', '普攻中毒 4 秒，最多叠 **{1}** 层', 'Hits poison for 4 s, up to **{1}** stacks'],
+  split: ['阵亡时分出 **2** 个小分身，各有 **{0}%** 属性，存在 6 秒', 'On death it splits into **2** small copies with **{0}%** of its stats for 6 s', '阵亡时分出 **2** 个分身', 'Splits into **2** on death'],
+  thorns: ['被近战攻击时，把 **{0}%** 伤害反弹给攻击者', 'Melee attackers take back **{0}%** of the damage they deal', '反弹 **{0}%** 近战伤害', 'Reflects **{0}%** melee damage'],
+  stomp: ['每 8 秒践踏身边的敌人：造成伤害并晕住 **{0}** 秒', 'Every 8 s it stomps nearby foes: damage and a **{0}** s stun', '每 8 秒践踏，晕 **{0}** 秒', 'Stomps every 8 s: **{0}** s stun'],
+  plunder: ['每次击杀 **+{1}** 金，每波最多 **{0}** 金', '**+{1}** gold for each kill, up to **{0}** a wave', '击杀 **+{1}** 金，每波最多 **{0}** 金', '**+{1}** gold a kill, max **{0}** a wave'],
+  frenzy: ['交战 15 秒后，攻速 **+{0}%**', 'After 15 s of battle: attack speed **+{0}%**', '交战 15 秒后攻速 **+{0}%**', 'After 15 s: attack speed **+{0}%**'],
+  dark_mend: ['每 3 秒治疗身边伤得最重的友军 **{0}%** 生命', 'Every 3 s heals the most hurt ally nearby for **{0}%** HP', '每 3 秒治疗友军 **{0}%** 生命', 'Heals an ally **{0}%** every 3 s'],
+  charge: ['每波第一击造成 **{0}** 倍伤害，并晕住目标 **{1}** 秒', 'The first hit of each wave deals **{0}×** damage and stuns for **{1}** s', '每波首击 **{0}** 倍伤害，晕 **{1}** 秒', 'First hit **{0}×**, **{1}** s stun'],
+  corrode: ['普攻让目标 5 秒内多受 **{0}%** 物理伤害', 'Hits make the target take **{0}%** more physical damage for 5 s', '目标多受 **{0}%** 物理伤害', 'Target takes **+{0}%** physical'],
+  carrion: ['普攻让目标中毒；中毒的敌人死时**爆炸**并传毒，最多连锁 **{0}** 次', 'Hits poison; a poisoned foe **bursts** on death and spreads it, up to **{0}** link(s)', '毒死的敌人爆炸传毒，连锁 **{0}** 次', 'Poisoned foes burst, chain **{0}**'],
+  horn: ['每 12 秒吹响号角：全路友军伤害 **+4%**，持续 5 秒', 'Every 12 s a horn call: allies in the lane deal **+4%** for 5 s', '每 12 秒全路伤害 **+4%**', 'Every 12 s: lane **+4%** damage'],
+  vortex: ['每 15 秒放出漩涡：3 格内的敌人减速 **50%**，再受重击并晕 1 秒', 'Every 15 s a vortex: foes within 3 cells are slowed **50%**, then hit hard and stunned for 1 s', '每 15 秒漩涡：减速 **50%** 再晕', 'Every 15 s: **50%** slow, then a stun'],
+  whetstone: ['基础攻击 **+7%**', 'Base attack **+7%**', '基础攻击 **+7%**', 'Base attack **+7%**'],
+  hide_cloak: ['受到的物理伤害 **−15%**', 'Takes **15%** less physical damage', '物理伤害 **−15%**', '**−15%** physical damage'],
+  hawkeye: ['射程 **+0.5** 格', 'Range **+0.5** cell', '射程 **+0.5** 格', 'Range **+0.5** cell'],
+  gale_boots: ['移速 **+30%**；开战后 5 秒内攻速 **+25%**', 'Move speed **+30%**; attack speed **+25%** for the first 5 s', '移速 **+30%**，开场攻速 **+25%**', 'Speed **+30%**, a fast first 5 s'],
+  powder_keg: ['阵亡时**爆炸**，炸伤 1.5 格内的敌人（**20%** 最大生命）', 'Explodes on death, hurting foes within 1.5 cells (**20%** of its max HP)', '阵亡时爆炸，炸伤周围', 'Explodes on death'],
+  warden_core: ['每波开始时获得护盾（**30%** 最大生命）', 'Starts each wave with a shield of **30%** max HP', '开波护盾 **30%** 生命', 'Wave start: **30%** HP shield'],
+  vamp_fang: ['普攻吸血：回复伤害的 **12%**', 'Hits heal it for **12%** of the damage', '普攻吸血 **12%**', 'Hits heal **12%**'],
+  rift_shard: ['击杀时尸体**爆炸**，波及 1.2 格内的敌人', 'Each kill makes the body **burst**, hitting foes within 1.2 cells', '击杀时尸体爆炸', 'Kills make the body burst'],
+  troll_heart: ['生命 **+15%**，每秒回复 **0.6%** 生命', 'HP **+15%**, regenerates **0.6%** HP a second', '生命 **+15%**，持续回血', 'HP **+15%**, regenerates'],
+  dusk_banner: ['身边 2 格内的友军伤害 **+4%**', 'Allies within 2 cells deal **+4%** damage', '2 格内友军伤害 **+4%**', 'Allies nearby **+4%** damage'],
+  revive_charm: ['每波 1 次：倒地 2 秒后以 **40%** 生命复活', 'Once a wave: back up after 2 s with **40%** HP', '每波复活 1 次（**40%** 生命）', 'Revives once a wave, **40%** HP'],
+  tide_orb: ['每第 4 次普攻放出潮涌：伤害并减速周围敌人 **30%**', 'Every 4th hit releases a tide: damages nearby foes and slows them **30%**', '每 4 次普攻放潮涌，减速 **30%**', 'Every 4th hit: a slowing tide'],
+  gold: ['直接拿 **+{gold}** 金（这一档的卡你的兵都用不上）', 'Take **+{gold}** gold (no card of this rarity fits your fighters)', '直接拿 **+{gold}** 金', 'Take **+{gold}** gold'],
+};
+/** Who a card is for, in the popup's words (「给会普攻的兵」): the carrier rule without 「死亡触发」 (the count of the fighters
+ *  that can take it already follows CARDS §5). */
+ function fitWords(id) {
+  const c = CARD_INFO[id];
+  const f = c ? `${c.fit} ${c.fitEn}` : '';
+  const k = /近战|melee/.test(f) ? 'melee' : /远程|ranged/.test(f) ? 'ranged' : /普攻|basic/.test(f) ? 'hits' : 'any';
+  return isZh() ? { melee: '近战兵', ranged: '远程兵', hits: '会普攻的兵', any: '任意兵' }[k] : { melee: 'melee fighters', ranged: 'ranged fighters', hits: 'basic attackers', any: 'any fighter' }[k];
+}
+
 /** Short names for the round battle cells (review D11-BATTLE): the full name only where it fits (≤4 characters / one
  *  short English word). */
 const CELL = {
@@ -29896,6 +30293,9 @@ const CELL = {
     short: bold(SHORT[ref.id] ? SHORT[ref.id][zh ? 0 : 1] : (zh ? c.text : c.textEn)),
     tiny: bold(zh ? (TINY_ZH[ref.id] || (SHORT[ref.id] ? SHORT[ref.id][0] : c.text)) : (TINY_EN[ref.id] || (SHORT[ref.id] ? SHORT[ref.id][1] : c.textEn))),
     plain: fill(zh ? c.text : c.textEn).replace(/\*\*/g, ''),
+    // the popup's plain sentence and its short form (docs/tasks/ui-v3.md §二 2); the exact one (`text`) is the hover
+    easy: EASY[ref.id] ? bold(EASY[ref.id][zh ? 0 : 1]) : bold(zh ? c.text : c.textEn),
+    easyShort: EASY[ref.id] ? bold(EASY[ref.id][zh ? 2 : 3]) : bold(SHORT[ref.id] ? SHORT[ref.id][zh ? 0 : 1] : (zh ? c.text : c.textEn)),
     from: org ? (zh ? org.name : org.nameEn) : (zh ? c.from : c.fromEn),
     note: c.kind === 'skill' ? t('noteSkill') : c.kind === 'gold' ? '' : t('noteItem'),
   };
@@ -29909,7 +30309,7 @@ const CELL = {
   const cmd = (c, anchor) => ctx.actions.command(c, anchor);
   const fromOf = (o) => {
     const c = o.from && o.from.creep && CREEPS[o.from.creep];
-    return c ? { name: c.name, nameEn: c.nameEn, kind: o.from.kind } : { name: t('cardFromTest'), nameEn: t('cardFromTest'), kind: (o.from && o.from.kind) || 'elite' };
+    return c ? { name: c.name, nameEn: c.nameEn, kind: o.from.kind, creep: o.from.creep } : { name: t('cardFromTest'), nameEn: t('cardFromTest'), kind: (o.from && o.from.kind) || 'elite' };
   };
   const api = {
     /** The three-choice flow (UI §4.6): null, or { idx (card in the offer), step 1 = carriers glow, step 2 = confirm
@@ -29920,8 +30320,12 @@ const CELL = {
       const f = F();
       if (f) return f.offer ? f.offer : null;
       const p = me(), o = p && p.offers[0];
-      return o ? { from: fromOf(o), cards: o.cards.map((c) => ({ ...c })), rerolls: p.rerolls, skipGold: o.skipGold, pending: !!o.pending, real: true } : null;
+      // (the popup also needs the offer's number, the opening's first-pick flag and whether it can be rerolled)
+      return o ? { no: o.no, from: fromOf(o), cards: o.cards.map((c) => ({ ...c })), rerolls: p.rerolls, skipGold: o.skipGold, pending: !!o.pending,
+        tutorial: !!o.tutorial, drop: !!o.drop, real: true } : null;
     },
+    /** The skip gold of every offer still open (what starting the battle now turns them into). */
+    skipTotal() { const f = F(); if (f) return f.offer ? f.offer.skipGold || 0 : 0; const p = me(); return p ? p.offers.reduce((a, o) => a + (o.skipGold || 0), 0) : 0; },
     bar() {
       const f = F();
       if (f) return f.items || [];
@@ -30040,7 +30444,7 @@ const CELL = {
   return api;
 }
 
-;return { "CARD_INFO": CARD_INFO, "SHORT": SHORT, "TINY_EN": TINY_EN, "TINY_ZH": TINY_ZH, "STEADY_IDS": STEADY_IDS, "steadyValue": steadyValue, "statShown": statShown, "previewStats": previewStats, "cardView": cardView, "createCards": createCards };
+;return { "CARD_INFO": CARD_INFO, "SHORT": SHORT, "TINY_EN": TINY_EN, "TINY_ZH": TINY_ZH, "EASY": EASY, "fitWords": fitWords, "STEADY_IDS": STEADY_IDS, "steadyValue": steadyValue, "statShown": statShown, "previewStats": previewStats, "cardView": cardView, "createCards": createCards };
 })();
 // ── src/ui/hud.js
 __m[76] = await (async () => {
@@ -30525,8 +30929,9 @@ __m[77] = await (async () => {
 //   type    written out: 「穿刺 · 轻甲 · 突击」 / 「装到：近战」 / 「任意兵」
 //   result  what buying / picking it gets you (user 11-25): 「+3 收入/波」 「再招 1 名 → 三名都能弹射」
 //   note    底注: 「随兵 · 卖兵即失」 / 「选定不能改」 (vertical cards only; strips move it to the second layer)
-// Two layouts: 'v' (vertical card: shop, three-choice, A/B) and 'h' (strip: barracks cells, slots, battle cells,
-// phone three-choice). Returns HTML; callers own the click handling (data-* attributes on the root).
+// Layouts: 'v' (vertical card: shop, A/B), 'h' (strip: barracks cells, slots, battle cells, the held reward card),
+// 'p' / 'ps' (the card popup's big card / strip, ui-v3 §二). Returns HTML; callers own the click handling (data-* on the
+// root).
 const { esc } = __m[73];
 const { uiIcon } = __m[72];
 const { t } = __m[71];
@@ -30563,6 +30968,20 @@ function attrs(o) {
   const lock = o.lock ? `<span class="cf-lock">${esc(o.lock)}</span>` : '';
   const shape = `<i class="cf-kind" aria-hidden="true"></i>`;
   const a = attrs(Object.assign({ type: tag === 'button' ? 'button' : null }, o.attrs));
+  if (o.layout === 'p' || o.layout === 'ps') {
+    // 掉卡弹窗 (docs/tasks/ui-v3.md §二 2): the big card 'p' — medal (skill = circle, item = diamond) · 「新」/「Lv1→Lv2」
+    // corner · name · who it is for · what it does in plain words · the coloured note 「技能 · 卖兵时失去」; 'ps' is the
+    // same as a strip (phones 699–780 / below, landscape): medal │ name + who │ effect │ note at the right end.
+    // `back` (touch long press) is the exact sentence, shown in place of the effect.
+    const corner = o.level ? `<em class="pc-corner${/Lv/.test(o.level) ? ' lv' : ''}">${o.level}</em>` : '';
+    const medal = `<span class="pc-medal" aria-hidden="true"><i class="pc-shape"></i>${o.icon || ''}</span>`;
+    const name = `<b class="pc-name">${esc(o.name || '')}</b>`;
+    const fit = o.type != null ? `<span class="pc-fit">${o.type}</span>` : '';
+    const eff = `<span class="pc-eff">${o.result || ''}</span>`;
+    const note = o.note ? `<span class="pc-note">${o.note}</span>` : '';
+    if (o.layout === 'ps') return `<${tag} class="${cls}"${a}>${medal}<span class="pc-body"><span class="pc-l1">${name}${corner}${fit}</span>${eff}</span>${note}${o.extra || ''}</${tag}>`;
+    return `<${tag} class="${cls}"${a}>${corner}${medal}${name}${fit}${eff}${note}${o.extra || ''}</${tag}>`;
+  }
   if ((o.layout || 'v') === 'h') {
     return `<${tag} class="${cls}"${a}>${price}${img}<span class="cf-body">${name}${type}${res}</span>${badge}${lock}${shape}${o.extra || ''}</${tag}>`;
   }
@@ -30586,8 +31005,11 @@ __m[78] = await (async () => {
 // page) │ right segment (the opponent lane's thumbnail, sends alive / arrived, incoming, gold · income · population).
 // Phones: resource row (gold block · 囊 · ↶ · 开战) over a tab strip + content; battle: skill bar over a status row.
 // Sideways phones: the whole bar in a 360-wide right column (layout.js 'land').
-// Pages: shop · throne · upgrades · pick (三选一) · unit · ro · detail · report · score · intel · bag · sell (build)
-//        and battle · score · incoming · throne (battle). Page modules render into dock.pages[name].
+// Pages: shop · throne · upgrades · hold (a reward card in hand) · unit · ro · detail · report · score · intel · bag ·
+//        sell (build) and battle · score · incoming · throne (battle). Page modules render into dock.pages[name].
+// 掉卡弹窗 (ui-v3 §二, pick.js): while the popup is up the shop, tabs and item bar fade and take no clicks — gold,
+// income, population and the start button stay; a reward still unchosen makes 开战 a two-press button (「再按开战 · 奖励
+// 换 +8 金」); 「稍后再选」 puts the gold 「★ 奖励待选」 in the start column (phones: the start button turns gold).
 const { h, setText, setClass, setAttr, setHidden, clear, fmtTime, fitText, pulse } = __m[70];
 const { t, L, isZh } = __m[71];
 const { svg, uiIcon, formPortrait } = __m[72];
@@ -30599,10 +31021,11 @@ const { UNITS, unitsOfFaction } = __m[1];
 const { RALLY } = __m[15];
 const { popOfTier } = __m[8];
 
-const TABS = [['fighters', 'icon_helmet'], ['barracks', 'icon_crown'], ['upgrades', 'icon_tools'], ['pick', 'icon_scroll']];
-const BUILD_PAGES = ['shop', 'throne', 'upgrades', 'pick', 'unit', 'ro', 'detail', 'report', 'score', 'intel', 'bag', 'sell'];
+// the 「选卡」 tab is gone: the three-choice is the card popup now (ui-v3 §二 4)
+const TABS = [['fighters', 'icon_helmet'], ['barracks', 'icon_crown'], ['upgrades', 'icon_tools']];
+const BUILD_PAGES = ['shop', 'throne', 'upgrades', 'hold', 'unit', 'ro', 'detail', 'report', 'score', 'intel', 'bag', 'sell'];
 const BATTLE_PAGES = ['battle', 'bscore', 'incoming', 'bthrone'];
-const TAB_PAGE = { fighters: 'shop', barracks: 'throne', upgrades: 'upgrades', pick: 'pick' };
+const TAB_PAGE = { fighters: 'shop', barracks: 'throne', upgrades: 'upgrades' };
 
 /** Words of a unit's rally for UI sentences (t() params): rally, who, gain, mw, n, nz (三), c (on the board), k (missing). */
  function rallyWords(me, unitId) {
@@ -30716,7 +31139,7 @@ function linesOfRes(el) {
   rb.startLabel = h('b.start-lbl');
   rb.startTime = h('span.start-time');
   rb.startDot = h('i.start-dot', { hidden: true });
-  rb.start = h('button.rb-start', { type: 'button', onclick: () => startClick(rb.start) }, rb.startLabel, rb.startTime, rb.startDot);
+  rb.start = h('button.rb-start', { type: 'button', onclick: () => startPress(rb.start) }, rb.startLabel, rb.startTime, rb.startDot);
   const msg = ctx.msg.el;
   const rbar = h('div.rb', rb.goldBox, rb.pop, rb.slots, rb.bag, rb.undo, msg, rb.start);
 
@@ -30784,8 +31207,10 @@ function linesOfRes(el) {
   content.appendChild(pageHint);
 
   // ───────────────────────────── start column (desktop build) / right segment (desktop battle)
-  const startBig = h('button.start-big', { type: 'button', onclick: () => startClick(startBig) },
+  const startBig = h('button.start-big', { type: 'button', onclick: () => startPress(startBig) },
     h('span.sb-ico', { html: uiIcon('icon_flag') }), h('b.sb-lbl'), h('span.sb-time'), h('small.sb-key'));
+  // 「稍后再选」 之后 (ui-v3 §二 4): the gold 「★ 奖励待选」 above 开战 (≥ 104×56; the 67×39 flashing tab is gone)
+  const startPend = h('button.start-pend', { type: 'button', hidden: true, onclick: () => { if (ctx.pick) ctx.pick.open(); } }, h('b.sp-l1'), h('span.sp-l2'));
   const bright = {};
   bright.thumb = h('div.br-thumb', { 'data-tip': '' });
   bright.sends = h('div.br-sends');
@@ -30793,7 +31218,7 @@ function linesOfRes(el) {
   bright.res = h('div.br-res');
   bright.speed = h('button.br-speed', { type: 'button', onclick: () => actions.setSpeed((view.speed % 3) + 1) });
   const brightEl = h('div.bright', bright.thumb, h('div.br-mid', bright.sends, bright.incoming), bright.res, bright.speed);
-  const startCol = h('div.startcol', startBig, brightEl);
+  const startCol = h('div.startcol', startPend, startBig, brightEl);
 
   const body = h('div.db', itemsCol, tabBar, content, startCol);
   clear(root, rbar, body);
@@ -30824,10 +31249,25 @@ function linesOfRes(el) {
     ctx.refresh && ctx.refresh();
   }
 
-  function startClick(btn) {
+  /** 开战 (button or Space). A reward still unchosen (the popup open, put off or a card in hand): the first press turns the
+   *  button amber 「再按开战 · 奖励换 +8 金」, the second starts — the sim turns the reward into its skip gold (ui-v3 §二 2).
+   *  Phones with the popup put off: the gold 「★ 先选奖励」 opens the popup instead. */
+  let startArm = false, armSig = '';
+  function startPress(btn) {
     const st = ctx.match && ctx.match.state;
     if (st && st.phase === 'ended') { ctx.openGameOver && ctx.openGameOver(); return; }
-    actions.ready(btn);
+    const anchor = btn || (ctx.layout.phoneLike ? rb.start : startBig);
+    if (st && ctx.pick && ctx.layout.phoneLike && ctx.pick.entryWanted(st)) { ctx.pick.open(); return; }
+    const pend = ctx.cards ? ctx.cards.pendingCount() : 0;
+    const human = !!st && !st.players[0].ai && !view.autoplay;
+    if (st && st.phase === 'build' && pend > 0 && human && !st.players[0].ready && !startArm) {
+      startArm = true;
+      ctx.audio.play('Hover', { vol: 1.4, rate: 0.8 });
+      ctx.refresh && ctx.refresh();
+      return;
+    }
+    startArm = false;
+    actions.ready(anchor);
   }
 
   /** The page the content area shows now. */
@@ -30841,6 +31281,7 @@ function linesOfRes(el) {
     }
     if (view.dragging) return 'sell';
     if (view.boardHeld) return 'score';
+    if (ctx.pick && ctx.pick.holdPage) return 'hold';   // a reward card in hand: what to do, 「‹ 放回」
     if (view.page) return view.page;
     const sel = ctx.inspector && ctx.inspector.selection;
     if (sel) return sel.lane === 0 && sel.uid ? 'unit' : 'ro';
@@ -31030,9 +31471,24 @@ function linesOfRes(el) {
   }
 
   let activePage = null;
+  let kpSig = null;
   function update(state) {
     const me = state.players[0];
     if (me.faction !== race) buildFor(me.faction);
+    // the card popup first (it decides whether the dock takes clicks and whether the hold page shows)
+    if (ctx.pick) ctx.pick.sync(state);
+    const kp = ctx.pick ? ctx.pick.mode : null;
+    if (kp !== kpSig) {
+      kpSig = kp;
+      // popup: shop, tabs, item bar, 囊 / 撤销 / 人口 buttons and the message line take no clicks (gold and the start button
+      // stay); a reward card in hand: the same but the content area (the hold page, the 装卡确认 panel) works
+      const pp = kp === 'popup', hold = kp === 'hold';
+      for (const el of [itemsCol, tabBar, rb.pop, rb.bag, rb.undo, msg]) el.inert = pp || hold;
+      content.inert = pp;
+      root.dataset.kp = kp || '';
+    }
+    const armK = `${state.phase}|${state.wave}|${ctx.cards ? ctx.cards.pendingCount() : 0}`;
+    if (armK !== armSig) { armSig = armK; startArm = false; }
     if (!tabs[view.tab]) view.tab = 'fighters';
     const lay = ctx.layout;
     const battle = state.phase === 'battle';
@@ -31050,7 +31506,6 @@ function linesOfRes(el) {
         setText(tabs[id].label, t(lay.phoneLike ? `tab.${id}.icon` : isZh() ? `tab.${id}` : `tab.${id}.short`));
         tabs[id].el.dataset.tip = t(`tab.${id}.tip`);
       }
-      setHidden(tabs.pick.el, !pending);
       // 兵种 reads 「‹ 商店」 while a unit's panel has the content area
       const back = page === 'unit' || page === 'ro' || page === 'detail';
       if (back) setText(tabs.fighters.label, lay.phoneLike ? t('tab.fighters.icon') : t('tab.backShopLbl'));
@@ -31099,9 +31554,6 @@ function linesOfRes(el) {
     if (tabs.upgrades.badge.textContent !== pb) { setText(tabs.upgrades.badge, pb); setHidden(tabs.upgrades.badge, false); }
     setClass(tabs.upgrades.badge, 'full', me.pop >= me.popCap);
     setClass(tabs.upgrades.el, 'flash', page === 'shop' && cards.some((c) => c.el.classList.contains('pop-full')) && me.pop >= me.popCap);
-    const pkb = pending ? String(pending) : '';
-    if (tabs.pick.badge.textContent !== pkb) { setText(tabs.pick.badge, pkb); setHidden(tabs.pick.badge, !pkb); }
-    setClass(tabs.pick.el, 'flash', !!pending && page !== 'pick');
     // item bar
     updateItems(items, battle);
     // pages
@@ -31147,11 +31599,16 @@ function linesOfRes(el) {
     const lay = ctx.layout;
     const ph = state.phase;
     let label = t('ready'), time = '', key = t('readyKey'), live = false, warn = false;
+    // ui-v3 §二: the first press with a reward unchosen arms 开战 (amber); the gold entry while the popup is put off
+    const arm = startArm && ph === 'build' && pending > 0;
+    const entry = !!(ctx.pick && ctx.pick.entryWanted(state));
+    const skipN = ctx.cards && ctx.cards.skipTotal ? ctx.cards.skipTotal() : 0;
     if (ph === 'build') {
       time = fmtTime(state.phaseLeft);
       if (me.ready) { label = t('readyDone'); key = ''; }
       else live = true;
-      if (pending && state.phaseLeft <= 10) { warn = true; key = t('cardsUnpicked'); }
+      if (pending && state.phaseLeft <= 10 && !arm) { warn = true; key = t('cardsUnpicked'); }
+      if (arm) { label = t('kpStartArm'); key = t('kpStartArmSub', { n: skipN }); }
     } else if (ph === 'result') { label = t('inResult'); key = ''; time = fmtTime(state.phaseLeft); }
     else if (ph === 'battle') { label = t('inBattle'); key = ''; }
     else { label = t('reportBtn'); key = ''; live = true; }
@@ -31160,12 +31617,28 @@ function linesOfRes(el) {
     setText(startBig.querySelector('.sb-key'), key);
     setClass(startBig, 'is-live', live);
     setClass(startBig, 'warn', warn);
+    setClass(startBig, 'arm', arm);
     setAttr(startBig, 'aria-disabled', live ? null : 'true');
-    setText(rb.startLabel, ph === 'ended' ? t('reportBtn') : lay.phoneLike ? t('readyShort') : label);
-    setText(rb.startTime, ph === 'build' || ph === 'result' ? time : '');
-    setHidden(rb.startDot, !pending);
-    setClass(rb.start, 'is-live', live);
-    setAttr(rb.start, 'aria-disabled', live ? null : 'true');
+    if (arm && startBig.isConnected && startBig.clientWidth) fitText(startBig.querySelector('.sb-lbl'), 14);
+    else startBig.querySelector('.sb-lbl').style.fontSize = '';
+    // desktop: 「★ 奖励待选」 above 开战 (several rewards: how many)
+    const de = entry && !lay.phoneLike;
+    setHidden(startPend, !de);
+    setClass(startCol, 'has-pend', de);
+    if (de) {
+      const n = ctx.cards.pendingCount();
+      setText(startPend.querySelector('.sp-l1'), t('kpPend'));
+      setText(startPend.querySelector('.sp-l2'), n > 1 ? t('kpPendN', { n }) : t('kpPendSub'));
+    }
+    // phones: the start button itself turns gold 「★ 先选奖励」 (it opens the popup) / amber 「再按开战」
+    const pe = entry && lay.phoneLike;
+    setClass(rb.start, 'pend', pe);
+    setClass(rb.start, 'arm', arm && !pe);
+    setText(rb.startLabel, ph === 'ended' ? t('reportBtn') : pe ? t('kpPendPhone') : arm ? t('kpStartArmPhone') : lay.phoneLike ? t('readyShort') : label);
+    setText(rb.startTime, pe ? t('kpPendPhoneSub') : arm ? t('kpStartArmPhoneSub', { n: skipN }) : ph === 'build' || ph === 'result' ? time : '');
+    setHidden(rb.startDot, !pending || pe || arm);
+    setClass(rb.start, 'is-live', live || pe);
+    setAttr(rb.start, 'aria-disabled', live || pe ? null : 'true');
   }
 
   function updateItems(items, battle) {
@@ -31242,6 +31715,11 @@ function linesOfRes(el) {
     get expandCard() { return upg.querySelector('[data-upg="expand"]'); },
     undoButton: rb.undo,
     startButton: () => (ctx.layout.phoneLike ? rb.start : startBig),
+    /** 开战 with the two-press rule while a reward is unchosen (Space, the start buttons). */
+    startPress,
+    /** The desktop 「★ 奖励待选」 button (ui-v3 §二 4). */
+    pendButton: startPend,
+    get startArmed() { return startArm; },
     goldBox: rb.goldBox,
     bagButton: rb.bag,
     itemCell: (i) => itemCells[i],
@@ -32447,7 +32925,8 @@ const CONFIRM_GAP = 400;   // ms between preview and confirm (UI §4.3: a double
       const pk = ctx.cards && ctx.cards.picking;
       if (pk && pk.step === 2 && pk.uid === sel.uid && b.dataset.slot !== 'item') { pk.replace = pk.forced != null ? pk.forced : +b.dataset.slot; sig = ''; ctx.refresh(); return; }
       if (b.dataset.slot === 'item' && ctx.items) { ctx.items.slotClick(sel.uid, b); return; }
-      if (!pk && ctx.cards && ctx.cards.pendingCount()) { ctx.dock.selectTab('pick', true); ctx.refresh(); }
+      // an empty skill slot 「可装 n ›」: the card popup (ui-v3 §二 4 — it was the 选卡 tab)
+      if (!pk && ctx.cards && ctx.cards.pendingCount() && ctx.pick) ctx.pick.open();
       return;
     }
     const act = b.dataset.act;
@@ -32455,12 +32934,13 @@ const CONFIRM_GAP = 400;   // ms between preview and confirm (UI §4.3: a double
     if (act === 'detailBack') { detailAB = false; ctx.dock.openPage(null); return; }
     if (act === 'detailAB') { detailAB = !detailAB; ctx.refresh(); return; }
     if (act === 'pickCancel') {
-      // review F3: back to step ① — the legal carriers glow again; a card goes back to its page, an item stays on the field
+      // a reward card goes back to the card popup, the time keeps running (ui-v3 §二 3 「‹ 取消」); an item goes back to
+      // step ① — the legal carriers glow again (review F3)
       const wasItem = !!(ctx.cards.picking && ctx.cards.picking.item);
+      if (!wasItem && ctx.pick && ctx.pick.putBack()) return;
       ctx.cards.cancel();
       if (ctx.items) ctx.items.clear();   // fix-verify F9: no one-click scrap after a cancel
       ctx.pick.remark();
-      if (!wasItem) ctx.dock.selectTab('pick', true);
       ctx.refresh();
       return;
     }
@@ -34708,7 +35188,7 @@ const SCORE_COLS = ['throne', 'power', 'income', 'pop', 'sites', 'hero', 'leaks'
       else if (page === 'incoming') incoming(state);
       else if (page === 'bthrone') bthrone(state);
       else if (page === 'throne' && ctx.throne) ctx.throne.update(state);
-      if ((page === 'pick' || page === 'bag') && ctx.pick) ctx.pick.update(page, state);
+      if ((page === 'hold' || page === 'bag') && ctx.pick) ctx.pick.update(page, state);
       else if (ctx.pick) ctx.pick.update(null, state);
       void setHidden;
     },
@@ -34721,31 +35201,55 @@ const SCORE_COLS = ['throne', 'power', 'income', 'pop', 'sites', 'hero', 'leaks'
 })();
 // ── src/ui/pick.js
 __m[91] = await (async () => {
-// 三选一 (skill / item cards, docs/UI.md §4.6), the item bar's clicks (§4.7) and the phones' item page 「囊」.
-// P1c-1: layout over fixture data (ui/cards.js); the card rules and commands come in P1c-3.
-//   pick page  desktop: a button column (who dropped it · reroll · skip · 「▾ 看战场」) + three vertical cards;
-//              phones: a header row of icon buttons + three strips. Picking: ① click a card (or 1–3) → legal
-//              carriers glow on the field, the header asks for one → ② click a fighter → its unit panel in the
-//              装卡确认 state (inspector.js) → ③ 确认装上.
-//   bag page   phones (and narrow desktops): the item grid, the picked item's strip and its buttons.
+// 掉卡弹窗 · 预览 A (docs/tasks/ui-v3.md §二, 【用户已定·12-11】): the three-choice pops up in the middle of the battlefield
+// and dims it — the one panel allowed over the field (UI §1 例外). Also the item bar's clicks (§4.7) and the phones' item
+// page 「囊」.
+//   popup  #pickpop in the battlefield's grid cell (layout.css): from the result on — the cards greyed, 「结算中 · 3 秒后
+//          可选」, a click shakes the card — and pickable in the build phase: 「剩 0:27」, the last 10 s red 「10 秒后自动跳过
+//          · +8 金」. Reroll · skip (two presses) · later; 1–3 / R / X / Esc. The countdown never waits for it (only the
+//          opening's first pick: the sim's tutorial hold). The dock's shop and tabs fade and take no clicks; gold, income,
+//          population and the start button stay (two presses while a reward is unchosen, dock.js). One popup per offer:
+//          the next one comes after a pick or a skip.
+//   hold   a card picked: the popup closes, the legal carriers glow, the message line says what to do and the dock shows
+//          the held card with 「‹ 放回」 → a glowing fighter → its unit panel in the 装卡确认 state (inspector.js) → 确认装上
+//          (try-out). Esc, right-click or 「‹ 取消」 bring the popup back; the time keeps running.
+//   later  the popup closes; the desktop start column shows the gold 「★ 奖励待选」, phones turn the start button gold
+//          「★ 先选奖励」 — both open it again (dock.js). A card back from an undo waits there too (it never opens by itself)
+//          and shows alone, without a reroll.
+//   bag    phones (and narrow desktops): the item grid, the picked item's strip and its buttons.
 const { t, isZh, L } = __m[71];
-const { svg } = __m[72];
+const { svg, creepPortrait } = __m[72];
 const { esc } = __m[73];
-const { fitText, hideStub } = __m[70];
+const { h, fitText, hideStub, setHidden, setClass, setText, fmtTime, pulse } = __m[70];
 const { card } = __m[77];
-const { cardView, CARD_INFO } = __m[75];
+const { cardView, CARD_INFO, fitWords } = __m[75];
 const { UNITS } = __m[1];
 const { CARDS } = __m[3];
 const { carrierOk, levelCap } = __m[5];
 const { resolveFighter } = __m[17];
 
+/** Fixture / test offers name no creep: the portrait by the kind of the source. */
+const KIND_CREEP = { elite: 'dusk_scout_elite', thief: 'dusk_thief', boss: 'dusk_troll_boss' };
+
  function createPickUI(ctx) {
   const { view } = ctx;
   const P = ctx.dock.pages;
+  const app = document.getElementById('app');
+  // ── the popup: a dim layer over the battlefield and the box in its middle (the dock and the top bar stay as they are)
+  const dim = h('div.kp-dim');
+  const box = h('div.kp-box', { role: 'dialog' });
+  const pop = h('div.pickpop#pickpop', { hidden: true }, dim, box);
+  app.appendChild(pop);
+
   let skipArm = false;
   let goldArm = -1;        // the 「金币」 card: the first click arms it, the second takes the gold (review D14-ENTRY)
   let barSel = -1;         // item bar: the picked item (second click = scrap)
-  let sigPick = '', sigBag = '';
+  let sigPop = '', sigHold = '', sigBag = '';
+  let deferred = false;    // 「稍后再选」 / Esc: closed until the player opens it again (this build phase)
+  let manual = false;      // opened by the player: a card back from an undo only shows when asked for
+  let reopenAt = 0;        // after an equip the next reward waits a moment (the try-out shows first)
+  let shown = false;       // the popup is on screen
+  let holdKey = '';        // the offer a held card came from (it changes under the hand: the hold is dropped)
 
   /** Fighters that may carry card `ref` — the sim's own rule (CARDS §5 合法载体, one death trigger, one Plunder), so a
    *  glow never lies (fixture-only ids: by the 「装到」 text). */
@@ -34760,7 +35264,7 @@ const { resolveFighter } = __m[17];
     }
     return me.board.filter((b) => carrierOk(me, b, resolveFighter(b, { combos: me.combos }), { id, lv: ref.lv || 1 })).map((b) => b.uid);
   }
-  /** Step ①: the legal carriers of what is being placed glow (again after a 「取消」 from step ②; review F3). An item
+  /** Step ①: the legal carriers of what is being placed glow (again after a 「取消」 of an item; review F3). An item
    *  moving off a fighter never glows on that fighter. */
   function remark() {
     const st = ctx.match && ctx.match.state, pk = ctx.cards.picking, ref = ctx.cards.pickRef();
@@ -34775,100 +35279,379 @@ const { resolveFighter } = __m[17];
   function shownRef(me, c, real) {
     const d = CARDS[c.id];
     if (!real || !d || d.kind !== 'skill' || d.fixedLv || d.legend) return c;
-    const h = heldLv(me, c.id);
-    if (!h) return c;
-    const to = Math.min(levelCap(me, c.id), Math.max(h + 1, c.lv || 1));
-    return to > h ? { ...c, lv: to, lvFrom: h, isNew: false } : c;
+    const h0 = heldLv(me, c.id);
+    if (!h0) return c;
+    const to = Math.min(levelCap(me, c.id), Math.max(h0 + 1, c.lv || 1));
+    return to > h0 ? { ...c, lv: to, lvFrom: h0, isNew: false } : c;
   }
 
-  let armKey = '';
-  function renderPick(state) {
+  // ───────────────────────────── the popup
+  const holding = () => { const p = ctx.cards.picking; return !!(p && !p.item); };
+  const offerKey = (o) => (o ? `${o.no}|${o.pending ? 1 : 0}|${o.cards.map((c) => c.id).join()}` : '');
+  const aiSeat = (st) => !!(view.autoplay || (st && st.players[0] && st.players[0].ai));
+  /** Should the popup be on screen now? An offer of the human seat, in the result or the build phase, not deferred, no
+   *  reward card in hand; a card back from an undo only when the player opened it. */
+  function wanted(st) {
+    if (!ctx.match || !st || (st.phase !== 'result' && st.phase !== 'build') || aiSeat(st)) return false;
     const off = ctx.cards.offer();
-    // fix-verify F13 / F9: a new phase or a new three (a skip, a reroll, the next offer) forgets the armed 「点两下」 of the
-    // gold card and 跳过, and a bar item that is not on its way
-    const ak = `${state.wave}|${state.phase}|${off ? `${off.no}|${off.reroll || 0}|${off.rerolls}|${off.pending ? 1 : 0}|${off.cards.map((c) => c.id).join()}` : '-'}`;
-    if (ak !== armKey) { armKey = ak; goldArm = -1; skipArm = false; if (!(ctx.cards.picking && ctx.cards.picking.item)) barSel = -1; }
-    const phone = ctx.layout.phonePages;
-    const pk0 = ctx.cards.picking;
-    const pk = pk0 && !pk0.item ? pk0 : null;   // an item on its way is not this page's pick
-    const me0 = state.players[0];
-    const held = off && off.real ? off.cards.map((c) => heldLv(me0, c.id)).join() : '';
-    // (the width too — fix-verify PH-R2: 390 → 360 kept the 390 fit and its cut short sentences)
-    const s = `${off ? JSON.stringify(off) : ''}|${held}|${pk ? `${pk.idx}${pk.step}` : ''}|${skipArm}|${goldArm}|${isZh()}|${phone}|${ctx.layout.tier}|${ctx.layout.w}|${ctx.layout.h}`;
-    if (s === sigPick) return;
-    sigPick = s;
-    if (!off) { P.pick.innerHTML = `<div class="pk-empty">${esc(t('pickNone'))}</div>`; return; }
-    const me = state.players[0];
-    const who = isZh() ? off.from.name : off.from.nameEn;
-    // review D13-PENDING: a card back from an undo says so — 「待装：毒刃（撤销退回）· 开战前没装 +8 金」
-    const pend = off.pending && off.cards[0] ? cardView(off.cards[0]).name : '';
-    const head = pk ? t('pickGlow') : pend ? t('pickPendingHead', { card: pend, n: off.skipGold }) : t('pickHead', { who });
-    const skip = skipArm ? t(ctx.layout.touch ? 'skipConfirmTouch' : 'skipConfirm', { n: off.skipGold }) : t('skipBtn', { n: off.skipGold });
+    if (!off || holding() || deferred) return false;
+    if (off.pending && !manual) return false;
+    return performance.now() >= reopenAt;
+  }
+  /** Phones portrait by the visible height (ui-v3 §二 5): ≥781 three tall cards, 699–780 strips, below small strips;
+   *  sideways phones: strips in the middle of the battlefield; desktops and tablets: the big cards, scaled. */
+  function viewMode() {
+    const lay = ctx.layout;
+    if (lay.tier === 'land') return { mode: 'land', tier: 'strip' };
+    if (lay.phonePages) return { mode: 'phone', tier: lay.h >= 781 ? 'big' : lay.h >= 699 ? 'mid' : 'small' };
+    return { mode: 'desk', tier: 'desk' };
+  }
+  /** Desktop scale: 1600×900 is 1, other sizes in proportion (ui-v3 §二 2) — and never taller than the battlefield. */
+  function scaleOf() {
+    const lay = ctx.layout;
+    let s = Math.min(lay.w / 1600, lay.h / 900);
+    const sr = document.getElementById('stage').getBoundingClientRect();
+    if (sr.height > 0) s = Math.min(s, (sr.height - 24) / 448, (sr.width - 32) / 1120);
+    return Math.round(Math.max(0.55, Math.min(1.25, s)) * 1000) / 1000;
+  }
+  function portraitOf(off) {
+    const c = (off.from && off.from.creep) || KIND_CREEP[(off.from && off.from.kind) || 'elite'] || KIND_CREEP.elite;
+    return creepPortrait(c);
+  }
+
+  function renderPopup(st) {
+    const want = wanted(st);
+    if (want !== shown) {
+      shown = want;
+      setHidden(pop, !want);
+      if (!want) { hideDetail(); skipArm = false; }
+      sigPop = '';
+    }
+    setClass(app, 'kp-on', want);
+    setClass(app, 'kp-holding', holding());
+    if (!want) return;
+    const off = ctx.cards.offer();
+    const me = st.players[0];
+    const { mode, tier } = viewMode();
+    const wait = st.phase !== 'build';
+    const s = mode === 'desk' ? scaleOf() : 1;
+    const held = off.real ? off.cards.map((c) => heldLv(me, c.id)).join() : '';
+    const counts = off.cards.map((c) => carriers(st, c).length).join();
+    const sig = `${JSON.stringify(off)}|${held}|${counts}|${wait}|${skipArm}|${goldArm}|${isZh()}|${mode}|${tier}|${ctx.layout.w}|${ctx.layout.h}|${ctx.layout.touch}|${s}`;
+    if (sig !== sigPop) { sigPop = sig; build(st, off, mode, tier, wait, s); }
+    tick(st, off);
+  }
+
+  function build(st, off, mode, tier, wait, s) {
+    const me = st.players[0];
+    const boss = !!(off.from && off.from.kind === 'boss');
+    const phoneish = mode !== 'desk';
+    const who = off.from ? (isZh() ? off.from.name : off.from.nameEn) : '';
+    const pendName = off.pending && off.cards[0] ? cardView(off.cards[0]).name : '';
+    const title = pendName ? t('kpPendHead', { card: pendName }) : t(phoneish ? 'kpHeadShort' : 'kpHead', { who });
+    const face = `<span class="kp-face${boss ? ' boss' : ''}"><img class="corrupt" src="${portraitOf(off)}" alt="" draggable="false">${boss ? `<i class="kp-crown">${svg('crown')}</i>` : ''}</span>`;
+    const banner = boss ? `<div class="kp-banner"><span>${esc(t('kpBossBanner'))}</span></div>` : '';
+    const dis = wait ? ' aria-disabled="true"' : '';
+    // a card back from an undo has no reroll (CARDS §11 撤销); otherwise 「⇄ 重抽 n」 (n = this match's rerolls left)
+    const rr = off.pending ? '' : `<button type="button" class="kp-btn kp-reroll" data-kp="reroll"${wait || off.rerolls <= 0 ? ' aria-disabled="true"' : ''}>${esc(t(phoneish ? 'kpRerollShort' : 'kpReroll', { n: off.rerolls }))}</button>`;
+    const sk = `<button type="button" class="kp-btn kp-skip${skipArm ? ' warn' : ''}" data-kp="skip"${dis}>${esc(skipArm ? t('kpSkipArm') : t('kpSkip', { n: off.skipGold }))}</button>`;
+    const lt = `<button type="button" class="kp-btn kp-later" data-kp="later"${dis}>${esc(t('kpLater'))}</button>`;
+    const strip = phoneish && tier !== 'big';
     const faces = off.cards.map((c, i) => {
       const v = cardView(shownRef(me, c, off.real));
-      const n = carriers(state, c).length;
-      // an item's 「卖兵保留」 is in its note only (review D2-STACK: it was on the type line too)
-      const fit = v.kind === 'gold' ? (goldArm === i ? t(ctx.layout.touch ? 'skipConfirmTouch' : 'skipConfirm', { n: c.gold != null ? c.gold : off.skipGold }) : t('goldCardFit')) : v.kind === 'item' ? v.fit : t('fitLine', { fit: v.fit, n });
-      const note = v.kind === 'gold' ? t('goldCardNote') : `${v.note} · ${t('fromLine', { who: v.from })}`;
-      // phones (review F2): two lines — name + 新 / Lv + 装到 │ one short effect line; the full text and the note in the
-      // long press
-      return card({ layout: phone ? 'h' : 'v', kind: v.kind, cls: `pk-card${pk && pk.idx === i ? ' on' : ''}${pk && pk.idx !== i ? ' dim' : ''}`,
-        attrs: { 'data-pick': i, 'data-tip': phone ? `${v.name} ${v.lvText || ''} · ${v.plain} · ${note}` : null, 'data-short-res': phone ? null : v.short, 'data-tiny-res': phone && v.tiny !== v.short ? v.tiny : null }, gem: v.gem, icon: svg(v.icon), name: v.name, level: v.level, type: esc(fit),
-        // English (review D8-ENPICK): the source on its own line — one line cut 「From: Veno…」
-        result: phone ? v.short : v.text, note: v.kind !== 'gold' && !isZh() ? `${esc(v.note)}<br>${esc(t('fromLine', { who: v.from }))}` : esc(note), extra: ctx.layout.touch ? '' : `<span class="cf-key">${i + 1}</span>` });   // no hotkeys on touch (EDGE-08)
+      const n = carriers(st, c).length;
+      const gold = v.kind === 'gold';
+      const fit = gold ? (goldArm === i ? `<b class="pc-arm">${esc(t('kpGoldArm'))}</b>` : `<span class="pc-for">${esc(t('goldCardFit'))}</span>`)
+        : `<span class="pc-for">${esc(t('kpFitFor', { fit: fitWords(c.id) }))}</span><span class="pc-n${n ? '' : ' none'}">${esc(n ? t('kpFitN', { n }) : t('kpFitNone'))}</span>`;
+      const note = gold ? t('kpNoteGold') : v.kind === 'skill' ? t('kpNoteSkill') : t('kpNoteItem');
+      // strips and the phones' tall cards write the note in two lines: 「技能」 / 「卖兵时失去」
+      const noteH = phoneish ? note.split(' · ').map((x) => `<span>${esc(x)}</span>`).join('') : esc(note);
+      return card({ layout: strip ? 'ps' : 'p', kind: v.kind, cls: `kp-card${goldArm === i ? ' arm' : ''}`, gem: v.gem,
+        attrs: { 'data-pick': i, 'aria-disabled': wait ? 'true' : null, 'data-short': v.easyShort !== v.easy ? v.easyShort : null,
+          'data-exact': t('kpExact', { name: `${v.name}${v.lvText ? ' ' + v.lvText : ''}`, text: v.plain }) },
+        icon: svg(v.icon), name: v.name, level: v.level, type: fit, result: v.easy, note: noteH });
     }).join('');
-    void me;
-    if (phone) {
-      P.pick.innerHTML = `<div class="pk phone"><div class="pk-head"><span class="pk-tw" data-hint-slot><span class="pk-title">${esc(pk ? t('pickGlowShort') : pend ? t('pickPendingShort', { card: pend, n: off.skipGold }) : t('pickOne'))}</span></span>`
-        + (pk ? `<button type="button" class="btn-sub" data-pk="cancel">‹ ${esc(t('pickCancelShort'))}</button>`
-          : `<button type="button" class="btn-ico" data-pk="reroll" data-tip="${esc(t('rerollBtn', { n: off.rerolls }))}"${off.rerolls > 0 && !off.pending ? '' : ' aria-disabled="true"'}>⟳ ${off.rerolls}</button>`
-          + `<button type="button" class="btn-ico${skipArm ? ' warn' : ''}" data-pk="skip">${esc(skipArm ? t('skipConfirmShort') : t('skipShort', { n: off.skipGold }))}</button>`
-          + `<button type="button" class="btn-ico" data-pk="hide" aria-label="${esc(t('pickHide'))}">▾</button>`)
-        + `</div><div class="pk-rows">${faces}</div></div>`;
-      requestAnimationFrame(fitFaces);
+    box.className = `kp-box m-${mode} t-${tier}${boss ? ' boss' : ''}${wait ? ' wait' : ''}${off.pending ? ' pend' : ''}${mode === 'desk' && s < 0.75 ? ' small' : ''}`;
+    box.style.setProperty('--ps', String(s));
+    box.setAttribute('aria-label', title);
+    const head = `<div class="kp-head">${face}<div class="kp-tt"><b class="kp-title">${esc(title)}</b><span class="kp-time"></span></div>`;
+    const cards = `<div class="kp-cards n${off.cards.length}">${faces}</div>`;
+    if (mode === 'desk') {
+      box.innerHTML = `${banner}${head}<div class="kp-btns">${rr}${sk}${lt}</div></div>${cards}<div class="kp-foot">${esc(footHint())}</div>`;
+    } else {
+      box.innerHTML = `${banner}${head}${rr}</div>${cards}<div class="kp-row">${sk}<span class="kp-hint">${esc(t('kpHintTouch'))}</span>${lt}</div><div class="kp-detail" hidden></div>`;
+    }
+    detailOn = false;
+    requestAnimationFrame(fitPopup);
+  }
+  const footHint = () => t(ctx.layout.touch ? 'kpFootTouch' : 'kpFoot');
+
+  /** The time line, every frame: 「结算中 · 3 秒后可选」 → 「剩 0:27」 → the last 10 s red 「10 秒后自动跳过 · +8 金」; the
+   *  opening's first pick waits (the sim holds the countdown): 「第一次选卡 · 倒计时等你选完」. */
+  function tick(st, off) {
+    const tm = box.querySelector('.kp-time');
+    if (!tm) return;
+    let txt = '', k = '';
+    if (st.phase !== 'build') { txt = t('kpWait', { s: Math.max(1, Math.ceil(st.phaseLeft)) }); k = 'wait'; }
+    else if (off.tutorial) { txt = t('kpTut'); k = 'tut'; }
+    else if (st.phaseLeft <= 10) { txt = t('kpAuto', { s: Math.max(0, Math.ceil(st.phaseLeft)), n: off.skipGold }); k = 'late'; }
+    else txt = t('kpLeft', { t: fmtTime(st.phaseLeft) });
+    const more = ctx.cards.pendingCount() - 1;
+    if (more > 0) txt += ` · ${t('kpMore', { n: more })}`;
+    setText(tm, txt);
+    if (tm.dataset.k !== k) tm.dataset.k = k;
+    setClass(box, 'late', k === 'late');
+  }
+
+  /** Long words or a small scale: the effect that needs more lines than its card shows writes its short form; a name
+   *  shrinks (≥ 12 px) before it would be cut. */
+  function fitPopup() {
+    if (!shown) return;
+    const tl = box.querySelector('.kp-title');
+    if (tl) fitText(tl, 13);
+    // a strip's first line: the name and 「场上 n 名可装」 — when both do not fit, the count goes (the glow shows it once
+    // the card is in hand), then the name shrinks to 12 px; never a cut word
+    for (const l1 of box.querySelectorAll('.cf-ps .pc-l1')) {
+      const ft = l1.querySelector('.pc-fit'), nm = l1.querySelector('.pc-name');
+      const cut = (e) => !!e && (e.scrollWidth > e.clientWidth + 1 || l1.scrollWidth > l1.clientWidth + 1);
+      if (ft && (cut(nm) || cut(ft))) ft.style.display = 'none';
+      if (nm) fitText(nm, 12);
+    }
+    // the effect: its short form, then (tall cards) without 「给…」, then 12 px
+    for (const el of box.querySelectorAll('.kp-card')) {
+      const eff = el.querySelector('.pc-eff');
+      const over = () => !!eff && eff.clientHeight > 0 && (eff.scrollHeight > eff.clientHeight + 1 || eff.scrollWidth > eff.clientWidth + 1);
+      if (!over()) continue;
+      if (el.dataset.short) eff.innerHTML = el.dataset.short;
+      if (!over()) continue;
+      const fr = el.querySelector('.cf-p .pc-for');
+      if (fr) { fr.style.display = 'none'; fr.parentElement.classList.add('nofor'); }
+      if (!over()) continue;
+      eff.style.fontSize = '12px';
+    }
+  }
+
+  // ── the second layer: mouse hover writes the exact sentence in the foot line; a touch long press shows it in a panel
+  //    inside the box (never a tip over the field); the click that ends a long press is not a pick
+  let pressT = 0, pressed = false, detailT = 0, detailOn = false;
+  function showDetail(el) {
+    const d = box.querySelector('.kp-detail');
+    if (!d || !el) return;
+    d.textContent = el.dataset.exact || '';
+    setHidden(d, false);
+    detailOn = true;
+  }
+  function hideDetail() { clearTimeout(detailT); const d = box.querySelector('.kp-detail'); if (d) setHidden(d, true); detailOn = false; }
+  box.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const foot = box.querySelector('.kp-foot');
+    if (!foot) return;
+    const c = e.target.closest('[data-pick]');
+    const txt = c ? c.dataset.exact : footHint();
+    if (foot.textContent !== txt) foot.textContent = txt;
+    setClass(foot, 'exact', !!c);
+  });
+  box.addEventListener('pointerleave', () => { const foot = box.querySelector('.kp-foot'); if (foot) { foot.textContent = footHint(); setClass(foot, 'exact', false); } });
+  box.addEventListener('pointerdown', (e) => {
+    e.stopPropagation();
+    if (detailOn && !pressT) hideDetail();
+    if (e.pointerType === 'mouse') return;
+    const c = e.target.closest('[data-pick]');
+    if (!c) return;
+    clearTimeout(pressT);
+    pressed = false;
+    const x0 = e.clientX, y0 = e.clientY;
+    pressT = setTimeout(() => { pressT = 0; pressed = true; showDetail(c); }, 480);
+    const move = (ev) => { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) > 8) { clearTimeout(pressT); pressT = 0; } };
+    const stop = () => {
+      clearTimeout(pressT); pressT = 0;
+      window.removeEventListener('pointermove', move, true); window.removeEventListener('pointerup', stop, true); window.removeEventListener('pointercancel', stop, true);
+      if (pressed) { clearTimeout(detailT); detailT = setTimeout(hideDetail, 1600); }
+    };
+    window.addEventListener('pointermove', move, true); window.addEventListener('pointerup', stop, true); window.addEventListener('pointercancel', stop, true);
+  });
+  box.addEventListener('click', (e) => {
+    if (pressed) { pressed = false; e.preventDefault(); e.stopPropagation(); return; }
+    const b = e.target.closest('[data-kp],[data-pick]');
+    if (!b) return;
+    if (b.dataset.pick != null) { startPick(+b.dataset.pick); return; }
+    act(b.dataset.kp, b);
+  });
+  box.addEventListener('contextmenu', (e) => e.preventDefault());
+  // 点弹窗外面不关窗，防误触 (ui-v3 §二 2): the dimmed field takes the click, the box nods
+  for (const ev of ['pointerdown', 'click', 'dblclick', 'contextmenu']) dim.addEventListener(ev, (e) => { e.stopPropagation(); e.preventDefault(); if (ev === 'pointerdown') pulse(box, 'nudge'); });
+  dim.addEventListener('wheel', (e) => { e.preventDefault(); e.stopPropagation(); }, { passive: false });
+
+  function shake(i) {
+    const el = i != null ? box.querySelector(`[data-pick="${i}"]`) : null;
+    if (el) pulse(el, 'shake');
+    const tm = box.querySelector('.kp-time');
+    if (tm) pulse(tm, 'flash');
+    ctx.audio.play('Denied', { vol: 0.5 });
+  }
+
+  function act(a, b) {
+    const st = ctx.match && ctx.match.state;
+    const off = ctx.cards.offer();
+    if (!st || !off) return;
+    if (st.phase !== 'build') { shake(null); return; }   // the result's 3 s: shown, not yet
+    if (a === 'later') { later(); return; }
+    if (a === 'skip') {
+      if (!skipArm) { skipArm = true; ctx.audio.play('Hover', { vol: 1.4, rate: 0.85 }); ctx.refresh(); return; }
+      skipArm = false;
+      if (ctx.cards.real) { const r = ctx.cards.skip(b); if (r && r.ok) { ctx.audio.play('Coin', { vol: 0.6 }); manual = false; } }
+      else ctx.msg.say(esc(t('fixtureOnly')), { kind: 'tip' });
+      ctx.refresh();
       return;
     }
+    if (a === 'reroll') {
+      if (!ctx.cards.real) { ctx.msg.say(esc(t('fixtureOnly')), { kind: 'tip' }); return; }
+      if (off.pending) { ctx.msg.say(esc(t('rerollPending')), { kind: 'tip' }); shake(null); return; }
+      if (off.rerolls <= 0) { ctx.msg.say(esc(t('rerollNone')), { kind: 'err' }); shake(null); return; }
+      const r = ctx.cards.reroll(b);
+      if (r && r.ok) { ctx.audio.play('Coin', { vol: 0.4 }); skipArm = false; goldArm = -1; ctx.refresh(); }
+    }
+  }
+  function later() {
+    if (!shown) return;
+    deferred = true; skipArm = false; goldArm = -1;
+    ctx.audio.play('Cancel', { vol: 0.5 });
+    ctx.refresh();
+  }
+  /** 「★ 奖励待选」 / 「★ 先选奖励」 / an empty slot's 「可装 n ›」: the popup again (an undone card shows on request). */
+  function open() {
+    const st = ctx.match && ctx.match.state;
+    if (!st || (st.phase !== 'build' && st.phase !== 'result') || !ctx.cards.offer() || aiSeat(st)) return false;
+    if (holding()) return false;
+    deferred = false; manual = true; reopenAt = 0;
+    ctx.audio.play('Hover', { vol: 1.4, rate: 1.2 });
+    ctx.refresh();
+    return true;
+  }
+  /** Esc / right-click / 「‹ 放回」 / 「‹ 取消」 while a reward card is in hand: the card goes back, the popup comes back. */
+  function putBack(silent) {
+    const pk = ctx.cards.picking;
+    if (!pk || pk.item) return false;
+    const confirm = pk.step === 2;
+    ctx.cards.picking = null;
+    ctx.marks.clear('pick');
+    if (ctx.items) ctx.items.clear();
+    if (confirm && ctx.inspector.selection) ctx.inspector.close();
+    ctx.msg.release('kphold');
+    deferred = false; reopenAt = 0; sigPop = ''; sigHold = '';
+    if (!silent) ctx.audio.play('Cancel', { vol: 0.6 });
+    ctx.refresh();
+    return true;
+  }
+  window.addEventListener('contextmenu', (e) => { if (holding() && ctx.match && ctx.match.state.phase === 'build') { e.preventDefault(); putBack(); } });
+
+  function startPick(i) {
+    const st = ctx.match && ctx.match.state;
+    const off = ctx.cards.offer();
+    if (!st || !off || !off.cards[i]) return;
+    // review D14-ENTRY: the three are shown from the result on; picking waits for the build phase (the card shakes)
+    if (st.phase !== 'build') { shake(i); return; }
+    if (off.cards[i].id === 'gold') {
+      // the 「金币」 card: nothing to place — the first click arms it, the second pays the skip gold (CARDS §3 顺延; like
+      // 跳过, never at one click — review D14-ENTRY)
+      if (goldArm !== i) { goldArm = i; ctx.refresh(); return; }
+      goldArm = -1;
+      if (!ctx.cards.real) { ctx.msg.say(esc(t('fixtureOnly')), { kind: 'tip' }); return; }
+      const r = ctx.cards.takeGold(i, null);
+      if (r && r.ok) { ctx.audio.play('Coin', { vol: 0.6 }); manual = false; ctx.refresh(); }
+      return;
+    }
+    goldArm = -1;
+    if (!carriers(st, off.cards[i]).length) { shake(i); ctx.msg.say(esc(t('kpNoCarrier')), { kind: 'err' }); return; }
+    barSel = -1;
+    skipArm = false;
+    ctx.cards.start(i);
+    holdKey = offerKey(off);
+    remark();
+    sigHold = '';
+    ctx.audio.play('Hover', { vol: 1.4, rate: 1.2 });
+    ctx.refresh();
+  }
+
+  /** The keys while the popup is open or a reward card is in hand (index.js asks first): true = taken. */
+  function key(k) {
+    const st = ctx.match && ctx.match.state;
+    if (shown) {
+      if (k >= '1' && k <= '9') { const off = ctx.cards.offer(); if (off && +k <= off.cards.length) startPick(+k - 1); return true; }
+      const lk = k.length === 1 ? k.toLowerCase() : k;
+      if (lk === 'r') { act('reroll', box.querySelector('[data-kp="reroll"]')); return true; }
+      if (lk === 'x') { act('skip', box.querySelector('[data-kp="skip"]')); return true; }
+      if (k === 'Escape') { if (st && st.phase === 'build') later(); else shake(null); return true; }
+      return false;
+    }
+    if (holding()) {
+      if (k === 'Escape') { putBack(); return true; }
+      if (k >= '1' && k <= '9') return true;   // the shop waits while a reward card is in hand
+    }
+    return false;
+  }
+
+  /** Per frame (dock.update calls it first): the popup, the held card's bookkeeping, the hold line. */
+  function sync(st) {
+    const pk = ctx.cards.picking;
+    if (pk && !pk.item) {
+      const off = ctx.cards.offer();
+      // the offer under the hand changed (the fight started, a fixture swapped it): the hold ends
+      if (!off || st.phase !== 'build' || (holdKey && offerKey(off) !== holdKey && ctx.cards.real)) { ctx.cards.picking = null; ctx.marks.clear('pick'); ctx.msg.release('kphold'); }
+      else if (pk.step === 2) {
+        // the 装卡确认 panel is gone (another fighter opened, Esc in the panel): back to step ① — the carriers glow again
+        const sel = ctx.inspector && ctx.inspector.selection;
+        if (!sel || sel.uid !== pk.uid) { pk.step = 1; pk.uid = null; pk.replace = null; pk.forced = null; remark(); }
+      }
+    }
+    const pk2 = ctx.cards.picking;
+    const holdLine = !!(pk2 && !pk2.item && pk2.step === 1) && !ctx.layout.phoneLike;
+    if (holdLine) ctx.msg.hold('kphold', esc(t('kpHoldMsg')), { prio: 25, kind: 'tip' });
+    else if (ctx.msg.has('kphold')) ctx.msg.release('kphold');
+    renderPopup(st);
+  }
+
+  // ───────────────────────────── the dock's hold page: the card in hand, what to do, 「‹ 放回」
+  function renderHold(state) {
+    const pk = ctx.cards.picking, ref = ctx.cards.pickRef(), off = ctx.cards.offer();
+    if (!pk || pk.item || !ref) { if (sigHold) { P.hold.innerHTML = ''; sigHold = ''; } return; }
+    const phone = ctx.layout.phonePages;
+    const v = cardView(shownRef(state.players[0], ref, !!(off && off.real)));
+    const n = carriers(state, ref).length;
+    const s = `${JSON.stringify(ref)}|${n}|${isZh()}|${phone}|${ctx.layout.touch}|${ctx.layout.w}|${ctx.layout.h}`;
+    if (s === sigHold) return;
+    sigHold = s;
+    const fit = `${t('kpFitFor', { fit: fitWords(ref.id) })} · ${t('kpFitN', { n })}`;
+    const strip = card({ layout: 'h', kind: v.kind, tag: 'div', cls: 'kh-card', gem: v.gem, icon: svg(v.icon), name: v.name, level: v.level, type: esc(fit), result: v.easyShort });
+    const head = phone ? t('kpHoldShort') : t(ctx.layout.touch ? 'kpHoldHeadTouch' : 'kpHoldHead', { card: v.name });
+    const back = `<button type="button" class="btn-sub kh-back" data-kh="back">${esc(t('kpPutBack'))}</button>`;
+    if (phone) P.hold.innerHTML = `<div class="kh phone"><div class="kh-head"><span class="kh-tw" data-hint-slot><b class="kh-title">${esc(head)}</b></span>${back}</div>${strip}</div>`;
+    else P.hold.innerHTML = `<div class="kh">${strip}<div class="kh-txt"><b>${esc(head)}</b><span>${esc(t(ctx.layout.touch ? 'kpHoldSubTouch' : 'kpHoldSub'))}</span></div>${back}</div>`;
     requestAnimationFrame(fitFaces);
-    P.pick.innerHTML = `<div class="pk"><div class="pk-col"><div class="pk-title">${esc(head)}</div>`
-      + (pk ? `<button type="button" class="btn-sub" data-pk="cancel">${esc(t(ctx.layout.touch ? 'pickCancelTouch' : 'pickCancel'))}</button>`
-        : `<button type="button" class="btn-sub" data-pk="reroll"${off.rerolls > 0 && !off.pending ? '' : ' aria-disabled="true"'}>${esc(off.pending ? t('rerollPendingBtn') : t('rerollBtn', { n: off.rerolls }))}</button>`   // P1c-3 终审 D-PENDING-REROLL
-        + `<button type="button" class="btn-sub${skipArm ? ' warn' : ''}" data-pk="skip">${esc(skip)}</button>`
-        + `<button type="button" class="btn-sub" data-pk="hide">${esc(t('pickHide'))}</button>`)
-      + `</div><div class="pk-cards">${faces}</div></div>`;
   }
+  P.hold.addEventListener('click', (e) => { if (e.target.closest('[data-kh="back"]')) putBack(); });
+  P.hold.addEventListener('pointerdown', (e) => e.stopPropagation());
 
-  // fix-verify PH-R2 / PH-R13: late fonts change the widths — the pick and bag pages are drawn and fitted again
-  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { sigPick = ''; sigBag = ''; if (ctx.refresh) ctx.refresh(); });
-  /** Final review D8-ENPICK: a desktop card whose whole sentence needs more lines than it shows (English at 1024)
-   *  writes its short sentence instead — never 「…a second, 4 s,…」. */
+  // fix-verify PH-R2 / PH-R13: late fonts change the widths — the popup, the hold and the bag pages are drawn and fitted again
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { sigPop = ''; sigHold = ''; sigBag = ''; if (ctx.refresh) ctx.refresh(); });
+  /** The strips of the hold and bag pages: a type line that cannot show its label and the first word after it goes
+   *  whole (P1c-3 终审 P-PV-7 / 收尾 F4); a short sentence that does not fit its line writes its one-line form (fix-verify
+   *  PH-R2). */
   function fitFaces() {
-    // P1c-3 终审 P-PV-7 / 收尾 F4: a type line that cannot show its label and the first word after it (「For: basic」
-    // 「装到：任意兵」) goes whole — never a 「For: …」 or 「装到：任…」 stub; the name beside it then has that room
-    for (const ty of document.querySelectorAll('.pk-rows .cf-h .cf-type, .bag .cf-h .cf-type')) hideStub(ty);
-    // 收尾 F4 (English landscape 「Dark Mendi…」): a card name that does not fit shrinks to 12 px before its ellipsis
-    for (const nm of document.querySelectorAll('.pk-rows .cf-h .cf-name > b')) fitText(nm, 12);
-    // fix-verify PH-R2: a phone strip (or the bag page's strip) whose short sentence does not fit its line(s) writes the
-    // English one-line form — never 「Poison 0.16× atk/s,…」 without its stack cap
-    for (const el of document.querySelectorAll('.pk-rows .pk-card[data-tiny-res], .bag .cf-h[data-tiny-res]')) {
+    for (const ty of document.querySelectorAll('.kh .cf-h .cf-type, .bag .cf-h .cf-type')) hideStub(ty);
+    for (const nm of document.querySelectorAll('.kh .cf-h .cf-name > b')) fitText(nm, 12);
+    for (const el of document.querySelectorAll('.bag .cf-h[data-tiny-res]')) {
       const res = el.querySelector('.cf-res');
       if (!res || !res.clientHeight) continue;
-      const box = res.clientHeight, st = res.style, d = st.display, c = st.webkitLineClamp, m = st.maxHeight;
+      const bx = res.clientHeight, st = res.style, d = st.display, c = st.webkitLineClamp, m = st.maxHeight;
       st.display = 'block'; st.webkitLineClamp = 'unset'; st.maxHeight = 'none';
       const need = res.scrollHeight;
       st.display = d; st.webkitLineClamp = c; st.maxHeight = m;
-      if (need > box + 2 || res.scrollWidth > res.clientWidth) res.innerHTML = el.dataset.tinyRes;
-    }
-    for (const el of P.pick.querySelectorAll('.pk-cards .pk-card[data-short-res]')) {
-      const res = el.querySelector('.cf-res');
-      if (!res || !res.clientHeight) continue;
-      const box = res.clientHeight, st = res.style, d = st.display, c = st.webkitLineClamp, m = st.maxHeight;
-      st.display = 'block'; st.webkitLineClamp = 'unset'; st.maxHeight = 'none';
-      const need = res.scrollHeight;
-      st.display = d; st.webkitLineClamp = c; st.maxHeight = m;
-      if (need > box + 2) res.innerHTML = el.dataset.shortRes;
+      if (need > bx + 2 || res.scrollWidth > res.clientWidth) res.innerHTML = el.dataset.tinyRes;
     }
   }
 
+  // ───────────────────────────── the item page 「囊」 (phones, narrow desktops; a fighter's ◇ on every size)
   function renderBag(state) {
     const items = ctx.cards.bar();
     const phone = ctx.layout.phoneLike;
@@ -34921,56 +35704,6 @@ const { resolveFighter } = __m[17];
   }
 
   // ───────────────────────────── clicks
-  P.pick.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-pk],[data-pick]');
-    if (!b) return;
-    const st = ctx.match && ctx.match.state;
-    if (!st) return;
-    if (b.dataset.pick != null) { startPick(+b.dataset.pick); return; }
-    const a = b.dataset.pk;
-    if (a === 'cancel') { ctx.cards.cancel(); barSel = -1; remark(); sigPick = ''; ctx.refresh(); }
-    else if (a === 'hide') { ctx.dock.selectTab('fighters', true); ctx.refresh(); }
-    else if (a === 'skip') {
-      if (!skipArm) { skipArm = true; sigPick = ''; ctx.refresh(); return; }
-      skipArm = false;
-      if (ctx.cards.real) { const r = ctx.cards.skip(b); if (r && r.ok) { ctx.audio.play('Coin', { vol: 0.6 }); sigPick = ''; } }
-      else ctx.msg.say(esc(t('fixtureOnly')), { kind: 'tip' });
-    } else if (a === 'reroll') {
-      if (!ctx.cards.real) { ctx.msg.say(esc(t('fixtureOnly')), { kind: 'tip' }); return; }
-      const off = ctx.cards.offer();
-      if (!off || off.pending) { ctx.msg.say(esc(t('rerollPending')), { kind: 'tip' }); return; }
-      if (off.rerolls <= 0) { ctx.msg.say(esc(t('rerollNone')), { kind: 'err' }); return; }
-      const r = ctx.cards.reroll(b);
-      if (r && r.ok) { ctx.audio.play('Coin', { vol: 0.4 }); skipArm = false; sigPick = ''; ctx.refresh(); }
-    }
-  });
-  P.pick.addEventListener('pointerdown', (e) => e.stopPropagation());
-
-  function startPick(i) {
-    const st = ctx.match && ctx.match.state;
-    const off = ctx.cards.offer();
-    if (!st || !off || !off.cards[i]) return;
-    // review D14-ENTRY: the three are shown from the result on; picking waits for the build phase
-    if (ctx.cards.real && st.phase !== 'build') { ctx.msg.say(esc(t('pickInBuild')), { kind: 'tip' }); return; }
-    if (off.cards[i].id === 'gold') {
-      // the 「金币」 card: nothing to place — the first click arms it, the second pays the skip gold (CARDS §3 顺延; like
-      // 跳过, never at one click — review D14-ENTRY)
-      if (goldArm !== i) { goldArm = i; sigPick = ''; ctx.refresh(); return; }
-      goldArm = -1;
-      if (!ctx.cards.real) { ctx.msg.say(esc(t('fixtureOnly')), { kind: 'tip' }); return; }
-      const r = ctx.cards.takeGold(i, null);
-      if (r && r.ok) { ctx.audio.play('Coin', { vol: 0.6 }); sigPick = ''; ctx.refresh(); }
-      return;
-    }
-    goldArm = -1;
-    barSel = -1;
-    ctx.cards.start(i);
-    remark();
-    sigPick = '';
-    ctx.audio.play('Hover', { vol: 1.4, rate: 1.2 });
-    ctx.refresh();
-  }
-
   /** Straight to the 装卡确认 state of fighter `uid` (the bag page opened from its ◇; UI §4.3). */
   function equipOn(src, uid) {
     if (!ctx.cards.startItem(src)) return;
@@ -35186,13 +35919,18 @@ const { resolveFighter } = __m[17];
     update(page, state) {
       if (dragOff && state.phase !== 'build') dragOff();
       if (scrapArm && (state.phase !== 'build' || !rbShown())) scrapArm();
-      if (page === 'pick') renderPick(state);
+      if (page === 'hold') renderHold(state);
       if (page === 'bag') renderBag(state);
       if (!ctx.cards.picking && ctx.marks.has && ctx.marks.has('pick')) ctx.marks.clear('pick');
     },
-    /** Field click while step ① is on: a glowing fighter becomes the carrier (step ②). */
+    sync,
+    key,
+    open,
+    later,
+    putBack,
     /** The fighters that glow for card ref (selftests, CARDS §10 #5). */
     carriersOf(ref) { const st = ctx.match && ctx.match.state; return st ? carriers(st, ref) : []; },
+    /** Field click while step ① is on (or another fighter in step ②, a reward card): a glowing fighter becomes the carrier. */
     pickTarget(uid) {
       const st = ctx.match && ctx.match.state;
       const pk = ctx.cards.picking;
@@ -35206,7 +35944,29 @@ const { resolveFighter } = __m[17];
     },
     startPick,
     remark,
-    invalidate() { sigPick = ''; sigBag = ''; skipArm = false; barSel = -1; goldArm = -1; },
+    /** A new offer of yours (cardOffer): it shows (a later 「稍后」 belongs to the round before). */
+    onOffer() { deferred = false; sigPop = ''; },
+    /** Phase changes: the result opens a new round of offers; the fight ends every popup (the sim pays the skip gold). */
+    onPhase(ph) {
+      if (ph === 'result' || ph === 'battle') { deferred = false; manual = false; reopenAt = 0; skipArm = false; goldArm = -1; }
+      if (ph === 'battle') { ctx.msg.release('kphold'); holdKey = ''; }
+      sigPop = ''; sigHold = '';
+    },
+    /** A new match. */
+    reset() { deferred = false; manual = false; reopenAt = 0; skipArm = false; goldArm = -1; holdKey = ''; shown = false; setHidden(pop, true); setClass(app, 'kp-on', false); setClass(app, 'kp-holding', false); sigPop = ''; sigHold = ''; },
+    /** A reward card equipped (index.js pickConfirm): the next offer pops up after the try-out (≈1.2 s). */
+    afterEquip() { manual = false; deferred = false; holdKey = ''; reopenAt = ctx.cards.pendingCount() ? performance.now() + 1200 : 0; sigPop = ''; ctx.msg.release('kphold'); },
+    invalidate() { sigPop = ''; sigHold = ''; sigBag = ''; skipArm = false; barSel = -1; goldArm = -1; },
+    /** 'popup' while the popup is up · 'hold' while a reward card is in hand (step ① or its 装卡确认) · null. */
+    get mode() { return shown ? 'popup' : holding() ? 'hold' : null; },
+    /** The dock shows the hold page (a reward card in hand, no fighter picked yet). */
+    get holdPage() { const p = ctx.cards.picking; return !!(p && !p.item && p.step === 1); },
+    get shown() { return shown; },
+    get deferred() { return deferred; },
+    /** The 「★ 奖励待选」 entry (desktop start column) / the gold start button (phones): a reward waits, the popup is closed. */
+    entryWanted(st) { return !!(st && st.phase === 'build' && !aiSeat(st) && ctx.cards.offer() && !shown && !holding() && performance.now() >= reopenAt); },
+    get root() { return pop; },
+    get box() { return box; },
     get picking() { return !!ctx.cards.picking; },
     get scrapArmed() { return !!scrapArm; },
     get dragging() { return !!dragOff; },
@@ -35247,7 +36007,6 @@ const { UNITS } = __m[1];
 const { MERCS } = __m[9];
 const { RALLY } = __m[15];
 const { EGGS } = __m[12];
-const { CREEPS } = __m[6];
 const { CARD_DROPS } = __m[3];
 
  function createUI({ audio, app }) {
@@ -35368,8 +36127,10 @@ const { CARD_DROPS } = __m[3];
       const c = ctx.cards.pickRef();   // the offer's card, or an item on its way (review D1-ITEMBAR)
       const kind = c && c.id && ctx.cardKind ? ctx.cardKind(c.id) : null;
       if (kind === 'skill' && cards.length >= 2 && pk.replace == null && !cards.some((x) => x.id === c.id)) { ctx.modals.errorAt(anchor, t(ctx.layout.touch ? 'pickDropTouch' : 'pickDrop')); return { ok: false }; }
+      const reward = !pk.item;
       if (!ctx.cards.confirm()) return { ok: false };
       ctx.pick.invalidate();
+      if (reward) ctx.pick.afterEquip();   // the next reward pops up after the try-out (ui-v3 §二 1)
       audio.play('Inherit', { vol: 0.8 });
       ctx.msg.say(esc(t('equipped')), { kind: 'legend' });
       ctx.marks.clear('pick');
@@ -35461,7 +36222,8 @@ const { CARD_DROPS } = __m[3];
     showReport() { ctx.dock.openPage(view.page === 'report' ? null : 'report'); },
     select(s) {
       if (!s) { ctx.inspector.close(); refresh(); return; }
-      if (s.uid && s.lane === 0 && ctx.cards.picking && ctx.cards.picking.step === 1 && ctx.pick.pickTarget(s.uid)) return;
+      const pk = ctx.cards.picking;
+      if (s.uid && s.lane === 0 && pk && (pk.step === 1 || (pk.step === 2 && !pk.item && pk.uid !== s.uid)) && ctx.pick.pickTarget(s.uid)) return;
       view.page = null;
       if (ctx.match && ctx.match.state.phase === 'battle') view.battlePage = null;
       ctx.inspector.open(s);
@@ -35676,44 +36438,31 @@ const { CARD_DROPS } = __m[3];
     const st = ctx.match && ctx.match.state;
     if (!st) return;
     const focus = view.lane;
-    let openPick = false;
     for (const e of events) {
       switch (e.type) {
         case 'cardOffer':
-          // CARDS §2: an elite / pickpocket / boss beaten → a three-choice in 「选卡」 (the tab flashes); the first one of
-          // an opening match opens the page itself while the countdown waits (UI §4.6). Comes before the build phase.
+          // CARDS §2: an elite / pickpocket / boss beaten → a three-choice. Comes in the result, before the build phase.
+          // 【用户已定·12-11】 掉卡弹窗 (ui-v3 §二): it pops up in the middle of the dimmed battlefield at once — greyed in
+          // the result's 3 s, pickable in the build phase — and the countdown keeps running (pick.js; the opening match's
+          // first pick still waits, the sim's tutorial hold). A card back from an undo sends no cardOffer.
           if (e.player === 0) {
-            const who = e.from && CREEPS[e.from.creep] ? L(CREEPS[e.from.creep]) : '';
-            ctx.msg.say(`${svg('star')} ${esc(t(e.tutorial ? 'cardOfferFirst' : 'cardOfferMsg', { who }))}`, { kind: 'legend', ms: e.tutorial ? 6000 : 3200 });
             audio.synth('discover');
-            // review D14-ENTRY: a boss's offer opens the page too (as the opening match's first one)
-            if (e.tutorial || (e.from && e.from.kind === 'boss')) openPick = true;
+            if (ctx.pick) ctx.pick.onOffer(e);
           }
           break;
         case 'phase':
+          if (ctx.pick) ctx.pick.onPhase(e.phase);
           if (e.phase === 'result') ctx.reportUntil = Infinity;
           if (e.phase === 'build') {
             ctx.reportUntil = performance.now() + 3000;   // phones: the report stays 3 s past the pause (review PH-06)
             if (lastReport) holdReport(st);   // the income is paid now: 「入账 +43」 (review R2-REPORT-INC)
             reholdReport();   // the result's 3 s are over: the report yields to tips again (prio 10)
             view.dockPeek = false;
-            // an offer page opened in the result (a boss, the opening's first pick) stays open into the build phase
-            const keepPick = view.tab === 'pick' && st.players[0].offers.length > 0;
-            view.tab = keepPick ? 'pick' : 'fighters';
+            // the card popup stays up into the build phase by itself (pick.js); the dock behind it opens on the shop
+            view.tab = 'fighters';
             view.page = null;
             view.battlePage = null;
             view.hlAttack = null;
-            // review D14-ENTRY (UI §4.6 首局): the opening's first pick — the carriers of its card glow at once and the
-            // guide line says what to do (the countdown waits)
-            const tut0 = st.players[0].offers[0];
-            if (tut0 && tut0.tutorial && !ctx.cards.picking) {
-              setTimeout(() => {
-                if (!ctx.match || ctx.match.state.phase !== 'build' || ctx.cards.picking || !ctx.cards.offer()) return;
-                view.tab = 'pick';
-                ctx.dock.selectTab('pick', true);
-                ctx.pick.startPick(0);   // the guide line is the intel strip's (UI §4.6 首局; hud.js pickGuideLine)
-              }, 0);
-            }
             // a new build phase opens on the shop
             ctx.inspector.close();
             if (e.wave > 1) audio.synth('chime');
@@ -35842,7 +36591,6 @@ const { CARD_DROPS } = __m[3];
       }
     }
     flushCombos();
-    if (openPick) { view.tab = 'pick'; ctx.dock.selectTab('pick', true); }
     ctx.tutorial.onEvents(events);
     ctx.viewctl.onEvents(events);
     ctx.inspector.onEvents(events, st);
@@ -35938,6 +36686,8 @@ const { CARD_DROPS } = __m[3];
     const k = e.key;
     if (k === 'Escape') {
       if (ctx.modals.any()) { if (ctx.modals.closeTop()) e.preventDefault(); return; }
+      // the card popup: Esc = 稍后再选; a reward card in hand (or its 装卡确认): back to the popup (ui-v3 §二 3)
+      if (ctx.match && ctx.pick.key('Escape')) { e.preventDefault(); return; }
       if (ctx.inspector.cancelPreview()) { e.preventDefault(); return; }
       if (ctx.cards.picking) { ctx.cards.cancel(); if (ctx.items) ctx.items.clear(); ctx.pick.remark(); refresh(); return; }
       if (ctx.placement.cancel()) { e.preventDefault(); return; }
@@ -35951,19 +36701,25 @@ const { CARD_DROPS } = __m[3];
       if (view.lane === 1) { setLane(0); return; }
       return;
     }
+    // the card popup (or a reward card in hand) owns the dock: no undo under it (the card would come back mid-pick)
+    const kpLock = ctx.match ? ctx.pick.mode : null;
     if (ctx.match && !ctx.modals.any() && (e.ctrlKey || e.metaKey) && !e.altKey && (k === 'z' || k === 'Z')) {
       e.preventDefault();
-      actions.undo();
+      if (!kpLock) actions.undo();
       return;
     }
     if (!ctx.match || ctx.modals.any() || e.ctrlKey || e.metaKey || e.altKey) return;
     const st = ctx.match.state;
     const page = ctx.dock.page;
+    // the popup takes 1–3 · R · X (ui-v3 §二 2); other digits and the dock's keys wait while it is up
+    if (ctx.pick.key(k)) { e.preventDefault(); return; }
+    const lkp = k.length === 1 ? k.toLowerCase() : '';
+    if (kpLock === 'popup' && ['t', 'u', 's', 'b'].includes(lkp)) return;
+    if (kpLock === 'hold' && lkp === 't') return;
     if (k >= '1' && k <= '9') {
       e.preventDefault();
-      // the open page decides: the barracks' nine cells, the three cards, else the shop's seven fighters
+      // the open page decides: the barracks' nine cells, else the shop's seven fighters
       if (page === 'throne') { ctx.throne.hireIndex(+k - 1); return; }
-      if (page === 'pick') { if (+k <= 3) ctx.pick.startPick(+k - 1); return; }
       const c = ctx.dock.cardByIndex(+k - 1);
       if (c) {
         if (st.phase !== 'build') { ctx.modals.errorAt(c.el, t('place.battle').replace(/^✗\s*/, '')); return; }
@@ -35975,7 +36731,7 @@ const { CARD_DROPS } = __m[3];
       return;
     }
     if (k === 'Enter' && (ctx.inspector.previewing || (ctx.cards.picking && ctx.cards.picking.step === 2))) { e.preventDefault(); ctx.inspector.confirm(); return; }
-    if (k === ' ' || k === 'Spacebar') { e.preventDefault(); actions.ready(); return; }
+    if (k === ' ' || k === 'Spacebar') { e.preventDefault(); ctx.dock.startPress(); return; }   // two presses with a reward unchosen
     if (k === 'Tab') { e.preventDefault(); actions.toggleLane(); return; }
     const lk0 = k.toLowerCase();
     if (lk0 === 't') { if (page === 'throne' || view.battlePage === 'throne') actions.closeThrone(); else actions.openThrone(); return; }
@@ -35986,7 +36742,6 @@ const { CARD_DROPS } = __m[3];
     if (k === 'p' || k === 'P') { actions.togglePause(); return; }
     if (k === '+' || k === '=') { actions.setSpeed(view.speed + 1); return; }
     if (k === '-' || k === '_') { actions.setSpeed(view.speed - 1); return; }
-    if (page === 'pick' && (lk0 === 'x' || lk0 === 'r')) { const b = ctx.dock.pages.pick.querySelector(`[data-pk="${lk0 === 'x' ? 'skip' : 'reroll'}"]`); if (b) b.click(); return; }
     const sel = ctx.inspector.selection;
     if (sel && sel.uid && sel.lane === 0 && st.phase === 'build') {
       if (lk0 === 'u') { ctx.inspector.previewFirst(); return; }
@@ -36047,6 +36802,7 @@ const { CARD_DROPS } = __m[3];
       view.battlePage = null;
       view.boardHeld = false;
       ctx.cards.picking = null;
+      if (ctx.pick) ctx.pick.reset();
       ctx.msg.release('report');
       view.autoplay = !!o.autoplay;
       view.speed = clamp(Math.round(o.speed || settings.get('speed') || 1), 1, 3);
@@ -36077,6 +36833,8 @@ const { CARD_DROPS } = __m[3];
       ctx.inspector.close();
       ctx.tutorial.finish(false);
       ctx.marks.clearAll();
+      ctx.cards.picking = null;
+      if (ctx.pick) ctx.pick.reset();   // the card popup never outlives its match (the menu comes next)
       ctx.match = null;
       // nothing of the old match may outlive it: a pausing modal left open (e.g. the pause menu or a confirm) would sit
       // over the menu and keep the NEXT match paused forever
@@ -36551,7 +37309,7 @@ const { UNITS } = __m[1];
 const { routeOf } = __m[2];
 const { CARDS, CARD_IDS, CARD_DROPS } = __m[3];
 const { resolveFighter } = __m[17];
-const { takeCheck } = __m[5];
+const { takeCheck, skipGoldOf } = __m[5];
 const { cardView } = __m[75];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -36620,7 +37378,8 @@ function inDock(el) {
 const keyUp = (k) => document.body.dispatchEvent(new KeyboardEvent('keyup', { key: k, bubbles: true, cancelable: true }));
 
 /** UI §7 不浮层: every visible, painted element that overlaps the battlefield and is not the canvas or on the white
- *  list (damage numbers, foot marks, drag shadow, card / coin flights, the opponent border) — none allowed.
+ *  list (damage numbers, foot marks, drag shadow, card / coin flights, the opponent border) — none allowed, except the
+ *  card popup (#pickpop, docs/tasks/ui-v3.md §二, 【用户已定·12-11】: the only panel allowed over the battlefield).
  *  Full-screen menus and dialogs (.modal-wrap) are pages, not floats. */
  function floatingOverStage() {
   const stage = document.getElementById('stage');
@@ -36629,7 +37388,7 @@ const keyUp = (k) => document.body.dispatchEvent(new KeyboardEvent('keyup', { ke
   const bad = [];
   for (const el of document.querySelectorAll('body *')) {
     if (el === stage || stage.contains(el) || el.contains(stage)) continue;
-    if (el.closest('.foot-marks, #fx-text, .drag-ghost, .fly, .modal-wrap, #selftest-out, script, style, noscript')) continue;
+    if (el.closest('.foot-marks, #fx-text, .drag-ghost, .fly, .modal-wrap, #pickpop, #selftest-out, script, style, noscript')) continue;
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) continue;
     const ix = Math.min(r.right, s.right) - Math.max(r.left, s.left), iy = Math.min(r.bottom, s.bottom) - Math.max(r.top, s.top);
@@ -36686,7 +37445,7 @@ function shownRect(el, r) {
 
  function targetIssues(min, gap) {
   const sel = 'button, [role="button"], .tab, .bk-cell, .cf, .slot, .it-cell, [data-act], [data-pick], [data-opt], [data-tab]';
-  const roots = ['#topbar', '#dock', '#intel'].map((q) => document.querySelector(q)).filter(Boolean);
+  const roots = ['#topbar', '#dock', '#intel', '#pickpop'].map((q) => document.querySelector(q)).filter(Boolean);
   const els = [];
   const name = (el) => `${el.tagName.toLowerCase()}.${(typeof el.className === 'string' ? el.className : '').trim().split(/\s+/).slice(0, 2).join('.')}`;
   const hiddenT = [];
@@ -36812,11 +37571,16 @@ async function ready(G) {
     const card = (i) => ui.dock.cardByIndex(i).el;
     const U = (id) => me().board.filter((b) => b.unitId === id);
 
+    // ?part=a runs steps 1–19, ?part=b step 20 (a fresh match: evolve, the card popup, the item bar, the 24 cards), ?part=c
+    // steps 21–22 (the match played out, the opening): the software-3D run in three gated calls
+    const part = new URLSearchParams(location.search).get('part') || '';
+    let p = null;
+    if (part === '' || part === 'a') {
     // 1 arm a card
     await clickEl(card(1));
     check('arm card', ui.view.armed === lancerId, `armed=${ui.view.armed}`);
     // the aim result is a line in the resource bar's right segment (UI §5.1), never a tip over the field
-    let p = cellXY(G, 4, 1);
+    p = cellXY(G, 4, 1);
     hover(p.x, p.y);
     await frames(2);
     const msgEl = document.querySelector('#dock .msg');
@@ -36956,9 +37720,9 @@ async function ready(G) {
     check('resource bar: gold + income + population', goldTxt === String(Math.floor(me().gold)) && popTxt === `${me().pop}/${me().popCap}` && belowStage(document.querySelector('#dock .rb')), `gold "${goldTxt}", pop "${popTxt}"`);
     const sides = ['#topbar .side.me .sd-nums', '#topbar .side.opp .sd-nums'].map((q) => document.querySelector(q));
     check('top bar: both sides, mirrored numbers', sides.every((x) => x && x.querySelectorAll('.sd-n').length === 3) && !!document.querySelector('#topbar .side.opp .sd-pct'));
-    // 13 the tabs: 兵种 / 兵营 / 强化 (选卡 only while a card waits)
+    // 13 the tabs: 兵种 / 兵营 / 强化 (no 「选卡」 tab: the three-choice is the card popup, ui-v3 §二 4)
     const tabsVis = [...document.querySelectorAll('#dock .tab')].filter((x) => !x.hidden).length;
-    check('tabs: fighters / barracks / upgrades', tabsVis === 3 && !!ui.dock.tabEl('fighters') && !!ui.dock.tabEl('barracks') && !!ui.dock.tabEl('upgrades') && ui.dock.tabEl('pick').hidden, `tabs ${tabsVis}`);
+    check('tabs: fighters / barracks / upgrades (no 「选卡」 tab)', tabsVis === 3 && !!ui.dock.tabEl('fighters') && !!ui.dock.tabEl('barracks') && !!ui.dock.tabEl('upgrades') && !ui.dock.tabEl('pick') && !document.querySelector('#dock .tab[data-tab="pick"]'), `tabs ${tabsVis}`);
     check('start button in the bottom bar', belowStage(ui.hud.readyButton()));
     // 14 clicking your throne opens the throne panel (造兵选择) in the content area
     insp.close();
@@ -36988,7 +37752,7 @@ async function ready(G) {
       await frames(2);
       check('weakness highlight clears', !document.querySelector('#dock .cf.hl-atk'));
     } else check('weakness → shop highlight', false, 'no weakness button');
-    check('build: nothing floats over the battlefield', floatingOverStage().length === 0, floatingOverStage().slice(0, 4).map(descr).join(' | '));
+    check('build: nothing floats over the battlefield (the card popup is the only exception, and it is not up)', floatingOverStage().length === 0 && !document.querySelector('#pickpop:not([hidden])'), floatingOverStage().slice(0, 4).map(descr).join(' | '));
     // 16 pause / speed / lane view
     key('p');
     await frames(2);
@@ -37040,6 +37804,27 @@ async function ready(G) {
     if (rep) { await clickEl(rep); await frames(2); }
     check('report line → full page', ui.dock.page === 'report' && !!ui.dock.pages.report.querySelector('.rp-grid'));
     key('Escape'); await frames(2);
+    // ui-v3 §二 1: an offer in the result's 3 s — the popup is up at once over the dimmed field, the cards greyed with
+    // 「结算中 · n 秒后可选」; a click shakes the card and picks nothing; the buttons are grey
+    {
+      const o = G.match.grantOffer(0, { from: { kind: 'elite', creep: 'dusk_scout_elite' }, cards: [{ id: 'whetstone' }, { id: 'hawkeye' }, { id: 'hide_cloak' }] });
+      if (o) ui.onEvents([{ type: 'cardOffer', player: 0, no: o.no, wave: st().wave, from: o.from, cards: o.cards, skipGold: o.skipGold }]);
+      ui.ctx.refresh();
+      await frames(2);
+      const bx = document.querySelector('#pickpop:not([hidden]) .kp-box');
+      const tm = bx && bx.querySelector('.kp-time');
+      const c0 = bx && bx.querySelector('[data-pick="0"]');
+      if (c0) await clickEl(c0);
+      const shook = !!c0 && c0.classList.contains('shake');
+      const grey = !!bx && [...bx.querySelectorAll('[data-kp]')].every((b) => b.getAttribute('aria-disabled') === 'true');
+      check('popup: in the result\'s 3 s it is up at once — cards greyed, 「结算中 · n 秒后可选」, a click shakes the card and picks nothing',
+        st().phase === 'result' && !!bx && bx.classList.contains('wait') && !!tm && tm.dataset.k === 'wait' && tm.textContent.includes(t('kpWait', { s: 9 }).split(' · ')[0])
+          && !!c0 && c0.getAttribute('aria-disabled') === 'true' && shook && grey && !ui.ctx.cards.picking && me().offers.length === 1 && floatingOverStage().length === 0,
+        `${st().phase}, popup ${!!bx}, time 「${tm ? tm.textContent : ''}」, shook ${shook}, grey ${grey}, picking ${!!ui.ctx.cards.picking}`);
+      me().offers.length = 0;
+      ui.ctx.refresh();
+      await frames(1);
+    }
     ui.view.paused = false;
     ff(G, (s) => s.phase === 'build' && s.wave === 5, 60);
     await frames(8);
@@ -37144,7 +37929,9 @@ async function ready(G) {
     await frames(3);
     if (ui.view.paused) key('p');
     check('menus closed', !ui.modals.any());
+    }   // part a
 
+    if (part !== 'a' && part !== 'c') {
     // 20 evolve: fresh match, 6 scouts unlock the elf egg (6 raiders on the field for the orc one)
     G.app.restart();
     await until(() => G.match && G.match.state.wave === 1 && G.match.state.players[0].board.length === 0 && !ui.modals.isOpen('loading'), 300, 30);
@@ -37165,6 +37952,7 @@ async function ready(G) {
         G.match.setAI(0, null);
         await clickEl(ui.hud.readyButton());
         ff(G, (s) => s.phase === 'build' && s.wave >= 2 && s.players[0].gold >= costE, 900);
+        me().offers.length = 0;   // a drop on the way would pop the card popup over the scout this step clicks
       }
       await frames(4);
       const sc = me().board.find((b) => b.unitId === scoutId && !b.legendary);
@@ -37199,77 +37987,208 @@ async function ready(G) {
       } else check('evolve', false, 'no scout left');
     }
 
-    // 20b the card flow on real match data (P1c-3 ③a; cards still off in real matches, so the offer is granted): the
-    //     选卡 tab appears, a card → a glowing carrier → confirm puts the item on that fighter; skipping pays the skip gold
+    // 20b 掉卡弹窗 (docs/tasks/ui-v3.md §二, 【用户已定·12-11】) on real match data: an offer pops the popup in the middle of
+    //     the dimmed battlefield (the only thing allowed over it); shop, tabs, fighter clicks and digits cannot cover it;
+    //     R / X; 1 → the card in hand (carriers glow, the message line, the hold page) → Esc / right-click bring the popup
+    //     back; card → carrier → 装卡确认 (「‹ 取消」 brings it back) → 确认装上; 稍后 → the gold entry reopens it; offers
+    //     one by one; the last 10 s red; two presses on 开战; the boss's popup red with a banner; an undone card waits
     {
-      ui.inspector.close();
-      await frames(2);
-      const host = me().board.find((b) => b.unitId === lancerId) || me().board[0];
-      me().offers.length = 0;   // cards are on in real matches now: a real offer would sit in front of the granted one
-      if (host) { host.cards = []; host.item = null; }
-      G.match.grantOffer(0, { from: { kind: 'elite' }, cards: [{ id: 'whetstone' }, { id: 'poison_blade' }, { id: 'hawkeye' }] });
-      ui.ctx.refresh();
-      await frames(2);
-      const tabEl = document.querySelector('.tab[data-tab="pick"]');
-      check('cards: an offer shows the 选卡 tab', !!tabEl && !tabEl.hidden, tabEl ? `hidden ${tabEl.hidden}` : 'no tab');
-      ui.dock.selectTab('pick', true);
-      ui.ctx.refresh();
-      await frames(2);
-      const first = document.querySelector('[data-pick="0"]');
-      if (first) first.click();
-      await frames(2);
-      if (host) ui.actions.select({ uid: host.uid, lane: 0 });
-      await frames(3);
-      ui.inspector.confirm();
-      await frames(2);
-      const hb = host && me().board.find((b) => b.uid === host.uid);
-      check('cards: card → carrier → confirm equips it (match pickCard)', !!hb && !!hb.item && hb.item.id === 'whetstone' && me().offers.length === 0,
-        `item ${hb && hb.item ? hb.item.id : '-'}, offers ${me().offers.length}`);
-      G.match.grantOffer(0, { cards: [{ id: 'whetstone' }] });
-      const g0 = me().gold, sk = me().offers[0].skipGold;
-      ui.dock.selectTab('pick', true);
-      ui.ctx.refresh();
-      await frames(2);
-      for (let k = 0; k < 2; k++) { const b = document.querySelector('[data-pk="skip"]'); if (b) b.click(); await frames(2); }
-      check('cards: skipping pays the skip gold', me().offers.length === 0 && Math.round(me().gold - g0) === sk, `gold +${Math.round(me().gold - g0)} (skip ${sk})`);
       ui.inspector.close();
       ui.dock.selectTab('fighters', true);
       await frames(2);
-    }
-
-    // 20b-undo P1c-3 发布前 R-1: a skill card equipped, then Ctrl+Z — the line says 「撤销装卡 · 毒刃 回到「选卡」」 (never
-    //     「撤销招募 · +{n}」), the card waits on the 选卡 page again
-    {
-      ui.inspector.close();
-      await frames(2);
       const pl = me();
-      const host = pl.board.find((b) => (!b.cards || !b.cards.length) && takeCheck(pl, b, resolveFighter(b, { combos: pl.combos }), { id: 'poison_blade', lv: 1 }).ok);
-      pl.offers.length = 0;
-      G.match.grantOffer(0, { from: { kind: 'elite' }, cards: [{ id: 'poison_blade' }, { id: 'thorns' }, { id: 'frenzy' }] });
-      ui.dock.selectTab('pick', true);
-      ui.ctx.refresh();
+      pl.offers.length = 0; pl.undo.length = 0;
+      ui.view.paused = true;   // the countdown must not run out during these steps (the popup itself never pauses it)
+      const box = () => document.querySelector('#pickpop:not([hidden]) .kp-box');
+      const popOpen = () => !!box();
+      const host = pl.board.find((b) => b.unitId === lancerId) || pl.board.find((b) => takeCheck(pl, b, resolveFighter(b, { combos: pl.combos }), { id: 'poison_blade', lv: 1 }).ok) || pl.board[0];
+      const grant = (cards, from, extra) => {
+        const o = G.match.grantOffer(0, { from: from || { kind: 'elite', creep: 'dusk_scout_elite' }, cards });
+        if (o) { Object.assign(o, extra || {}); ui.onEvents([{ type: 'cardOffer', player: 0, no: o.no, wave: st().wave, from: o.from, cards: o.cards, skipGold: o.skipGold, tutorial: !!o.tutorial }]); }
+        ui.ctx.refresh();
+        return o;
+      };
+      const redOf = (el) => { const m = el ? getComputedStyle(el).backgroundImage.match(/rgba?\([^)]+\)/g) || [] : []; const rs = m.map((x) => +x.slice(x.indexOf('(') + 1).split(',')[0]); return rs.length ? rs.reduce((a, b) => a + b, 0) / rs.length : 0; };
+      // ① up over the dimmed field, inside and centred in the battlefield; the top bar and the dock stay in view
+      if (host) { host.cards = []; host.item = null; }
+      grant([{ id: 'whetstone' }, { id: 'poison_blade' }, { id: 'hawkeye' }], null, { drop: 'dusk_scout_elite' });
       await frames(2);
-      const first = document.querySelector('[data-pick="0"]');
-      if (first) first.click();
+      const sr = document.getElementById('stage').getBoundingClientRect();
+      const dimEl = document.querySelector('#pickpop .kp-dim');
+      const dr = dimEl ? dimEl.getBoundingClientRect() : null;
+      const br = box() ? box().getBoundingClientRect() : null;
+      const inStage = !!br && br.left >= sr.left - 1 && br.right <= sr.right + 1 && br.top >= sr.top - 1 && br.bottom <= sr.bottom + 1;
+      const centred = !!br && Math.abs((br.left + br.right) / 2 - (sr.left + sr.right) / 2) < 3 && Math.abs((br.top + br.bottom) / 2 - (sr.top + sr.bottom) / 2) < 3;
+      const dimOk = !!dr && Math.abs(dr.left - sr.left) < 1.5 && Math.abs(dr.top - sr.top) < 1.5 && Math.abs(dr.width - sr.width) < 1.5 && Math.abs(dr.height - sr.height) < 1.5;
+      const cardsN = box() ? box().querySelectorAll('[data-pick]').length : 0;
+      const head = box() ? box().querySelector('.kp-title').textContent : '';
+      const btns = box() ? ['reroll', 'skip', 'later'].every((k) => !!box().querySelector(`[data-kp="${k}"]`)) : false;
+      const eliteRed = redOf(box() && box().querySelector('.kp-head'));
+      check('popup: an offer pops the card popup in the middle of the dimmed battlefield (top bar and dock not covered, no 「选卡」 tab)', popOpen() && inStage && centred && dimOk && cardsN === 3 && btns && head.length > 0 && !ui.dock.tabEl('pick'),
+        `open ${popOpen()}, box ${br ? [br.left, br.top, br.width, br.height].map(Math.round) : '-'} in stage ${[sr.left, sr.top, sr.width, sr.height].map(Math.round)} (inside ${inStage}, centred ${centred}), dim ${dimOk}, cards ${cardsN}, 「${head}」`);
+      check('popup: nothing but the popup floats over the battlefield', floatingOverStage().length === 0 && popOpen(), floatingOverStage().slice(0, 4).map(descr).join(' | '));
+      // ② the shop and the tabs fade and take no clicks; gold, population and the start button stay
+      const hitIn = (el) => { if (!el) return false; const c = center(el); const a0 = document.elementFromPoint(c.x, c.y); return !!a0 && el.contains(a0); };
+      const shopHit = ui.layout.phoneLike ? false : hitIn(card(0)), tabHit = hitIn(ui.dock.tabEl('barracks')), startHit = hitIn(ui.hud.readyButton());
+      const goldOp = +getComputedStyle(document.querySelector('#dock .rb-goldbox')).opacity;
+      check('popup: the shop and the tabs take no clicks; gold, population and the start button stay', !shopHit && !tabHit && startHit && goldOp === 1 && document.querySelector('#dock').dataset.kp === 'popup',
+        `shop ${shopHit}, tab ${tabHit}, start ${startHit}, gold opacity ${goldOp}, dock ${document.querySelector('#dock').dataset.kp}`);
+      // ③ a click on the dimmed field (a fighter's cell beside the box, else the field beside it), a tab click, digit 5 and
+      //   T leave it on top (a click on the box itself is the popup's)
+      const bx3 = box().getBoundingClientRect();
+      const beside = (q) => !!q && (q.x < bx3.left - 4 || q.x > bx3.right + 4 || q.y < bx3.top - 4 || q.y > bx3.bottom + 4) && q.x > sr.left + 4 && q.x < sr.right - 4 && q.y > sr.top + 4 && q.y < sr.bottom - 4;
+      const fp = pl.board.map((b) => cellXY(G, b.col, b.row)).find(beside) || { x: sr.left + Math.max(8, (bx3.left - sr.left) / 2), y: (sr.top + sr.bottom) / 2 };
+      const onDim = !!document.elementFromPoint(fp.x, fp.y) && document.elementFromPoint(fp.x, fp.y).classList.contains('kp-dim');
+      await clickAt(fp.x, fp.y);
+      const t2 = ui.dock.tabEl('barracks');
+      if (t2) await clickEl(t2);
+      key('5'); key('t');
       await frames(2);
+      check('popup: a click on the dimmed field, a tab click, digit 5 and T leave it on top', onDim && popOpen() && !ui.inspector.selection && !ui.ctx.cards.picking && ui.view.tab === 'fighters' && !ui.view.armed && ui.dock.page !== 'throne',
+        `dim ${onDim} at ${Math.round(fp.x)},${Math.round(fp.y)}, open ${popOpen()}, selection ${!!ui.inspector.selection}, picking ${!!ui.ctx.cards.picking}, tab ${ui.view.tab}, armed ${ui.view.armed}, page ${ui.dock.page}`);
+      // ④ R rerolls (2 → 1, the two other cards change), X twice skips for the skip gold (the first X arms)
+      const r0 = pl.rerolls, ids0 = pl.offers[0] ? pl.offers[0].cards.map((c) => c.id).join() : '';
+      key('r'); await frames(2);
+      const rerolled = pl.rerolls === r0 - 1 && !!pl.offers[0] && pl.offers[0].cards.map((c) => c.id).join() !== ids0 && popOpen();
+      const g0 = pl.gold, sk = pl.offers[0] ? pl.offers[0].skipGold : -1;
+      key('x'); await frames(2);
+      const armTxt = (box() && (box().querySelector('[data-kp="skip"]') || {}).textContent) || '';
+      key('x'); await frames(2);
+      check('popup: R rerolls, X twice skips for the skip gold (the first X turns the button into 「再按确认跳过」)', rerolled && armTxt === t('kpSkipArm') && pl.offers.length === 0 && Math.round(pl.gold - g0) === sk && !popOpen(),
+        `rerolls ${r0}→${pl.rerolls} (cards changed ${rerolled}), armed 「${armTxt}」, gold +${Math.round(pl.gold - g0)}/${sk}, open ${popOpen()}`);
+      // ⑤ 1 → the card in hand: popup closed, the carriers glow, the message line, the hold page; Esc brings it back; the
+      //   same after a click, with a right-click
+      grant([{ id: 'whetstone' }, { id: 'poison_blade' }, { id: 'hawkeye' }]);
+      await frames(2);
+      key('1'); await frames(2);
+      const holdMsg = (document.querySelector('#dock .msg') || {}).textContent || '';
+      const held = !popOpen() && !!ui.ctx.cards.picking && ui.ctx.cards.picking.step === 1 && ui.marks.uids('pick').length > 0 && ui.dock.page === 'hold'
+        && !!ui.dock.pages.hold.querySelector('[data-kh="back"]') && (ui.layout.phoneLike || holdMsg.includes(t('kpHoldMsg').split(' · ')[0]));
+      key('Escape'); await frames(2);
+      const backEsc = popOpen() && !ui.ctx.cards.picking && !ui.marks.has('pick');
+      const c1 = box() && box().querySelector('[data-pick="1"]');
+      if (c1) await clickEl(c1);
+      const held2 = !popOpen() && !!ui.ctx.cards.picking;
+      const sp = cellXY(G, 4, 4);
+      document.getElementById('stage').dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: sp.x, clientY: sp.y, button: 2 }));
+      await frames(2);
+      const backRight = popOpen() && !ui.ctx.cards.picking;
+      check('popup: 1 takes a card in hand — popup closed, carriers glow, 「点发光的兵装上 · 右键或 Esc 放回」, the hold page; Esc and right-click bring the popup back', held && backEsc && held2 && backRight,
+        `held ${held} (page ${ui.dock.page}, glow ${ui.marks.uids('pick').length}, line 「${holdMsg.slice(0, 32)}」), Esc ${backEsc}, click ${held2}, right-click ${backRight}`);
+      // ⑥ card → a glowing fighter → 装卡确认; 「‹ 取消」 brings the popup back; again → 确认装上 equips it (pickCard)
+      const c0 = box() && box().querySelector('[data-pick="0"]');
+      if (c0) await clickEl(c0);
+      if (host) ui.actions.select({ uid: host.uid, lane: 0 });
+      await frames(3);
+      const step2 = !!ui.ctx.cards.picking && ui.ctx.cards.picking.step === 2 && ui.dock.page === 'unit' && !popOpen();
+      const cancelB = ui.inspector.el && ui.inspector.el.querySelector('[data-act="pickCancel"]');
+      if (cancelB) await clickEl(cancelB);
+      const backCancel = popOpen() && !ui.ctx.cards.picking && !ui.inspector.selection;
+      const c0b = box() && box().querySelector('[data-pick="0"]');
+      if (c0b) await clickEl(c0b);
       if (host) ui.actions.select({ uid: host.uid, lane: 0 });
       await frames(3);
       ui.inspector.confirm();
       await frames(2);
       const hb = host && pl.board.find((b) => b.uid === host.uid);
-      const equipped = !!hb && (hb.cards || []).some((c) => c.id === 'poison_blade');
-      const g0 = pl.gold;
+      check('popup: card → glowing fighter → 装卡确认 (「‹ 取消」 brings the popup back) → 确认装上 equips it (match pickCard)', step2 && backCancel && !!hb && !!hb.item && hb.item.id === 'whetstone' && pl.offers.length === 0 && !popOpen(),
+        `step ② ${step2}, 取消 → popup ${backCancel}, item ${hb && hb.item ? hb.item.id : '-'}, offers ${pl.offers.length}`);
+      // ⑦ 稍后再选 (and Esc) → the gold entry (desktop ≥ 104×56 / phones: the gold start button) opens it again
+      grant([{ id: 'poison_blade' }, { id: 'thorns' }, { id: 'frenzy' }]);
+      await frames(2);
+      const lt = box() && box().querySelector('[data-kp="later"]');
+      if (lt) await clickEl(lt);
+      await frames(1);
+      const pend = ui.layout.phoneLike ? ui.dock.startButton() : ui.dock.pendButton;
+      const pr = pend ? pend.getBoundingClientRect() : null;
+      const entryOk = !popOpen() && !!pend && !pend.hidden && !!pr && pr.width > 0 && (ui.layout.phoneLike ? pend.classList.contains('pend') : pr.width >= 103.5 && pr.height >= 55.5);
+      if (pend) await clickEl(pend);
+      const reopened = popOpen();
+      key('Escape'); await frames(2);
+      const escLater = !popOpen() && ui.pick.deferred;
+      if (pend) await clickEl(pend);
+      check('popup: 稍后再选 (or Esc) → the gold 「★ 奖励待选」 (≥ 104×56; phones: the gold start button) opens it again', entryOk && reopened && escLater && popOpen(),
+        `entry ${entryOk} (${pr ? `${Math.round(pr.width)}×${Math.round(pr.height)}` : '-'}), reopened ${reopened}, Esc ${escLater}`);
+      // ⑧ several rewards come one by one: the time line says how many more; the next pops after a skip
+      grant([{ id: 'hawkeye' }], { kind: 'thief', creep: 'dusk_thief' });
+      await frames(2);
+      const n0 = pl.offers.length;
+      const t0 = box() ? box().querySelector('.kp-time').textContent : '';
+      for (let k = 0; k < 2; k++) { const b = box() && box().querySelector('[data-kp="skip"]'); if (b) await clickEl(b); }
+      await frames(2);
+      const nextUp = popOpen() && pl.offers.length === n0 - 1 && (box().querySelector('.kp-title').textContent || '').includes(isZh() ? '扒手' : 'Pickpocket');
+      check('popup: several rewards come one by one (「还有 n 次」; the next pops after a skip, with its own portrait and title)', n0 === 2 && t0.includes(t('kpMore', { n: 1 })) && nextUp,
+        `offers ${n0} → ${pl.offers.length}, time 「${t0}」, next ${nextUp}`);
+      // ⑨ the last 10 s: red 「n 秒后自动跳过 · +N 金」
+      const left0 = st().phaseLeft;
+      st().phaseLeft = 8.2;
+      ui.ctx.refresh(); await frames(1);
+      const tm = box() && box().querySelector('.kp-time');
+      const red = !!tm && tm.dataset.k === 'late' && tm.textContent.startsWith(t('kpAuto', { s: 9, n: 0 }).split(' · ')[0]) && getComputedStyle(tm).color !== getComputedStyle(box().querySelector('.kp-title')).color;
+      const lateTxt = tm ? tm.textContent : '';
+      st().phaseLeft = left0;
+      ui.ctx.refresh(); await frames(1);
+      check('popup: the last 10 s turn the time line red — 「n 秒后自动跳过 · +N 金」', red, `「${lateTxt}」 ${tm ? tm.dataset.k : 'no time line'}`);
+      // ⑩ 开战 with a reward unchosen: the first press arms it (amber 「再按开战」), the second starts — the reward turns
+      //    into its skip gold
+      ui.view.paused = false;
+      const g1 = pl.gold, skN = pl.offers.reduce((a, o) => a + o.skipGold, 0);
+      await clickEl(ui.hud.readyButton());
+      const armed = st().phase === 'build' && ui.dock.startArmed && popOpen() && (ui.hud.readyButton().textContent || '').includes(ui.layout.phoneLike ? t('kpStartArmPhone') : t('kpStartArm'));
+      await clickEl(ui.hud.readyButton());
+      await until(() => st().phase === 'battle', 80, 30);
+      ui.view.paused = true;
+      const goldGot = Math.round(pl.gold - g1);
+      check('popup: with a reward unchosen 开战 takes two presses (the first turns it amber 「再按开战」), then the reward turns into its skip gold', armed && st().phase === 'battle' && pl.offers.length === 0 && goldGot === skN && !popOpen(),
+        `armed ${armed}, phase ${st().phase}, gold +${goldGot}/${skN}, open ${popOpen()}`);
+      ui.view.paused = false;
+      ff(G, (s2) => s2.phase === 'build', 300);
+      pl.offers.length = 0;
+      ui.view.paused = true;
+      ui.ctx.refresh();
+      await frames(2);
+      // ⑪ the boss's loot: deep red, the gold 「首领战利品」 banner, the crowned portrait; its header's red channel ≥ 30 above
+      //   the elite's
+      grant([{ id: 'troll_heart' }, { id: 'whetstone' }, { id: 'rift_shard' }], { kind: 'boss', creep: 'dusk_troll_boss' });
+      await frames(2);
+      const bossRed = redOf(box() && box().querySelector('.kp-head'));
+      const banner = (box() && (box().querySelector('.kp-banner') || {}).textContent) || '';
+      check('popup: the boss\'s loot is red with the 「首领战利品」 banner and a crowned portrait (header red +30/255 or more over the elite\'s)', popOpen() && box().classList.contains('boss') && banner === t('kpBossBanner') && !!box().querySelector('.kp-face.boss .kp-crown') && bossRed - eliteRed >= 30,
+        `boss ${popOpen() && box().classList.contains('boss')}, banner 「${banner}」, red ${Math.round(bossRed)} vs ${Math.round(eliteRed)}`);
+      pl.offers.length = 0;
+      ui.ctx.refresh(); await frames(1);
+      // ⑫ P1c-3 发布前 R-1 + ui-v3 §二 1: a skill card equipped, then Ctrl+Z — the line says 「撤销装卡」 with its name (no gold);
+      //   the card waits behind the gold entry (it does not pop up by itself) and opens alone, without a reroll
+      const host2 = pl.board.find((b) => (!b.cards || !b.cards.length) && takeCheck(pl, b, resolveFighter(b, { combos: pl.combos }), { id: 'poison_blade', lv: 1 }).ok);
+      grant([{ id: 'poison_blade' }, { id: 'thorns' }, { id: 'frenzy' }]);
+      await frames(2);
+      const f0 = box() && box().querySelector('[data-pick="0"]');
+      if (f0) await clickEl(f0);
+      if (host2) ui.actions.select({ uid: host2.uid, lane: 0 });
+      await frames(3);
+      ui.inspector.confirm();
+      await frames(2);
+      const hb2 = host2 && pl.board.find((b) => b.uid === host2.uid);
+      const equipped = !!hb2 && (hb2.cards || []).some((c) => c.id === 'poison_blade');
+      const g2 = pl.gold;
       window.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, bubbles: true, cancelable: true }));
       ui.ctx.refresh();   // read the line at once (slow 3D frames can outlast its 3 s)
       const line = ((document.querySelector('#dock .msg') || {}).textContent || '').trim();
-      const back = !!hb && !(hb.cards || []).some((c) => c.id === 'poison_blade') && pl.offers.length === 1 && pl.offers[0].cards[0].id === 'poison_blade';
-      const head = t('undoneCardAnon').split(' · ')[0];
-      check('cards 发布前 R-1: undoing a skill-card equip says 「撤销装卡」 with the card\'s name (no 「{n}」, no gold), the card waits on the 选卡 page again',
-        equipped && back && pl.gold === g0 && line.includes(head) && line.includes(cardView({ id: 'poison_blade', lv: 1 }).name) && !line.includes('{'),
-        `equipped ${equipped}, back ${back}, gold ${Math.round(pl.gold - g0)}, line 「${line}」`);
+      await frames(2);
+      const back = !!hb2 && !(hb2.cards || []).some((c) => c.id === 'poison_blade') && pl.offers.length === 1 && pl.offers[0].cards[0].id === 'poison_blade' && pl.offers[0].pending;
+      const hd = t('undoneCardAnon').split(' · ')[0];
+      const waits = !popOpen() && ui.pick.entryWanted(st());
+      const pend2 = ui.layout.phoneLike ? ui.dock.startButton() : ui.dock.pendButton;
+      if (pend2) await clickEl(pend2);
+      const alone = popOpen() && box().querySelectorAll('[data-pick]').length === 1 && !box().querySelector('[data-kp="reroll"]') && box().classList.contains('pend');
+      check('cards 发布前 R-1 + popup: undoing a skill-card equip says 「撤销装卡」 with the card\'s name (no gold); the card waits behind the gold entry and opens alone, no reroll',
+        equipped && back && pl.gold === g2 && (ui.layout.phoneLike || (line.includes(hd) && line.includes(cardView({ id: 'poison_blade', lv: 1 }).name) && !line.includes('{'))) && waits && alone,
+        `equipped ${equipped}, back ${back}, gold ${Math.round(pl.gold - g2)}, line 「${line}」, waits ${waits}, alone ${alone}`);
       pl.offers.length = 0;
       ui.inspector.close();
       ui.dock.selectTab('fighters', true);
+      ui.view.paused = false;
+      ui.ctx.refresh();
       await frames(2);
     }
 
@@ -37445,6 +38364,7 @@ async function ready(G) {
       // P1c-3 发布前 D-DRAG-BATTLE: a drag still in progress when the fight starts ends there — its ghost and its drop zone
       // (fixed where the resource bar was) go; the release that follows does nothing; the item stays
       ff(G, (s2) => s2.phase === 'build', 300);
+      pl.offers.length = 0;   // a drop of that wave would pop the card popup over the item bar
       ui.ctx.refresh(); await frames(2);
       let dragZone = false, dragGone = false, dragAfter = false;
       {
@@ -37515,10 +38435,9 @@ async function ready(G) {
         const before = sigOf(host);
         const dropKey = Object.keys(CARD_DROPS).find((k) => CARD_DROPS[k].card === id);
         G.match.grantOffer(0, { from: { kind: dropKey ? CARD_DROPS[dropKey].kind : 'elite', creep: dropKey || null }, cards: [ref] });
-        ui.dock.selectTab('pick', true);
         ui.ctx.refresh();
         await frames(2);
-        const face = document.querySelector('[data-pick="0"]');
+        const face = document.querySelector('#pickpop:not([hidden]) [data-pick="0"]');   // the card popup's card
         if (face) face.click();
         await frames(2);
         // #5 the glow is exactly the legal fighters; selecting an illegal one keeps the pick at step 1 (no preview)
@@ -37601,19 +38520,51 @@ async function ready(G) {
       ff(G, (s) => s.phase === 'build', 300);
       reset();
       await frames(2);
-      // the first pick of an opening match opens the 选卡 page by itself (UI §4.6; the countdown pause is a sim test)
+      // the opening's first pick pops the popup too; its time line says the countdown waits — and it does (the sim holds it)
+      const popOpen = () => !!document.querySelector('#pickpop:not([hidden]) .kp-box');
       ui.dock.selectTab('fighters', true);
       const go = G.match.grantOffer(0, { from: { kind: 'elite', creep: 'dusk_scout_elite' }, cards: [{ id: 'poison_blade' }] });
+      if (go) go.tutorial = true;
       ui.onEvents([{ type: 'cardOffer', player: 0, no: go.no, wave: st().wave, from: { kind: 'elite', creep: 'dusk_scout_elite' }, cards: go.cards, skipGold: go.skipGold, tutorial: true }]);
       ui.ctx.refresh();
       await frames(3);
-      const pt = document.querySelector('.tab[data-tab="pick"]');
-      check('cards: the first pick of an opening match opens the 选卡 page', !!pt && !pt.hidden && pt.classList.contains('on') && !!document.querySelector('[data-pick="0"]'), pt ? `tab ${pt.className}` : 'no tab');
+      const tmT = document.querySelector('#pickpop:not([hidden]) .kp-time');
+      const leftT = st().phaseLeft;
+      await sleep(400); await frames(3);
+      check('cards: the opening\'s first pick pops the popup, which says the countdown waits (it does: the sim\'s tutorial hold)', popOpen() && !!tmT && tmT.dataset.k === 'tut' && tmT.textContent === t('kpTut') && Math.abs(st().phaseLeft - leftT) < 0.01 && !ui.isPaused(),
+        `open ${popOpen()}, time 「${tmT ? tmT.textContent : ''}」, left ${leftT.toFixed(2)} → ${st().phaseLeft.toFixed(2)}`);
       me().offers.length = 0;
-      ui.dock.selectTab('fighters', true);
+      ui.ctx.refresh();
       await frames(2);
+      // 【用户已定·12-09 → 12-11】 选卡直接显示 → 掉卡弹窗: an ordinary elite's drop pops the popup at the result, it stays
+      // up into the build phase; Esc puts it away (the gold entry shows), the entry brings it back
+      {
+        const go2 = G.match.grantOffer(0, { from: { kind: 'elite', creep: 'dusk_scout_elite' }, cards: [{ id: 'poison_blade' }, { id: 'thorns' }, { id: 'frenzy' }] });
+        ui.onEvents([{ type: 'cardOffer', player: 0, no: go2.no, wave: st().wave, from: { kind: 'elite', creep: 'dusk_scout_elite' }, cards: go2.cards, skipGold: go2.skipGold }]);
+        ui.ctx.refresh();
+        await frames(3);
+        const opened = popOpen();
+        ui.onEvents([{ type: 'phase', phase: 'build', wave: st().wave }]);
+        ui.ctx.refresh();
+        await frames(3);
+        const kept = popOpen();
+        key('Escape');
+        ui.ctx.refresh();
+        await frames(3);
+        const away = !popOpen() && ui.pick.entryWanted(st()) && (ui.layout.phoneLike ? ui.dock.startButton().classList.contains('pend') : !ui.dock.pendButton.hidden);
+        if (ui.layout.phoneLike) await clickEl(ui.dock.startButton()); else await clickEl(ui.dock.pendButton);
+        const again = popOpen();
+        check('cards 12-11 掉卡弹窗: an ordinary elite\'s drop pops the popup in the result, it stays up into the build phase; Esc puts it away (the gold entry), the entry brings it back',
+          opened && kept && away && again, `opened ${opened}, kept into the build phase ${kept}, put away ${away}, back ${again}`);
+        me().offers.length = 0;
+        ui.ctx.refresh();
+        await frames(2);
+      }
     }
 
+    }   // part b
+
+    if (part !== 'a' && part !== 'b') {
     // 21 play the match out (AI on both seats): the result screen opens and the intel strip no longer announces a
     // next wave (after the last 暮光潮汐 wave there is none)
     ui.inspector.close();
@@ -37641,8 +38592,12 @@ async function ready(G) {
     await frames(3);
     const tu = tut.unitId;
     const glow = ui.dock.cardEl(tu);
-    check('opening: two placed, third card glows, timer held, the line in the intel strip', tut.step === 1 && U(tu).length === 2 && glow && glow.classList.contains('tut-glow') && ui.isPaused()
-      && !!document.querySelector('#intel .in-tut') && !!document.querySelector('.foot-marks .fm.tutcell:not([hidden])') && floatingOverStage().length === 0, `step ${tut.step}, ${U(tu).length} placed`);
+    {
+      const gl = !!glow && glow.classList.contains('tut-glow'), held = ui.isPaused(), line = !!document.querySelector('#intel .in-tut');
+      const cell = !!document.querySelector('.foot-marks .fm.tutcell:not([hidden])'), fl = floatingOverStage();
+      check('opening: two placed, third card glows, timer held, the line in the intel strip', tut.step === 1 && U(tu).length === 2 && gl && held && line && cell && fl.length === 0,
+        `step ${tut.step}, ${U(tu).length} placed, glow ${gl}, held ${held}, line ${line}, cell ${cell}, floats [${fl.slice(0, 3).map(descr).join(' | ')}]`);
+    }
     await clickEl(glow);
     p = cellXY(G, 4, 2);
     // click without waiting for frames afterwards: the three glow for 1.5 s of real time, and software 3D draws a
@@ -37661,6 +38616,7 @@ async function ready(G) {
     check('opening: first rally skill → marker at the caster', tut.step === 4 && !!sm && !sm.hidden && (sm.textContent || '').includes(RALLY[tu] ? (isZh() ? RALLY[tu].name : RALLY[tu].nameEn) : '?'), `step ${tut.step}, battle ${st().battleTime.toFixed(1)} s`);
     await until(() => !tut.active, 1500, 30);
     check('opening: done once', !tut.active && settings.get('openingDone') === true);
+    }   // part c
   } catch (e) {
     check('selftest crashed', false, (e && e.stack) || String(e));
   }
@@ -37695,7 +38651,12 @@ async function p1c1Demo(name, G) {
     const ev = G.match.drainEvents().filter((e) => e.type === 'discover');
     if (ev.length) ui.onEvents(ev);
     ui.msg.release('report'); ui.msg.clearTimed();
+    // the AI seat's last drop (dealt as the build phase began, before it thought) would pop the card popup over every
+    // fixture: the fixtures that show the popup grant their own offer
+    me().offers.length = 0;
   };
+  // the cardOffer the game sends with an offer (index.js → pick.js)
+  const offerEv = (o) => ui.onEvents([{ type: 'cardOffer', player: 0, no: o.no, wave: G.match.state.wave, from: o.from, cards: o.cards, skipGold: o.skipGold, tutorial: !!o.tutorial }]);
   const pickUnit = (pred) => me().board.find(pred || (() => true));
   const select = async (uid) => { ui.actions.select({ uid, lane: 0 }); await frames(3); };
   switch (name) {
@@ -37726,14 +38687,64 @@ async function p1c1Demo(name, G) {
       await clickAt(kp.x, kp.y);
       break;
     }
+    // ui-v3 §二 掉卡弹窗: the popup on fixture data (p-pick1: its first card picked — the hold page, the carriers glow)
     case 'p-pick': case 'p-pick1': {
       mid(name === 'p-pick1' ? 2 : 3);
       const f = fixtureBase();
       f.offer = offerFixture();
       ui.fixture = f;
-      ui.dock.selectTab('pick', true);
       ui.ctx.refresh();
       if (name === 'p-pick1') { await frames(2); ui.pick.startPick(0); }
+      break;
+    }
+    // ui-v3 §二 掉卡弹窗 on real data. p-popup-wait: the result's 3 s right after a real elite kill (the AI seat up to wave
+    // 2's battle, then ours) — the popup is already up, the cards greyed, 「结算中 · 3 秒后可选」; p-popup: the build phase
+    // (淬毒斥候: 毒刃 · 哥布林火药桶 · 厚皮披风); p-popup-hold: its first card in hand (the carriers glow, the message line,
+    // the dock's hold page); p-pending: 「稍后再选」 pressed and 开战 pressed once (desktop: the gold 「★ 奖励待选」 and the
+    // amber 「再按开战」; phones: the gold 「★ 先选奖励」); p-popup-boss: the wave-5 boss's loot (red, banner, crown, +20)
+    case 'p-popup-wait': {
+      G.match.setAI(0, 'normal'); ff(G, (s) => s.wave === 2 && s.phase === 'battle', 3000); G.match.setAI(0, null);
+      ff(G, (s) => s.phase === 'result', 900);
+      if (!me().offers.length) {
+        const o = G.match.grantOffer(0, { from: { kind: 'elite', creep: 'dusk_scout_elite' }, cards: [{ id: 'poison_blade', isNew: true }, { id: 'powder_keg' }, { id: 'hide_cloak' }] });
+        if (o) offerEv(o);
+      }
+      ui.msg.clearTimed();
+      window.__freezeSim = true;
+      ui.ctx.refresh();
+      await frames(2);
+      break;
+    }
+    case 'p-popup': case 'p-popup-hold': case 'p-pending': {
+      mid(3);
+      const o = G.match.grantOffer(0, { from: { kind: 'elite', creep: 'dusk_scout_elite' }, cards: [{ id: 'poison_blade', isNew: true }, { id: 'powder_keg' }, { id: 'hide_cloak' }] });
+      if (o) { o.drop = 'dusk_scout_elite'; offerEv(o); }
+      ui.onEvents([{ type: 'phase', phase: 'build', wave: G.match.state.wave }]);
+      ui.ctx.refresh();
+      await frames(2);
+      if (name === 'p-popup-hold') { ui.pick.startPick(0); await frames(2); }
+      if (name === 'p-pending') { ui.pick.later(); await frames(1); if (!ui.layout.phoneLike) ui.dock.startPress(); await frames(2); }
+      break;
+    }
+    case 'p-popup-boss': {
+      mid(6);
+      const o = G.match.grantOffer(0, { from: { kind: 'boss', creep: 'dusk_troll_boss' }, cards: [{ id: 'troll_heart' }, { id: 'whetstone' }, { id: 'rift_shard' }] });
+      if (o) { o.drop = 'dusk_troll_boss'; o.wave = 5; o.skipGold = skipGoldOf(5, o.cards); offerEv(o); }
+      ui.onEvents([{ type: 'phase', phase: 'build', wave: G.match.state.wave }]);
+      ui.ctx.refresh();
+      await frames(2);
+      break;
+    }
+    // a card back from an undo (fix-verify F11): the same popup with that one card, no reroll — opened from 「★ 奖励待选」
+    // (it never opens by itself)
+    case 'p-popup-undo': {
+      mid(3);
+      const o = G.match.grantOffer(0, { cards: [{ id: 'poison_blade' }], from: { kind: 'elite', creep: 'dusk_scout_elite' } });
+      if (o) { o.pending = true; o.undone = true; }
+      ui.ctx.refresh();
+      await frames(1);
+      ui.pick.open();
+      await frames(2);
       break;
     }
     case 'p-equip': case 'p-pick2': case 'p-pick3': {
@@ -37775,6 +38786,7 @@ async function p1c1Demo(name, G) {
     case 'p-short': mid(3); me().gold = 15; break;
     case 'p-result': {
       G.match.setAI(0, 'normal'); ff(G, (s) => s.wave === 3 && s.phase === 'result', 3000); G.match.setAI(0, null);
+      me().offers.length = 0;   // the AI seat's drop would pop the card popup (its own state: p-popup-wait)
       // deviation 8: nothing may float over the field at the very moment of the result (not 3 s later)
       ui.ctx.refresh();
       await frames(1);
@@ -37885,8 +38897,20 @@ async function p1c1Demo(name, G) {
       const f = fixtureBase();
       f.offer = { from: { name: '暮影裂魂', nameEn: 'Shade Splitter', kind: 'elite' }, cards: [{ id: 'carrion', lv: 2, lvFrom: 1 }, { id: 'poison_blade', isNew: true }, { id: 'frenzy', isNew: true }], rerolls: 2, skipGold: 8 };
       ui.fixture = f;
-      ui.dock.selectTab('pick', true);
       ui.ctx.refresh();
+      break;
+    }
+    // 【用户已定·12-09 / 12-11】 选卡直接显示 → 掉卡弹窗: an ordinary elite's drop (wave 2's, not a boss, not the opening's
+    // first) — the popup came up at the result and is still up in the build phase, through the same events the game sends
+    case 'p-pickauto': {
+      mid(3);
+      me().offers.length = 0;
+      ui.dock.selectTab('fighters', true);
+      const go = G.match.grantOffer(0, { cards: [{ id: 'poison_blade' }, { id: 'frenzy' }, { id: 'dark_mend' }], from: { kind: 'elite', creep: 'dusk_scout_elite' } });
+      ui.onEvents([{ type: 'cardOffer', player: 0, no: go.no, wave: G.match.state.wave, from: go.from, cards: go.cards, skipGold: go.skipGold }]);
+      ui.onEvents([{ type: 'phase', phase: 'build', wave: G.match.state.wave }]);
+      ui.ctx.refresh();
+      await frames(2);
       break;
     }
     // P1c-3 发布前 (交付 补拍): the help (R-2), the Upgrades page without the 「P2 起…」 line (R-4), a tier-3 barracks cell
@@ -37924,28 +38948,15 @@ async function p1c1Demo(name, G) {
       ui.ctx.refresh();
       break;
     }
-    // fix-verify PH-R12 / F13: the opening's first pick on real data — the countdown waits (「选卡中」), the carriers glow,
-    // the intel strip guides
+    // fix-verify PH-R12 / F13 → ui-v3 §二: the opening's first pick on real data — the popup says the countdown waits
+    // (「第一次选卡 · 倒计时等你选完」; the sim holds it); a card picked, the intel strip guides as before
     case 'p-firstpick': {
       mid(2);
       me().offers.length = 0;
       const o = G.match.grantOffer(0, { cards: [{ id: 'poison_blade' }, { id: 'frenzy' }, { id: 'dark_mend' }], from: { kind: 'elite', creep: 'dusk_scout_elite' } });
-      if (o) o.tutorial = true;
-      ui.dock.selectTab('pick', true);
+      if (o) { o.tutorial = true; offerEv(o); }
       ui.ctx.refresh();
       await frames(2);
-      ui.pick.startPick(0);
-      await frames(2);
-      break;
-    }
-    // fix-verify F11: a card back from an undo — 「待装：毒刃（撤销退回）· 开战前没装 +8 金」
-    case 'p-pending': {
-      mid(3);
-      me().offers.length = 0;
-      const o = G.match.grantOffer(0, { cards: [{ id: 'poison_blade' }], from: { kind: 'elite', creep: 'dusk_scout_elite' } });
-      if (o) { o.pending = true; o.undone = true; }
-      ui.dock.selectTab('pick', true);
-      ui.ctx.refresh();
       break;
     }
     // fix-verify F8: a fusion that leaves six cards (tablets: three columns)
@@ -38171,6 +39182,45 @@ function textIssues() {
   return out.slice(0, 40);
 }
 
+/** ui-v3 §二 7 (预览 A): the card popup, the hold page, 「★ 奖励待选」 and 开战 — text drawn under 12 px, and text spilling
+ *  out of its box (a card, a button, the box) by more than 1.5 px; plus the count of sub-12-px text on the whole screen
+ *  (the rest of the UI is preview B/C's). Report only. → { small: [...], spill: [...], smallAll: n } */
+function fitIssues() {
+  const roots = ['#pickpop', '#dock .startcol', '#dock .rb-start', '#dock .pg[data-page="hold"]'].map((q) => document.querySelector(q)).filter(Boolean);
+  const vis = (el) => { for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const c = getComputedStyle(e); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity < 0.05) return false; } return true; };
+  // (the boss's 「首领战利品」 ribbon is its own box: it sits on the popup's top edge by design)
+  const BOX = 'button, .cf, .kp-banner, .kp-box, .kp-head, .kp-row, .kp-detail, .start-pend, .start-big, .rb-start, .kh';
+  const small = [], spill = [];
+  const textsOf = (root) => {
+    const out = [];
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+      if (!n.nodeValue.trim() || !n.parentElement || n.parentElement.closest('[hidden], svg') || !vis(n.parentElement)) continue;
+      const rg = document.createRange(); rg.selectNodeContents(n);
+      const rs = [...rg.getClientRects()].filter((r) => r.width > 1 && r.height > 1);
+      if (rs.length) out.push({ n, el: n.parentElement, rs });
+    }
+    return out;
+  };
+  for (const root of roots) {
+    for (const x of textsOf(root)) {
+      const fs = parseFloat(getComputedStyle(x.el).fontSize);
+      const txt = x.n.nodeValue.trim().slice(0, 30);
+      if (fs < 11.95) small.push(`${txt} ${fs}px`);
+      const box = x.el.closest(BOX);
+      if (!box) continue;
+      const b = box.getBoundingClientRect();
+      let out = 0;
+      for (const r of x.rs) out = Math.max(out, b.left - r.left, r.right - b.right, b.top - r.top, r.bottom - b.bottom);
+      if (out > 1.5) spill.push(`${txt} out of ${box.className && typeof box.className === 'string' ? box.className.split(' ')[0] : box.tagName} by ${Math.round(out)}`);
+    }
+  }
+  let smallAll = 0;
+  const app = document.getElementById('app');
+  if (app) for (const x of textsOf(app)) if (parseFloat(getComputedStyle(x.el).fontSize) < 11.95) smallAll++;
+  return { small: small.slice(0, 20), spill: spill.slice(0, 20), smallAll };
+}
+
 // ───────────────────────────── screenshot states
  async function runDemo(name, G) {
   UI = G.ui;
@@ -38178,6 +39228,7 @@ function textIssues() {
   window.__floatingDescr = () => floatingOverStage().map(descr);
   window.__targets = targetIssues;
   window.__textIssues = textIssues;
+  window.__fitIssues = fitIssues;
   if (name === 'tutorial' || name === 'tutstorm') settings.set('openingDone', false);
   if (/^(menu|intro|webgl)$/.test(name)) return;
   await ready(G);
@@ -38886,3 +39937,5 @@ boot();
 })();
 })().catch((e) => { console.error(e); if (typeof window !== "undefined" && window.__bundleError) window.__bundleError(e); });
 </script>
+
+</html>

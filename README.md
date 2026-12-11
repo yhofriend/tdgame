@@ -2,21 +2,21 @@
 
 军团战争式（Legion-TD-like）1v1 对战塔防，浏览器里直接玩，不用安装。
 
-**在线试玩：** https://yhofriend.github.io/tdgame/
+**在线试玩：** https://yhofriend.github.io/tdgame/ （现在是 0.6 预览 A）
 
 - 电脑用 Chrome 或 Edge 打开最好。手机、平板也能玩（横屏、竖屏都可以，双指缩放），但还没在真机上大量测试，体验以电脑为准。
 - 有显卡加速时是 3D 画面；没有时会自动换成 2D 画面（同一批模型预先渲染），开局时会提示一次。设置里的「画面」可以手动切换，「画质」调低会更流畅。
 - 第一次打开要下载几十 MB 资源，请等进度条走完。
-- 离线版：在 [Releases](https://github.com/yhofriend/tdgame/releases/latest) 下载 `twilight-legion.html`（约 57 MB），双击用 Chrome 或 Edge 打开，不需要联网。
+- 离线版：在 [Releases](https://github.com/yhofriend/tdgame/releases/latest) 下载 `twilight-legion.html`（约 57 MB），双击用 Chrome 或 Edge 打开，不需要联网。Releases 里的离线文件还是 0.5 版，0.6 预览 A 只有在线版。
 
 ## 怎么玩
 
-备战阶段在自己的路线上摆兵、升级、合成、派兵，只用金币（每波收入加上本路的击杀赏金；派兵能让每波收入永久变多）。开战后暮生者从裂隙涌出，漏过防线的怪会去打你的王座，王座的圣坛会反击；对手派来的雇佣兵一冲过漏怪线就直接扣你的王座血量，随后消失。谁的王座先倒下谁输；打完 20 波还没分出胜负，再来最多 3 波「暮光潮汐」，之后比王座剩余血量，血量相同时整局王座承伤少的一方赢（中途回血不抵扣）。
+备战阶段在自己的路线上摆兵、升级、合成、派兵，只用金币（每波收入加上本路的击杀赏金；派兵能让每波收入永久变多）。开战后暮生者从裂隙涌出，怪和雇佣兵会去打整条路上离自己最近的兵，不会从空着的一边绕过去（同样近时先接着打正在打的，再打正前方的）；漏过防线的怪会去打你的王座，王座的圣坛会反击；对手派来的雇佣兵一冲过漏怪线就直接扣你的王座血量，随后消失。谁的王座先倒下谁输；打完 20 波还没分出胜负，再来最多 3 波「暮光潮汐」，之后比王座剩余血量，血量相同时整局王座承伤少的一方赢（中途回血不抵扣）。
 
 - 兵营：第 3 波起可以把雇佣兵派到对手的路线。9 种雇佣兵分 3 级：25 / 60 / 140 金，第 3 / 7 / 11 波开放；每派 1 名，你的每波收入永久 +3 / +7 / +20。冲过对手漏怪线（或撑到交战第 75 秒）的雇佣兵扣对手王座最大生命 0.5% / 1% / 1.5%，你拿赏金；被打死则对手拿赏金。每波能派的名额有上限：第 3 波起 4 个，第 6、11、16 波起 6、8、10 个，1、2、3 级雇佣兵各占 1、2、3 个名额；开战前可以撤单，全额退。王座每波结算会回 4% 血，哪一波有对手的雇佣兵冲到你的王座，这一波就不回。
 - 迷雾：对手的路线盖着雾，只有你的雇佣兵走在那条路上时，才看得见它们周围 4 格内的对手兵；雾合上后留下最近一次看到的样子。顶栏和记分板上对手的战力、收入、漏怪也只是最近看到的数（还没看到过时是「?」）。电脑对手也会派兵、扩营和选卡，同样受迷雾限制。
 - 人口：1–2 阶兵占 1，3–5 阶占 2，6–7 阶占 3（越贵的兵阶越高，单位面板上写着几阶、占几人口），传说兵翻倍，雇佣兵不占。开局上限 12，满了就招不了兵，要在底栏「强化」页扩营：每次 +4，共 4 次（60 / 90 / 120 / 150 金），最多 28。
-- 技能卡和道具卡：精英（第 2、7、12、16 波各 1 只）、偷金币的扒手（第 3、8 波各 1 只）和第 5、10、15 波的首领，在那一波被你打死（漏过去后被圣坛打死也算），结算时就给一次三选一（进入备战后再选），每局最多 9 次。每个兵有 2 个技能卡槽、1 个道具槽，同一张技能卡再给同一个兵会升一级，最高 3 级（兽人的暗愈祷言只有 1 级）。不要可以跳过换金币，每局还有 2 次重抽，开战前没选的自动换成金币。卖兵时技能卡跟着消失，道具回到道具栏，备战时可以免费装给别的兵，也可以分解换金币。
+- 技能卡和道具卡：精英（第 2、7、12、16 波各 1 只）、偷金币的扒手（第 3、8 波各 1 只）和第 5、10、15 波的首领，在那一波被你打死（漏过去后被圣坛打死也算），结算时在屏幕正中弹出一次三选一（结算 3 秒后能选，倒计时照走），每局最多 9 次。每个兵有 2 个技能卡槽、1 个道具槽，同一张技能卡再给同一个兵会升一级，最高 3 级（兽人的暗愈祷言只有 1 级）。不要可以跳过换金币，每局还有 2 次重抽，开战前没选的自动换成金币。卖兵时技能卡跟着消失，道具回到道具栏，备战时可以免费装给别的兵，也可以分解换金币。
 - 升级路线：每个兵只能升级一次，A、B 两条路线二选一，两条同价（兵价的 1.2 倍；没升级就合成的传说之后补选路线要付 3 倍），选定不能改。合成传说要 3 个同兵种、同路线的兵（都没升级，或都选了同一条），三个兵的技能卡会一起带过去，超过 2 张（或死亡触发超过 1 个）时先挑要留的。
 - 出售：当回合放下、没升过的兵全额退，其余返一半；升级、合成、进化过的兵即使是当回合的，也只返一半。
 
@@ -25,15 +25,15 @@
 ## 操作
 
 - 招募：把兵牌拖到格子上；或者点一下兵牌，再连续点空格，一次放好几个。兵牌上写着买下后会怎样，比如「再招 1 名 → 三名斥候都能弹射」。
-- 撤销：备战时点底部的撤销按钮或按 Ctrl+Z，从这次备战里最近的一步往回撤招兵或装技能卡（开战就清空）：撤招兵全额退钱，撤装卡则卡回到选卡页。兵升级、合成、进化或出售后就撤不回了；派兵、扩营、装卸道具不进撤销。
+- 撤销：备战时点底部的撤销按钮或按 Ctrl+Z，从这次备战里最近的一步往回撤招兵或装技能卡（开战就清空）：撤招兵全额退钱，撤装卡则卡回到待选（点开战键上方的「★ 奖励待选」再装）。兵升级、合成、进化或出售后就撤不回了；派兵、扩营、装卸道具不进撤销。
 - 派兵：点自己的王座（或按 T、点底栏「兵营」页签）打开兵营，每点一格派 1 名，兵营开着时也可以按 1–9。开战前右键该格或点格上的「−」撤 1 名，「全部撤单」一次退完。
-- 选卡：有三选一时底栏多出「选卡」页签。点一张卡，能装它的兵会发光，点一个兵再确认装上；跳过要点两下。
+- 选卡：掉卡时三张卡在屏幕正中弹出，战场变暗，倒计时照走。点一张卡，能装它的兵会发光，点一个兵再确认装上（右键或 Esc 放回）；跳过要点两下。点「稍后再选」可以先收起，之后点开战键上方的「★ 奖励待选」（手机上是金色的开战键）再打开；有没选的卡时开战要按两下，没选的卡换成金币。
 - 详情和成长：备战时点自己的兵，详情显示在底部（暂时替换商店），面板右侧只列它现在能做的升级（A 或 B）、合成、进化（手机上先点底部的「升级…」或「成长…」按钮）：先点一下看效果，再确认。交战时点兵，只在它脚下标出，底部显示它的技能和冷却。
 - 情报：顶栏左边是你、右边是对手，各写王座血量、战力、收入和漏怪。顶栏下面的情报条：备战时写下一波的弱点和会不会掉卡，点弱点会在商店里标出能克制它的兵；交战时只写当前波、剩余敌人（含对手派来的雇佣兵）和王座血量。提示和战报不再浮在战场上，写在底栏金币那一行的右侧（手机和平板上在顶部情报条；屏幕较矮或横屏时写在底栏的提示行，横屏时底栏在屏幕右侧）。
 - 视角：按 Tab 或点顶栏对手的头像看对手，Esc 回来（手机上点顶栏对手那一侧）；Q 在单路、本方全域、双方总览三档镜头之间切换；交战时 E 跟着你派出的雇佣兵看；Z 跳到最新的告警；按住 B 看记分板。手机和平板上没有切镜头的按钮（用双指缩放）：交战时点底栏的对手路线缩略图跟随派兵，点顶栏自己那一侧看情报和简版记分。
-- 其他按键：空格 开战 · 1–7 拿兵牌 · 选卡页 1–3 选卡、R 重抽、X 跳过（按两下）· U 预览成长（← / → 换一项，合成、进化也在里面）、Enter 确认（0.4 的 F 键已取消）· S 出售（带技能卡或升级、合成、进化过的兵要按两下）· P 暂停 · +/− 速度。
+- 其他按键：空格 开战 · 1–7 拿兵牌 · 选卡弹窗 1–3 选卡、R 重抽、X 跳过（按两下）、Esc 稍后再选 · U 预览成长（← / → 换一项，合成、进化也在里面）、Enter 确认（0.4 的 F 键已取消）· S 出售（带技能卡或升级、合成、进化过的兵要按两下）· P 暂停 · +/− 速度。
 
-0.5 版加的是规则：兵营派兵、迷雾、人口、技能卡和道具卡、A/B 升级路线，以及加时的承伤判定（就是上面这些）；怪潮、王座和精灵的数值也跟着重调，金币和开战键搬到了底栏。0.4 改的是界面；0.3 精简了规则，去掉了第二种资源、工人、国王升级、旧的战术卡和秘契，当时去掉的佣兵这次以兵营派兵的形式回来了。
+0.6 预览 A（12 月 12 日）只改了两处：怪和雇佣兵先打整条路上离自己最近的兵；掉卡在屏幕正中直接弹出三选一。其余界面没动，数值是临时的，正式 0.6 会重新调。0.5 版加的是规则：兵营派兵、迷雾、人口、技能卡和道具卡、A/B 升级路线，以及加时的承伤判定（就是上面这些）；怪潮、王座和精灵的数值也跟着重调，金币和开战键搬到了底栏。0.4 改的是界面；0.3 精简了规则，去掉了第二种资源、工人、国王升级、旧的战术卡和秘契，当时去掉的佣兵这次以兵营派兵的形式回来了。
 
 ## 反馈
 
@@ -41,4 +41,4 @@
 
 ---
 
-Legion-TD-style 1v1 tower defense that runs in the browser. Play online: https://yhofriend.github.io/tdgame/ — or download twilight-legion.html from Releases and open it in desktop Chrome or Edge (offline, no install). 3D with GPU acceleration, otherwise an automatic 2D mode. Test build 0.5 adds the throne's barracks (send mercenaries into the enemy lane for permanent income and throne damage), fog over the enemy lane, a population cap you raise by expanding, skill and item cards from elites, pickpockets and bosses, and A/B upgrade routes; equal throne HP after the Twilight Tide now goes to the side that took less throne damage. If you played the 0.4 opening in the same browser, press Settings → Show the tutorial again to play the new opening. Feedback welcome in Issues.
+Legion-TD-style 1v1 tower defense that runs in the browser. Play online: https://yhofriend.github.io/tdgame/ — or download twilight-legion.html from Releases and open it in desktop Chrome or Edge (offline, no install). 3D with GPU acceleration, otherwise an automatic 2D mode. Preview A of 0.6 (December 12) changes two things: creeps and mercenaries attack the nearest fighter anywhere on the lane instead of slipping past an open side, and card rewards pop up in the middle of the screen. Balance values are interim; the offline file in Releases is still 0.5. Test build 0.5 added the throne's barracks (send mercenaries into the enemy lane for permanent income and throne damage), fog over the enemy lane, a population cap you raise by expanding, skill and item cards from elites, pickpockets and bosses, and A/B upgrade routes; equal throne HP after the Twilight Tide now goes to the side that took less throne damage. If you played the 0.4 opening in the same browser, press Settings → Show the tutorial again to play the new opening. Feedback welcome in Issues.
