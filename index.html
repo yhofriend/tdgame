@@ -412,57 +412,6 @@ html[data-lang="en"] .c-buy { font-size: 11px; }
 .type-table td.bad { color: #ffd2c8; background: rgba(120, 30, 20, 0.6); }
 
 /* ───────────────────────────── screens: menu, intro, loading */
-.menu-screen { position: absolute; inset: 0; overflow: auto; }
-.menu-bg {
-  position: fixed; inset: 0; z-index: -1;
-  background:
-    radial-gradient(ellipse 60% 45% at 50% 0%, rgba(150, 90, 255, 0.35), rgba(0, 0, 0, 0) 70%),
-    radial-gradient(ellipse 80% 50% at 50% 110%, rgba(150, 70, 20, 0.35), rgba(0, 0, 0, 0) 70%),
-    linear-gradient(180deg, #120c1c 0%, #0f0b12 50%, #150f0a 100%);
-}
-.menu-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.6) 100%); }
-.menu-inner { position: relative; width: min(980px, 100%); margin: 0 auto; padding: 16px var(--gr) 24px var(--gl); display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.menu-title { text-align: center; }
-.menu-crest { width: 190px; height: 92px; margin: 0 auto -18px; background: var(--img-crest) center / contain no-repeat; filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.7)); }
-.menu-title h1 { margin: 0; font: 700 56px/1.05 var(--font-title); letter-spacing: 0.12em; background: linear-gradient(180deg, #fff6d6 0%, #f0c55e 55%, #9a6a26 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 22px rgba(200, 140, 255, 0.35)) drop-shadow(0 3px 0 rgba(0, 0, 0, 0.8)); }
-.menu-sub { margin-top: 2px; font: 600 15px/1.2 var(--font-title); letter-spacing: 0.45em; color: #cdb8ff; text-transform: uppercase; }
-.menu-sec { width: 100%; }
-.sec-h { margin: 0 0 8px; text-align: center; font: 700 17px/1.2 var(--font-title); color: var(--gold); letter-spacing: 0.1em; }
-.races { display: grid; grid-template-columns: 1fr 1fr 0.62fr; gap: 12px; }
-.race-card {
-  position: relative; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; cursor: pointer; text-align: left; overflow: hidden;
-  background: linear-gradient(180deg, rgba(30, 24, 18, 0.92), rgba(14, 11, 8, 0.95)); border: 1px solid var(--line);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5); transition: transform 0.12s ease, border-color 0.15s, box-shadow 0.2s;
-}
-.race-card:hover { transform: translateY(-3px); border-color: var(--gold); }
-.race-card[aria-pressed="true"] { border-color: var(--gold-hi); box-shadow: 0 0 0 2px var(--gold), 0 0 28px rgba(255, 210, 120, 0.35), 0 8px 22px rgba(0, 0, 0, 0.5); }
-.race-elf { --race: var(--elf); background: linear-gradient(180deg, rgba(20, 52, 50, 0.92), rgba(10, 18, 18, 0.96)); }
-.race-orc { --race: var(--orc); background: linear-gradient(180deg, rgba(64, 22, 18, 0.92), rgba(20, 10, 8, 0.96)); }
-.race-random { background: linear-gradient(180deg, rgba(44, 32, 64, 0.92), rgba(16, 12, 24, 0.96)); }
-.rc-faces { position: relative; display: block; height: 128px; margin: -12px -12px 0; overflow: hidden; background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--race, #a070ff) 45%, transparent), rgba(0, 0, 0, 0) 70%); }
-.rc-faces .rf { position: absolute; bottom: -6px; height: 128px; width: 128px; object-fit: cover; object-position: 50% 10%; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.7)); }
-.rc-faces .rf0 { left: 50%; transform: translateX(-50%); height: 138px; width: 138px; z-index: 2; }
-.rc-faces .rf1 { left: 4%; opacity: 0.85; transform: scale(0.9); transform-origin: bottom; }
-.rc-faces .rf2 { right: 4%; opacity: 0.85; transform: scale(0.9); transform-origin: bottom; }
-.rc-faces::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40px; background: linear-gradient(0deg, rgba(14, 11, 8, 0.95), rgba(14, 11, 8, 0)); z-index: 3; }
-.rc-q { display: grid; place-items: center; height: 100%; font: 700 72px/1 var(--font-title); color: rgba(220, 200, 255, 0.75); text-shadow: 0 0 24px rgba(160, 112, 255, 0.8); }
-.rc-body { display: flex; flex-direction: column; gap: 6px; }
-.rc-name { font: 700 19px/1.25 var(--font-title); color: #fff; }
-.race-elf .rc-name { color: #c9fff6; }
-.race-orc .rc-name { color: #ffd2c6; }
-.rc-desc { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
-.rc-traits { display: flex; flex-wrap: wrap; gap: 4px; }
-
-.menu-sec.diff { display: flex; flex-direction: column; align-items: center; }
-.diff-desc { margin: 6px 0 0; color: var(--ink-2); font-size: 14px; text-align: center; min-height: 1.4em; }
-.menu-vs { color: var(--muted); font-size: 14px; }
-.menu-start .start-btn { min-width: 260px; }
-.menu-start .uico { width: 26px; height: 26px; }
-.menu-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.menu-links .btn .uico, .menu-links .btn .ico { width: 20px; height: 20px; color: var(--gold); }
-.menu-lang { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
-.menu-foot { color: var(--muted); font-size: 13px; text-align: center; }
-
 .intro { position: absolute; inset: 0; display: grid; place-items: center; background: #07060a; overflow: hidden; padding: 24px var(--gr) 24px var(--gl); }
 .intro-rift { position: absolute; left: 50%; top: -18%; width: 120vmax; height: 70vmax; transform: translateX(-50%); background: radial-gradient(ellipse at 50% 50%, rgba(170, 110, 255, 0.55), rgba(90, 40, 180, 0.2) 35%, rgba(0, 0, 0, 0) 62%); animation: rift 5s ease-in-out infinite; }
 @keyframes rift { 50% { opacity: 0.7; transform: translateX(-50%) scale(1.05); } }
@@ -513,37 +462,7 @@ body.no-dmg-numbers #fx-text { display: none !important; }
   .cx-forms, .cx-forms.n4 { grid-template-columns: 1fr; }
   .settings input[type="range"] { width: 150px; }
 
-  .menu-title h1 { font-size: 36px; }
-  .menu-crest { width: 120px; height: 58px; margin-bottom: -12px; }
-  .menu-sub { font-size: 13px; letter-spacing: 0.3em; }
-  .races { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .race-random { grid-column: 1 / -1; flex-direction: row; align-items: center; }
-  .race-random .rc-faces { width: 70px; height: 60px; margin: 0; background: none; }
-  .race-random .rc-q { font-size: 44px; }
-  .rc-faces { height: 96px; }
-  .rc-faces .rf { width: 96px; height: 96px; }
-  .rc-faces .rf0 { width: 106px; height: 106px; }
-  .rc-desc { font-size: 13px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-  .rc-name { font-size: 16px; }
-  .race-card { padding: 10px; }
-  .menu-inner { gap: 8px; padding-top: 6px; }
-  .sec-h { margin-bottom: 6px; }
-  .menu-start .start-btn { min-height: 50px; }
   .intro-line { font-size: 17px; }
-}
-
-/* short desktop windows (1280×720, 1366×768): the whole main menu fits without scrolling */
-@media (min-width: 761px) and (max-height: 820px) {
-  .menu-inner { gap: 9px; padding-top: 8px; padding-bottom: 12px; }
-  .menu-crest { width: 150px; height: 70px; margin-bottom: -14px; }
-  .menu-title h1 { font-size: 46px; }
-  .rc-faces { height: 108px; }
-  .rc-faces .rf { width: 108px; height: 108px; }
-  .rc-faces .rf0 { width: 118px; height: 118px; }
-  .race-card { gap: 6px; }
-  .sec-h { margin-bottom: 5px; }
-  .diff-desc { margin-top: 4px; }
-  .menu-start .start-btn { min-height: 48px; }
 }
 
 /* phone layouts come last: they override the desktop-height blocks above (761–1180 px wide, ≤ 820 px high) */
@@ -571,27 +490,6 @@ body.no-dmg-numbers #fx-text { display: none !important; }
    thrones (both stay in the tooltips) */
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 760px) {
   .icon-btn, .spd-cycle { width: 36px; }
-}
-/* main menu on a phone held sideways: smaller title and race cards (names + faces; the descriptions are in the
-   codex), so the start button is on the first screen */
-@media (orientation: landscape) and (max-height: 520px) {
-  .menu-inner { gap: 6px; padding-top: 6px; padding-bottom: 12px; }
-  .menu-crest { display: none; }
-  .menu-title h1 { font-size: 30px; }
-  .menu-sub { font-size: 11px; letter-spacing: 0.3em; }
-  .sec-h { margin-bottom: 4px; font-size: 14px; }
-  .races { grid-template-columns: 1fr 1fr 0.62fr; gap: 8px; }
-  .race-card { padding: 8px 10px; gap: 4px; }
-  .race-random { grid-column: auto; flex-direction: column; align-items: stretch; }
-  .rc-faces, .race-random .rc-faces { height: 62px; width: auto; margin: -8px -10px 0; }
-  .rc-faces .rf { width: 62px; height: 62px; }
-  .rc-faces .rf0 { width: 68px; height: 68px; }
-  .rc-q, .race-random .rc-q { font-size: 40px; }
-  .rc-name { font-size: 15px; }
-  .rc-desc, .rc-traits, .menu-foot { display: none; }
-  .diff-desc { margin-top: 2px; font-size: 13px; }
-  .menu-start .start-btn { min-height: 44px; }
-  .menu-links .btn { min-height: 38px; }
 }
 /* king pills on phones are size containers (above): a narrow pill drops its name and stacks the percentage over the
    bar, so no text ever spills into the next pill (the exact HP is in the tooltip) */
@@ -639,6 +537,124 @@ body.no-dmg-numbers #fx-text { display: none !important; }
 /* the overtime verdict line (GDD §2, 11-27): Chinese breaks only after 「·」「→」「／」 and punctuation */
 :lang(zh) .go-sub { word-break: keep-all; overflow-wrap: anywhere; }
 
+
+/* Main menu. Keep only faction choice, difficulty and the primary action in the middle. */
+.menu-screen {
+  --gold: #ebd19d;
+  --muted: #b0bdb5;
+  --space: clamp(12px, 2.7vh, 30px);
+  position: absolute; inset: 0; overflow: auto; user-select: none;
+  background: radial-gradient(ellipse at 50% 30%, #162e28 0%, #0b1715 47%, #060c0b 85%);
+}
+.menu-screen .menu-inner {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space);
+  width: min(830px, 100%); min-height: 100%; margin: auto;
+  padding: max(18px, env(safe-area-inset-top)) var(--gr) max(12px, env(safe-area-inset-bottom)) var(--gl);
+}
+.menu-screen .menu-title { display: flex; align-items: center; justify-content: center; gap: 20px; width: 100%; }
+.menu-screen .menu-title::before, .menu-screen .menu-title::after {
+  content: ""; width: min(14vw, 104px); height: 1px; background: linear-gradient(90deg, transparent, #b09a6b);
+}
+.menu-screen .menu-title::after { transform: scaleX(-1); }
+.menu-screen h1 {
+  margin: 0; text-align: center; color: #f7e4bc; font: 700 clamp(34px, 6.2vh, 56px)/1.2 var(--font-title);
+  letter-spacing: .14em; text-indent: .14em; white-space: nowrap;
+}
+.menu-screen:lang(en) h1 { letter-spacing: .025em; text-indent: .025em; font-size: clamp(24px, min(7vw, 6vh), 54px); }
+.menu-screen .menu-sec { width: 100%; text-align: center; }
+.menu-screen .races { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2vw, 22px); }
+.menu-screen .race-card {
+  cursor: pointer; color: #e1e9e5; padding: 0; background: none; border: 1px solid transparent;
+  transition: border-color .15s, color .15s, background-color .15s;
+}
+.menu-screen .race-elf { --haze: #366c5e; --shade: #0e201e; }
+.menu-screen .race-orc { --haze: #85452e; --shade: #241a17; }
+.menu-screen .races .race-card {
+  position: relative; display: flex; flex-direction: column; align-items: stretch;
+  overflow: hidden; border-radius: 10px; border-color: #ffffff29;
+  background: radial-gradient(ellipse at 50% 48%, var(--haze), var(--shade) 76%);
+}
+.menu-screen .race-card::before {
+  content: ""; display: block; width: 10px; height: 10px; transform: rotate(45deg);
+  border: 1px solid #c8d1cb80; background: #0c1715; box-shadow: inset 0 0 0 2px #0c1715;
+}
+.menu-screen .races .race-card::before { position: absolute; z-index: 3; top: 16px; right: 16px; }
+.menu-screen .race-card:hover { border-color: #ebd19d99; color: #fff; }
+.menu-screen .race-card[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); }
+.menu-screen .race-card[aria-pressed="true"]::before { border-color: var(--gold); background: var(--gold); }
+.menu-screen .rc-faces {
+  display: block; position: relative; height: clamp(130px, min(28vh, 29vw), 260px); overflow: hidden;
+}
+.menu-screen .rc-faces::after {
+  content: ""; position: absolute; inset: 65% 0 0; background: linear-gradient(transparent, var(--shade)); z-index: 2;
+}
+.menu-screen .rf {
+  position: absolute; bottom: -6%; height: 88%; width: auto; max-width: 49%; object-fit: contain; object-position: center bottom;
+  filter: drop-shadow(0 6px 10px #0007); opacity: .82;
+}
+.menu-screen .rf0 { z-index: 1; height: 104%; left: 50%; transform: translateX(-50%); max-width: 66%; opacity: 1; }
+.menu-screen .rf1 { left: 0; }
+.menu-screen .rf2 { right: 0; }
+.menu-screen .rc-body { flex: 1; display: grid; justify-items: center; align-content: start; gap: 6px;
+  background: var(--shade); padding: 4px 10px 19px; }
+.menu-screen .rc-name { font: 700 25px/1.25 var(--font-title); }
+.menu-screen .rc-desc { color: #d0d9d4; font-size: 15px; line-height: 1.45; text-wrap: balance; }
+.menu-screen .race-random {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 15px; margin-top: 8px;
+  font-size: 14px; border-radius: 6px; color: #cdd8d2;
+}
+.menu-screen .race-random[aria-pressed="true"] { background-color: #ebd19d0a; }
+.menu-screen .menu-play { width: 100%; display: grid; gap: var(--space); justify-items: center; text-align: center; }
+.menu-screen .diff { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.menu-screen .sec-h { font-size: 15px; font-weight: 500; color: var(--muted); margin: 0; }
+.menu-screen .segs { border: 1px solid #bacabc36; background: #060e0e80; border-radius: 8px; gap: 0; padding: 2px; }
+.menu-screen .seg { min-width: 78px; min-height: 44px; padding: 4px 11px; color: #bdcac2; font-weight: 500; border-radius: 5px; }
+.menu-screen .seg.on { color: var(--gold); background: #293932; font-weight: 700; }
+.menu-screen .diff-desc { margin: 7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.4; text-wrap: balance; }
+.menu-screen .start-btn {
+  width: min(272px, 100%); min-height: 52px; border: 0; border-radius: 7px; box-shadow: none;
+  color: #17211a; text-shadow: none; background: linear-gradient(105deg, #dcbc80, #f2d9a8 50%, #dfc189);
+  font-size: 18px; font-weight: 700; letter-spacing: .09em;
+}
+.menu-screen .menu-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 clamp(2px, 1.5vw, 22px); }
+.menu-screen .menu-links button {
+  min-height: 44px; min-width: 44px; border: 0; background: transparent; padding: 0 7px;
+  cursor: pointer; font-size: 14px; color: var(--muted);
+}
+.menu-screen .menu-links button:hover, .menu-screen .seg:hover { color: #fff0ca; }
+.menu-screen button:focus-visible { outline-offset: 3px; }
+@media (max-width: 620px) {
+  .menu-screen .menu-title { gap: 10px; }
+  .menu-screen .rc-faces { height: clamp(125px, min(26vh, 44vw), 222px); }
+  .menu-screen .rf0 { max-width: 100%; }
+  .menu-screen .rf1, .menu-screen .rf2 { display: none; }
+  .menu-screen .races .race-card::before { top: 12px; right: 12px; }
+  .menu-screen .rc-body { padding: 4px 7px 13px; gap: 4px; }
+  .menu-screen .rc-name { font-size: 21px; }
+  .menu-screen .rc-desc { font-size: 13px; }
+  .menu-screen .diff { gap: 8px; }
+  .menu-screen .seg { min-width: 56px; font-size: 14px; padding-inline: 7px; }
+  .menu-screen .menu-links { column-gap: 2px; }
+  .menu-screen .menu-links button { padding: 0 5px; font-size: 13px; }
+}
+@media (max-height: 660px) {
+  .menu-screen { --space: 10px; }
+  .menu-screen .menu-inner { padding-block: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-bottom)); }
+  .menu-screen .rc-faces { height: clamp(88px, 21vh, 136px); }
+  .menu-screen .rc-body { padding-block: 0 8px; }
+  .menu-screen .start-btn { min-height: 44px; padding-block: 7px; }
+  .menu-screen .race-random { margin-top: 2px; }
+}
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  .menu-screen .menu-inner { display: grid; grid-template-columns: 1.3fr 1fr; align-content: center; column-gap: 16px; }
+  .menu-screen .menu-title, .menu-screen .menu-links { grid-column: 1 / -1; }
+  .menu-screen h1 { font-size: 26px; }
+  .menu-screen .rc-faces { height: clamp(75px, 26vh, 128px); }
+  .menu-screen .rc-name { font-size: 18px; }
+  .menu-screen .rc-desc { font-size: 12px; }
+  .menu-screen .diff { flex-direction: column; gap: 5px; }
+  .menu-screen .seg { min-width: 0; font-size: 13px; padding-inline: 8px; }
+}
 </style>
 <style>
 /* 暮光军团 · P1c-1 layout (docs/UI.md). Tiers come from src/ui/layout.js as #app[data-tier]:
@@ -679,7 +695,6 @@ body.no-dmg-numbers #fx-text { display: none !important; }
 .side.opp.viewing .sd-who { border-color: var(--gold); background: linear-gradient(180deg, #5a3d14, #2e200b); }
 .sd-hp { flex: 0 1 150px; min-width: 64px; display: flex; align-items: center; gap: 6px; }
 #app[data-tier="desk"] .sd-hp, #app[data-tier="narrow"] .sd-hp { flex-basis: 90px; }
-#app[data-tier="desk"] .sd-nums, #app[data-tier="narrow"] .sd-nums { gap: 8px; font-size: 13px; }
 .side.opp .sd-hp { flex-direction: row-reverse; }
 .sd-bar { flex: 1; height: 9px; border-radius: 5px; background: rgba(0, 0, 0, 0.6); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
 .sd-bar i { display: block; height: 100%; transform-origin: left; background: linear-gradient(90deg, #4cc47a, #a5f08a); transition: transform 0.25s ease; }
@@ -691,13 +706,6 @@ body.no-dmg-numbers #fx-text { display: none !important; }
 .side.opp .sd-hp.flash .sd-bar { animation: hpflashMine 0.6s ease 2; }
 @keyframes hpflash { 50% { box-shadow: 0 0 0 2px #ff5a46, 0 0 14px #ff5a46; } }
 @keyframes hpflashMine { 50% { box-shadow: 0 0 0 2px var(--race, #5fd3c4), 0 0 14px var(--race, #5fd3c4); } }
-.sd-nums { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 0 4px; background: none; border: 0; cursor: pointer;
-  color: var(--ink-2); font-size: 14px; white-space: nowrap; overflow: hidden; }
-.side.opp .sd-nums { flex-direction: row-reverse; }
-.sd-n { font-variant-numeric: tabular-nums; }
-.sd-n.lead { color: var(--gold-hi); font-weight: 800; }
-.side.opp.fog .sd-nums { color: #9d9aa8; }
-.side.opp.stale .sd-nums { font-style: italic; }
 .wplate { flex: none; width: 176px; height: calc(var(--top-h) - 6px); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;
   border-radius: 10px; border: 1px solid var(--line); background: linear-gradient(180deg, #3b2a55, #1f1630); color: #fff; cursor: default; overflow: hidden; padding: 0 6px; }
 .wp-l1 { font-size: 14px; font-weight: 800; line-height: 1.1; white-space: nowrap; }
@@ -914,17 +922,6 @@ body.no-dmg-numbers #fx-text { display: none !important; }
 .cf-info { position: absolute; z-index: 4; right: 4px; top: 26px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
   font: italic 800 12px/1 Georgia, serif; color: var(--ink-2); background: rgba(0, 0, 0, 0.55); border: 1px solid var(--line-2); cursor: pointer; }
 .cf-info:hover { color: #fff; border-color: var(--gold); }
-.cf-counter { position: absolute; z-index: 4; left: 0; right: 0; top: 0; height: 0; overflow: hidden; }
-.cf.counter .cf-counter { height: 15px; display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em;
-  color: #0c2a16; background: linear-gradient(180deg, #8be0a4, #4cb97a); box-shadow: 0 0 8px rgba(95, 207, 138, 0.6); }
-.cf.counter .cf-top { top: 15px; }
-.cf.counter .cf-info { top: 40px; }
-.cf-back { display: none; }
-.cf.flip > *:not(.cf-back):not(.cf-counter) { visibility: hidden; }
-.cf.flip .cf-back { display: flex; position: absolute; inset: 0; z-index: 6; flex-direction: column; gap: 4px; padding: 8px; background: linear-gradient(180deg, #241c13, #15100a); font-size: 12px; color: var(--ink-2); }
-.cf-back b { color: #fff; font-size: 14px; }
-.bk-ms { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; margin-top: 2px; }
-.bk-m.good { color: var(--good); } .bk-m.bad { color: #ff9a86; }
 .cf.armed { border-color: var(--gold-hi); box-shadow: 0 0 0 2px var(--gold), 0 0 16px rgba(255, 210, 110, 0.5); transform: translateY(-3px); }
 .cf.hl-atk { border-color: #8be0a4; box-shadow: 0 0 0 2px rgba(139, 224, 164, 0.8); }
 .cf.hl-dim { filter: brightness(0.5) saturate(0.6); }
@@ -1254,8 +1251,6 @@ body.no-dmg-numbers #fx-text { display: none !important; }
 #app[data-tier="phone"] .sd-race { font-size: 13px; }
 #app[data-tier="phone"] .sd-hp { min-width: 0; }
 #app[data-tier="phone"] .sd-pct { font-size: 13px; min-width: 2.6em; }
-#app[data-tier="phone"] .sd-nums { grid-column: 1 / -1; gap: 6px; font-size: 12px; padding: 0 2px; }
-#app[data-tier="phone"] .side.opp .sd-nums { flex-direction: row; justify-content: flex-end; }
 #app[data-tier="phone"] .wplate { width: 76px; height: 46px; padding: 0 2px; }
 #app[data-tier="phone"] .wp-l1 { font-size: 13px; }
 #app[data-tier="phone"] .wp-l2 { font-size: 13px; }
@@ -1376,7 +1371,6 @@ body.no-dmg-numbers #fx-text { display: none !important; }
 #app[data-tier="land"] .sd-who { height: 30px; padding: 0 4px; }
 #app[data-tier="land"] .sd-hp { flex: 0 1 60px; min-width: 40px; }
 #app[data-tier="land"] .sd-pct { font-size: 13px; min-width: 2.6em; }
-#app[data-tier="land"] .sd-nums { gap: 5px; font-size: 12px; }
 #app[data-tier="land"] .top-intel { display: block; flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--line-2); background: rgba(0, 0, 0, 0.3);
   color: var(--ink-2); font-size: 12.5px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 #app[data-tier="land"] .wplate { width: 100px; height: 38px; }
@@ -1408,7 +1402,6 @@ body.no-dmg-numbers #fx-text { display: none !important; }
 #app[data-tier="land"] .sd-bar { display: none; }
 #app[data-tier="land"] .sd-hp { flex: none; min-width: 0; }
 #app[data-tier="land"] .side { flex: 0 1 150px; gap: 4px; }
-#app[data-tier="land"] .sd-nums { padding: 0; gap: 4px; }
 
 /* 合成挑卡 (UI §4.3) */
 .ub-fuse { gap: 4px; }
@@ -1475,7 +1468,6 @@ body.no-dmg-numbers #fx-text { display: none !important; }
 .thr.phone { gap: 4px; }
 .pk-rows .pk-card { height: 46px; }
 .up-ab .gr-cards { height: 156px; }
-.sd-nums { min-height: 24px; }
 .btn-txt { min-height: 24px; }
 .speed { gap: 4px; }
 .fp-list { gap: 4px; }
@@ -1496,13 +1488,11 @@ body.no-dmg-numbers #fx-text { display: none !important; }
 /* ═════════════════════════════ P1c-1 review fixes (docs/tasks/P1c-1-review.md, A group) */
 /* D1 · top bar: the numbers never get cut; narrow desktops and English below 1600 use 「⚔400 ↑47 ↯0」 */
 .side { overflow: hidden; }
-.sd-nums { flex: none; overflow: visible; }
 .sd-hp { min-width: 0; flex: 0 1 150px; }
 .sd-bar { min-width: 24px; }
 .sd-pct { min-width: 0; }
 .topbar.compact .side { gap: 8px; }
 .topbar.compact .sd-who { padding: 0 8px 0 4px; gap: 4px; }
-.topbar.compact .sd-nums { gap: 8px; font-size: 13px; padding: 0 2px; }
 .topbar.compact .sd-pct { font-size: 14px; }
 #app[data-tier="narrow"] .wplate { width: 140px; }
 .cam-btn.ico { width: 36px; padding: 0; display: inline-grid; place-items: center; }
@@ -1645,7 +1635,6 @@ body.no-dmg-numbers #fx-text { display: none !important; }
 .thr.two .bk-l1, .thr.three .bk-l1 { display: flex; align-items: baseline; min-width: 0; }
 .bk-nm { flex: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .bk-ty { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cf.counter .cf-counter { white-space: nowrap; }
 .slot.v.s-skill { border-radius: 12px; }
 .slot-lv { top: 2px; right: 6px; padding: 0 2px; border-radius: 4px; background: rgba(20, 16, 10, 0.85); }
 
@@ -1874,7 +1863,6 @@ html[data-lang="en"] .gr-card .gr-row { grid-template-columns: 2.6em auto 1fr; }
 /* page-tab badges: 11 px on the tab's top-right outer edge, off the icon */
 #app:not([data-tier="phone"]):not([data-tier="land"]) .tab-badge { top: -6px; right: -4px; height: 15px; line-height: 15px; min-width: 16px; padding: 0 4px; font-size: 11px; z-index: 2; }
 /* 「克下一波」 on tablets: the 15-px band takes 12-px text */
-#app.touch .cf.counter .cf-counter { font-size: 12px; }
 /* P1c-3 开卡: the 「金币」 card (CARDS §3 顺延) — a gold frame, the coin icon */
 .cf.k-gold { border-color: var(--gold); background: linear-gradient(180deg, rgba(70, 52, 18, 0.95), rgba(36, 26, 10, 0.95)); }
 .cf.k-gold .cf-ico svg { color: var(--gold-hi); }
@@ -1909,7 +1897,6 @@ html[data-lang="en"] .gr-card .gr-row { grid-template-columns: 2.6em auto 1fr; }
 /* desktop shop card 「i」: a 24-px mouse target; the circle stays 20 (2 px of transparent border around it) */
 .cf-info { right: 2px; top: 24px; width: 24px; height: 24px; border: 2px solid transparent; background-clip: padding-box; box-shadow: inset 0 0 0 1px var(--line-2); }
 .cf-info:hover { border-color: transparent; box-shadow: inset 0 0 0 1px var(--gold); }
-.cf.counter .cf-info { top: 38px; }
 /* 1600 barracks cells are ~32 high: 「×N」 stacked over the 24-px 「−」 (≈42) stuck out 5 px, 3 px from the cell below
    (mouse ≥ 4) — the 「−」 sits inside the cell's lower right, 「×N」 hangs on the cell's top edge */
 .thr.three .bk-q { display: contents; }
@@ -1996,7 +1983,6 @@ html[data-lang="en"] .gr-card .gr-row { grid-template-columns: 2.6em auto 1fr; }
 #app:not([data-tier="phone"]):not([data-tier="land"]) .sd-bar { min-width: 24px; }
 #app:not([data-tier="phone"]):not([data-tier="land"]) .sd-hp { min-width: 80px; }
 #app[data-tier="land"] .side.me { flex: none; }
-#app[data-tier="land"] .side.me .sd-nums { flex: none; }
 /* D9-ENAB: a growth card's badge row that still does not fit after 「临时」 moved down: the price shrinks */
 .gr-top.tight .cf-cost b { font-size: 12px; }
 .gr-top.tight .gr-tag { font-size: 11px; }
@@ -2062,10 +2048,7 @@ html[data-lang="en"] .gr-card .gr-row { grid-template-columns: 2.6em auto 1fr; }
 .bb.phone .up-hp .hp, .bb.phone .up-hp .sh { border-radius: 9px; }
 /* fix-verify (text check): the score numbers were cut by 2–3 px — 「⚔704 ↑82 ↯0」 at 375×553, 「⚔?」 at 1024 while
    viewing the rival: 2 px less between the numbers there */
-#app[data-tier="phone"] .sd-nums { gap: 4px; }
-#app[data-tier="narrow"] .sd-nums { gap: 6px; }
 #app[data-tier="narrow"] .topbar.compact .side { gap: 6px; }
-#app[data-tier="narrow"] .sd-nums { gap: 4px; }
 /* P1c-3 终审 S-F2: after the release the drop zone waits for the second click (UI.md:343) */
 .it-scrapzone.arm { pointer-events: auto; cursor: pointer; background: rgba(120, 50, 20, 0.97); border-style: solid; color: #fff; }
 /* P1c-3 终审 P-PV-3: a finished hint never stays — the two-line hint styles apply only while .temp-on (they outranked
@@ -2308,6 +2291,110 @@ html[data-lang="en"] .gr-card .gr-row { grid-template-columns: 2.6em auto 1fr; }
 #app .rb-start.arm { border-color: #ffd28a; background: linear-gradient(180deg, #b8781f, #5a3108); }
 #app .rb-start.arm .start-time { color: #fff1c4; font-weight: 700; white-space: nowrap; }
 
+/* Match HUD. The battlefield keeps the extra room when the recruit shelf is open. */
+#app .topbar, #app #dock { background: #101c1c; border-color: #665839; }
+#app .topbar .side { cursor: pointer; }
+#app:not(.phone-like) .topbar { gap: 22px; }
+#app:not(.phone-like) .topbar .side { justify-content: flex-end; gap: 16px; }
+#app:not(.phone-like) .topbar .sd-hp { flex-basis: clamp(148px, 17vw, 260px); gap: 10px; }
+#app .topbar .sd-bar { height: 7px; background: #050c0d; }
+#app .topbar .me .sd-bar i { background: linear-gradient(90deg, #419574, #96dec1); }
+#app .topbar .opp .sd-bar i { background: linear-gradient(270deg, #b34e38, #ff9980); }
+#app .topbar .sd-who, #app .topbar .tb-ctrl > * { background: transparent; border-color: transparent; }
+#app .topbar .side:hover .sd-who, #app .topbar .tb-ctrl > :hover { background: #ffffff0e; border-color: #ffffff30; }
+#app .topbar .spd-cycle { display: inline-block; font-size: 16px; color: #e4d7b9; }
+#app .topbar .wplate { background: #21302b; border: 1px solid #bc9a595e; color: #ffdfa0; cursor: pointer; }
+#app .topbar .wp-l2 { color: #fff9eb; }
+#app:not(.phone-like) .topbar .wplate { width: 204px; flex-direction: row; gap: 12px; }
+#app:not(.phone-like) .topbar .wp-l2 { font-size: 14px; }
+#app.phone-like .topbar .playback { display: none; }
+#app[data-tier="phone"] .topbar .side { display: flex; gap: 3px; }
+#app[data-tier="phone"] .topbar .sd-hp { flex: 1; }
+#app[data-tier="phone"] .topbar .sd-who { padding: 0; }
+#app[data-tier="phone"] .topbar .sd-face { display: none; }
+#app #intel { background: #132322; border-bottom: 1px solid #465043; cursor: pointer; }
+#app #intel.is-boss { background: #371d1c; }
+#app #intel .in-line { mask-image: none; justify-content: center; gap: 14px; }
+#app #intel .in-tut { color: #ffe3a1; font-weight: 700; }
+#app #intel .in-ctr { background: transparent; color: #99e3c0; border: 1px solid transparent; }
+#app #intel .in-ctr:hover, #app #intel .in-ctr.on { border-color: #69be9a; background: #1a392f; }
+#app #intel .in-link { flex: none; border: none; border-left: 1px solid #b4985b66; background: none; cursor: pointer; padding: 0 4px 0 14px; color: #e6c588; font-size: 13px; }
+#app #intel .in-link:hover { color: #fff; }
+#app.phone-like #intel .in-line { gap: 6px; }
+#app.phone-like #intel .in-link { padding-left: 9px; }
+
+/* Group actions and resources in one row on desktop. */
+#dock .rb { background: #152422; border-color: #ffffff1a; }
+#dock .rb .tabs { width: auto; height: 100%; gap: 0; padding: 0 10px 0 0; flex-direction: row; }
+#app #dock .rb .tab { flex: none; flex-direction: row; gap: 5px; min-width: 65px; height: 100%; padding: 0 15px; border: none; background: none; border-radius: 0; font-size: 15px; }
+#app #dock .rb .tab-label { font-size: 15px; line-height: 20px; }
+#dock .rb .tab:hover { background: #ffffff0d; }
+#dock .rb .tab.on { background: linear-gradient(transparent, #f5c37612); box-shadow: inset 0 -2px #e3b66f; }
+#dock .rb .tab-badge { position: static; padding: 0 3px; background: none; border: 0; font-size: 12px; }
+#dock .rb .tab-ico, #dock .rb .tab[data-tab="upgrades"] .tab-badge { display: none; }
+#dock .items:not(:has(.has)), #dock .items .it-cell:not(.has) { display: none; }
+#app:not(.phone-like) #dock .items { gap: 4px; }
+#app:not(.phone-like) #dock[data-phase="build"] .items { --item-cell: 38px; width: 96px; }
+#app:not(.phone-like) #dock:is([data-page="shop"],[data-page="sell"]):not(:has(.has-pend)) { --body-h: 138px; }
+#app[data-tier="wide"] #dock:is([data-page="shop"],[data-page="sell"]):not(:has(.has-pend)) { --body-h: 152px; }
+#app:not(.phone-like) #dock .shop-row { display: grid; grid-template-columns: repeat(var(--n, 7), minmax(0, 1fr)); grid-template-rows: 100%; gap: 8px; padding-right: 0; }
+#app:not(.phone-like) #dock .shop-card { width: 100%; min-width: 0; height: 100%; }
+#app[data-tier="phone"] #dock:is([data-page="shop"],[data-page="sell"]) { --body-h: 172px; }
+#app[data-tier="phone"] #dock .shop-row { height: 112px; }
+#app[data-tier="phone"] #dock .shop-card { height: 100%; width: clamp(96px, 27vw, 126px); }
+#app.phone-like #dock .rb-start { margin-left: auto; }
+#app.phone-like #dock .tab { font-size: 13px; }
+#app.phone-like #dock .tab .tab-ico { display: none; }
+#app.phone-like #dock .tab-badge { position: static; background: none; border: 0; font-size: 11px; }
+#app.phone-like #dock .rb:not([data-fit="2"]):not([data-fit="3"]) + .db .tab[data-tab="upgrades"] .tab-badge { display: none; }
+
+/* Portrait, price and a single contextual line. */
+#dock .shop-card { background: linear-gradient(150deg, #293d35, #152523 72%); border-radius: 8px; box-shadow: none; border-color: #58624b; }
+#dock .shop-card .cf-top { top: 0; padding: 4px; }
+#dock .shop-card .cf-kind { display: none; }
+#dock .shop-card .cf-cost { border-radius: 5px; background: #0e1918e8; padding: 2px 5px 2px 3px; }
+#dock .shop-card .cf-cost b { font-size: 14px; }
+#app #dock .shop-card .cf-img { height: auto; flex: 1; min-height: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 100%, #99915d5c, transparent 76%); }
+#app #dock .shop-card .cf-img img { top: 0; height: 100%; width: 100%; object-fit: cover; object-position: 50% 6%; max-width: 158px; }
+#dock .shop-card .cf-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 68%, #172724); }
+#dock .shop-card .cf-name { justify-content: center; padding: 0 5px; height: 21px; }
+#app #dock .shop-card .cf-name b { line-height: 20px; color: #fff4db; font-size: 15px; }
+#app #dock .shop-card :is(.cf-type, .cf-res) { text-align: center; margin: 0; height: 22px; max-height: none; white-space: nowrap; line-height: 16px; padding: 0 4px 5px; font-size: 12px; }
+#app #dock .shop-card .cf-type { color: #b7c8bd; }
+#dock .shop-card .cf-info { top: 4px; opacity: 0; }
+#dock .shop-card:is(:hover,:focus-visible) .cf-info { opacity: 1; }
+#dock .shop-card:is(:hover,.tut-glow) { border-color: #e6b96c; }
+#dock .shop-card.hl-atk { border-color: #89e5b5; box-shadow: inset 0 0 0 2px #89e5b5; }
+#app #dock .shop-card.armed { border-color: #ffdc86; outline: 2px solid #ffdc86; outline-offset: -3px; background: #40371f; transform: none; }
+#app #dock .shop-card.armed .cf-img::after { background: linear-gradient(transparent 65%, #40371f); }
+#app #dock .startcol { border-left: 0; padding-left: 0; }
+#app #dock .start-big:not(.arm), #app #dock .rb-start:not(.arm):not(.pend) { border-radius: 8px; border: 1px solid #fce0a7; background: linear-gradient(160deg,#f6d89a,#d7a554); color: #251c0c; animation: none; box-shadow: none; text-shadow: none; }
+#dock .start-big:not(.arm) .sb-lbl { color: inherit; text-shadow: none; }
+#dock .sb-time, #dock .start-big:not(.arm):not(.warn) .sb-key, #dock .rb-start:not(.pend):not(.arm) .start-time { display: none; }
+#app #dock.opening :is(.rb-pop,.rb-undo,.rb-bag,.tabs,.shop-card:not(.tut-glow),.sb-ico,.focus-more) { display: none; }
+#app #dock.opening .shop-row { display: flex; justify-content: center; }
+#app:not(.phone-like) #dock.opening .shop-card { max-width: 175px; }
+#app #dock.opening .start-big:not(.arm), #app #dock.opening .rb-start:not(.arm):not(.pend) { background: #1e302c; border-color: #516058; color: #e0dcca; }
+#app #dock.opening .sb-lbl { font-size: 15px; }
+
+#app.phone-like #dock .shop-card .cf-cost { padding: 2px 4px; color: #ffe0a3; }
+#app.phone-like #dock .shop-card .cf-cost .uico { display: none; }
+#app.phone-like #dock .shop-card .cf-cost b { font-size: 13px; }
+#app.phone-like #dock.opening .focus-row { justify-content: center; text-align: center; }
+#app #dock.opening .shop-card { animation-name: tutglowFlat; }
+#app:not(.phone-like) #dock.opening[data-page="shop"] .pg[data-page="shop"] { display: flex; align-items: center; justify-content: center; gap: 24px; }
+#app:not(.phone-like) #dock.opening .shop-row { width: 165px; }
+#app:not(.phone-like) #dock.opening .focus-row { display: flex; flex: 0 0 auto; width: auto; height: auto; color: #e8d8b2; font-size: 16px; }
+#app:not(.phone-like) #dock.opening .focus-text { display: block; color: inherit; font-size: inherit; }
+#app #dock.opening .cf-info { display: none; }
+
+#app #dock .bb.army.empty { color: #b3bdb4; font-size: 14px; padding-left: 12px; }
+#app[data-tier="phone"] #dock[data-page="battle"]:has(.bb.army.empty) { --battle-h: 90px; }
+#app[data-tier="phone"] #dock[data-page="battle"]:has(.bb.army.empty) .content { height: 44px; }
+#app:not(.phone-like) #dock .bb.army.empty { padding-left: 24px; }
+#app[data-tier="land"] #dock .shop-card .cf-img img { object-fit: contain; }
+#app.phone-like #intel .in-tut { min-width: 0; flex-shrink: 1; text-align: center; white-space: normal; line-height: 1.15; }
+#app[data-tier="land"] .topbar .side.me .sd-who { display: inline-flex; }
 </style>
 <script>
   // Early error capture for debugging and automated checks (window.__errors), before any module runs.
@@ -28761,7 +28848,7 @@ const STR = {
   inBattle: ['交战中', 'In battle'],
   inResult: ['结算中', 'Wave over'],
   speed: ['速度', 'Speed'],
-  speedTip: ['游戏速度（+ / −）', 'Game speed (+ / −)'],
+  speedTip: ['战斗倍速（+ / −）', 'Battle speed (+ / −)'],
   pause: ['暂停', 'Pause'],
   resume: ['继续', 'Resume'],
   paused: ['已暂停', 'Paused'],
@@ -28780,6 +28867,8 @@ const STR = {
   lastReport: ['战报', 'Report'],
   lastReportTip: ['重新查看上一波战报', 'Show the last wave report again'],
   intelExpand: ['点开查看下一波情报', 'Tap for next-wave intel'],
+  intelLink: ['情报', 'Intel'],
+  recommended: ['推荐 {atk}', 'Use {atk}'],
   mixedWave: ['混合护甲', 'Mixed armor'],
   curWave: ['第 {n} 波 · 剩 {k} 敌', 'Wave {n} · {k} left'],
   curWaveDone: ['第 {n} 波 · 已清场', 'Wave {n} · cleared'],
@@ -28787,12 +28876,12 @@ const STR = {
   weakBtnTip: ['点一下：高亮商店里打{atk}的兵（再点取消）', 'Click: highlight the shop units that deal {atk} (click again to clear)'],
 
   // ── dock
-  'tab.fighters': ['兵种', 'Fighters'],
-  'tab.fighters.short': ['兵种', 'Units'],
-  'tab.barracks': ['兵营', 'Barracks'],
-  'tab.barracks.short': ['兵营', 'Sends'],
-  'tab.upgrades': ['强化', 'Upgrades'],
-  'tab.upgrades.short': ['强化', 'Upgr.'],
+  'tab.fighters': ['招募', 'Recruit'],
+  'tab.fighters.short': ['招募', 'Recruit'],
+  'tab.barracks': ['派兵', 'Barracks'],
+  'tab.barracks.short': ['派兵', 'Send'],
+  'tab.upgrades': ['扩营', 'Expand'],
+  'tab.upgrades.short': ['扩营', 'Expand'],
   barracksHint: ['点雇佣兵派兵（右键或 ↶ 撤单，开战前全额退）· 派兵永久涨收入 · T 开关', 'Click a mercenary to send it (right-click or ↶ cancels, full refund before the battle) · sends raise your income for good · T toggles'],
   upgradesHint: ['扩营：人口上限 +4（共 4 次）· 1–2 阶占 1 人口，3–5 阶占 2，6–7 阶占 3，传说 ×2', 'Expand: +4 population cap (4 times) · tiers 1–2 take 1, 3–5 take 2, 6–7 take 3, legends ×2'],
   // ── throne panel (兵营): purchase results in the shop-card style
@@ -28978,7 +29067,7 @@ const STR = {
   buyTowardShort: ['再{k}{mw}→{rally}', '+{k} → {rally}'],
   buyNext: ['再招 1 {mw} → {nz}{mw}{who}都能{gain}', '1 more → all {n} {who} {gain}'],
   buyNextShort: ['再1{mw}→{gain}', '+1 → {gain}'],
-  buyNextTiny: ['再1→⟲', '+1 → ⟲'],
+  buyNextTiny: ['再招 1 名集结', '+1 to rally'],
   buyMore: ['{rally} ✓ · 再招也能{gain}', '{rally} ✓ · the next one {gain1} too'],
   buyMoreShort: ['{rally} ✓ · 再招也{gain}', '{rally} ✓ · +1 {gain1}'],
   buyMoreTiny: ['✓ 再招也{gain}', '✓ +1 ⟲'],
@@ -29123,23 +29212,21 @@ const STR = {
   // ── main menu
   chooseRace: ['选择种族', 'Choose your race'],
   random: ['随机', 'Random'],
-  randomBonus: ['额外 +50 金币', '+50 bonus gold'],
-  randomDesc: ['命运替你选择——作为回报，开局多 50 金币。', 'Let fate decide — and start with 50 extra gold.'],
+  'raceHint.elf': ['弓手靠近祭司，伤害更高', 'Priestesses boost nearby archers.'],
+  'raceHint.orc': ['前排耐打，狂战士击杀回血', 'Berserkers hold the line and heal on kills.'],
   difficulty: ['难度', 'Difficulty'],
   'diff.easy': ['新兵', 'Recruit'],
   'diff.normal': ['老兵', 'Veteran'],
   'diff.hard': ['统帅', 'Warlord'],
-  'diffDesc.easy': ['对手不会针对你的弱点，经济保守。', 'The rival ignores your weaknesses and plays safe.'],
-  'diffDesc.normal': ['对手会针对下一波换兵、升级与合成。', 'The rival counter-picks, upgrades and fuses.'],
-  'diffDesc.hard': ['对手几乎不犯错，并获得 +20% 每波收入。', 'The rival rarely errs and gets +20% wave income.'],
-  vsLine: ['对手：{name}', 'Opponent: {name}'],
+  'diffDesc.easy': ['对手打法保守，适合初次上阵', 'A cautious rival for your first battle.'],
+  'diffDesc.normal': ['对手会根据下一波调整阵容', 'Your rival adapts to each wave.'],
+  'diffDesc.hard': ['对手每波收入额外增加 20%', 'Your rival earns 20% more each wave.'],
   start: ['开始对局', 'Start battle'],
   story: ['背景故事', 'Story'],
   codex: ['图鉴', 'Codex'],
   settings: ['设置', 'Settings'],
   help: ['帮助', 'Help'],
   language: ['语言', 'Language'],
-  menuFoot: ['单人 1v1 对战 AI · 20 波 + 暮光潮汐（最多 3 波）', 'Solo 1v1 vs AI · 20 waves + Twilight Tide (3 waves at most)'],
 
   // ── intro
   introSkip: ['跳过', 'Skip'],
@@ -29199,9 +29286,14 @@ const STR = {
   // ── tutorial (first match: an opening that shows its result)
   tutKicker: ['第一局', 'First match'],
   tutSkip: ['跳过', 'Skip'],
-  tutPlace: ['{two}{mw}{who}已就位。把第三{mw}放到发光的格子上——{nz}{mw}{who}都能{gain}。', '{two} {who} are in place. Put the third on the glowing cell — then all {n} {who} {gain}.'],
-  tutPlaceShort: ['把第三{mw}放到发光格 → {nz}{mw}都能{gain}', 'Place the 3rd here → all {n} {gain}'],
-  tutLit: ['集结！{nz}{mw}{who}同时亮起：{rally}。开战！', 'Rally! All {n} {who} light up: {rally}. Fight!'],
+  tutSkipStart: ['跳过引导', 'Skip guide'],
+  tutFirst: ['先招募发光的兵，或跳过引导', 'Recruit the glowing unit or skip the guide'],
+  tutStarting: ['即将开战', 'Starting'],
+  tutSkipped: ['引导已跳过，自由布阵', 'Guide skipped. Build your army.'],
+  tutPlace: ['点下方的{who}，再点发光格', 'Pick {who}, then tap the glowing cell'],
+  tutCell: ['现在点发光格，集结三名{who}', 'Tap the glowing cell to rally the {who}'],
+  tutRally: ['三名{who}一起触发「{rally}」', 'Three {who} unlock {rally}'],
+  tutLit: ['集结成功，即将开战', 'Rally complete. Battle starting.'],
   tutWatch: ['盯住{who}：{rally}一出手，施放者脚下会亮出这个标记。', 'Watch the {who}: when {rally} fires, this marker lights up under the caster.'],
   tutDone: ['这就是{rally}。剩下的金币下个备战阶段继续招兵。', "That's {rally}. Spend the rest of your gold in the next build phase."],
 
@@ -29226,13 +29318,13 @@ const STR = {
   helpTitle: ['怎么玩', 'How to play'],
   // ── P1c-1 layout (docs/UI.md): tabs, resource bar, start column, pages
   'tab.pick': ['选卡', 'Cards'],
-  'tab.fighters.icon': ['兵', 'Units'],
-  'tab.barracks.icon': ['营', 'Sends'],
-  'tab.upgrades.icon': ['强', 'Upgr.'],
+  'tab.fighters.icon': ['招募', 'Units'],
+  'tab.barracks.icon': ['派兵', 'Send'],
+  'tab.upgrades.icon': ['扩营', 'Camp'],
   'tab.pick.icon': ['卡', 'Cards'],
-  'tab.fighters.tip': ['兵种：招募守军（1–7）', 'Fighters: recruit defenders (1–7)'],
-  'tab.barracks.tip': ['兵营：派雇佣兵去对手路线（T；页内 1–9）', 'Barracks: send mercenaries to the opponent (T; 1–9 on the page)'],
-  'tab.upgrades.tip': ['强化：扩营涨人口上限', 'Upgrades: expand to raise the population cap'],
+  'tab.fighters.tip': ['招募守军（1–7）', 'Recruit defenders (1–7)'],
+  'tab.barracks.tip': ['派雇佣兵去对手路线（T 打开，1–9 派兵）', 'Send mercenaries to the opponent (T, then 1–9)'],
+  'tab.upgrades.tip': ['扩营提高人口上限', 'Expand to raise the population cap'],
   'tab.pick.tip': ['选卡：击败精英、扒手、首领得到的三选一（1–3 · R 重抽 · X 跳过）', 'Cards: the pick from defeated elites, pickpockets and bosses (1–3 · R reroll · X skip)'],
   'tab.backShop': ['‹ 商店', '‹ Shop'],
   'tab.backShopLbl': ['商店', 'Shop'],
@@ -29251,7 +29343,7 @@ const STR = {
   cardsUnpicked: ['卡未选', 'card unpicked'],
   shortGold: ['差 {n}', 'need {n}'],
   shortGoldShort: ['差{n}', '−{n}'],
-  popFullCard: ['人口已满 · 去强化扩营', 'Population full · expand in Upgrades'],
+  popFullCard: ['人口已满 · 去扩营', 'Population full · expand camp'],
   popFullCardMid: ['人口已满 · 去扩营', 'Pop full · expand'],
   popFullCardTiny: ['人口已满', 'Pop full'],
   popShort: ['人口', 'pop'],
@@ -29397,7 +29489,7 @@ const STR = {
   summonLine: ['召唤物 · 剩 {s} 秒', 'Summon · {s} s left'],
   targetLine: ['目标：{name}', 'Target: {name}'],
   armyHead: ['全军', 'Army'],
-  armyNone: ['没有生效的集结或卡牌', 'No rally or card active'],
+  armyNone: ['点选场上单位查看技能', 'Select a fighter to see skills'],
   // cards (P1c-1 fixtures)
   cardNew: ['新', 'new'],
   noteSkill: ['随兵 · 卖兵即失', 'Bound · lost on sale'],
@@ -29513,27 +29605,27 @@ const STR = {
 const HELP = {
   zh: [
     ['目标', '暮生者一波波从路线顶部的裂隙涌出。漏过防线的怪会攻击你的王座（王座的圣坛会迎战）；谁的王座先倒下，谁就输。20 波后是最多 3 波的「暮光潮汐」，之后王座血量高的一方获胜；血量相同时，整局承伤少的一方获胜（中途回血不抵扣）。'],
-    ['备战', '每波开战前有 30 秒备战（第一波 45 秒）。点兵种卡，再连点格子招募（或把卡拖到格子上），放下时才扣钱；Ctrl+Z 从最近一步往回撤本回合的招兵（全额退还）和装上的技能卡（卡回到「奖励待选」）。兵种卡写着这次招募会带来什么。点自己的兵，底栏换成它的信息：右侧只列现在能做的升级（A 或 B）、合成、进化，先点一下看效果再确认，旁边是出售；拖动可换位，拖到底栏可出售。'],
-    ['交战', '战士自动迎战，漏怪只伤你自己的王座。双方都先打最近的敌人；差不到半格时，先接着打正在打的，再打正前方的。怪和雇佣兵会直奔离它最近的兵，不会从空着的一边绕过去。点一名战士：脚下出现标记，底栏显示它的技能和冷却。按「开战」可提前开始，速度 1×/2×/3× 随时切换。'],
+    ['备战', '首波有 45 秒布阵，之后每波 30 秒。点兵牌再点格子，或直接拖到格子上，放下时才扣钱。Ctrl+Z 可撤销本轮招募或装卡。点场上的兵可预览升级、合成或进化。拖动可换位，拖到出售区可出售。'],
+    ['交战', '战士自动迎战，漏怪只伤你自己的王座。双方都先打最近的敌人；差不到半格时，先接着打正在打的，再打正前方的。怪和雇佣兵会直奔离它最近的兵，不会从空着的一边绕过去。点一名战士：脚下出现标记，底栏显示它的技能和冷却。按「开战」可提前开始，1×/2×/3× 只影响战斗速度。'],
     ['经济', '只有金币：开局 250，每波基础收入 35+4×(波数−1)，每派 1 名雇佣兵再永久加收入，在自己路线上击杀还有赏金。金币用来招兵、升级、合成、进化、派兵和扩营。'],
     ['克制', '箭克轻甲（×1.4）、法克重甲（×1.4）、锤克灵甲（×1.4）。备战时顶部情报提示下一波的弱点，点弱点会高亮商店里对应的兵；交战时只显示当前波剩余的敌人。'],
     ['组合', '同种 3 个激活「集结」；3 个同种、同路线（都没升级，或都升了同一条）的兵合成「传说」；场上满足隐藏条件还能解锁「彩蛋进化」。'],
-    ['兵营', '点王座（或 T、底栏「兵营」）打开王座面板：雇佣兵按攻击类型 × 等级排成 3×3，第 3 波起可派兵。派出的兵跟在怪潮后面去对手路线，路上和怪一样打最近的兵，永久涨收入；越过对手漏怪线就扣它的王座，你得赏金。开战前可撤单全额退。本波没有敌方雇佣兵抵达，王座结算时回 4%。'],
+    ['兵营', '点王座（或 T、底栏「派兵」）打开王座面板：雇佣兵按攻击类型 × 等级排成 3×3，第 3 波起可派兵。派出的兵跟在怪潮后面去对手路线，路上和怪一样打最近的兵，永久涨收入；越过对手漏怪线就扣它的王座，你得赏金。开战前可撤单全额退。本波没有敌方雇佣兵抵达，王座结算时回 4%。'],
     ['迷雾与视角', '对手那边是迷雾，只有你的雇佣兵在对手路上时看得到它们周围；之后保留「最近所见」。Tab 看对手 / Esc 或「返回我方」回来 · Q 切换镜头（单路 / 本方全域 / 双方总览）· E 跟随派兵 · Z 跳到最新告警 · 按住 B 看记分板。'],
-    ['人口', '起始 12，「强化」里扩营 4 次各 +4。1–2 阶兵占 1，3–5 阶占 2，6–7 阶占 3，传说 ×2；人口满了要先扩营。'],
+    ['人口', '起始 12，可扩营 4 次，每次 +4。1–2 阶兵占 1，3–5 阶占 2，6–7 阶占 3，传说 ×2；人口满了要先扩营。'],
     ['卡牌', '精英（第 2、7、12、16 波）、扒手（第 3、8 波）和第 5、10、15 波的首领在它那一波被打死，结算时弹出一次三选一（每局最多 9 次），在屏幕正中：点一张卡，再点发光的兵、确认装上；倒计时照走，按「稍后再选」收起后，点开战键旁的「★ 奖励待选」（手机：金色开战键）再打开。每个兵 2 个技能卡槽、1 个道具槽，同一张技能卡再装给同一个兵会升一级。不要可以按两下跳过换金币，每局 2 次重抽；开战时还没选的自动换成金币。卖兵时技能卡消失，道具回到道具栏。'],
     ['快捷键', '1–7 拿兵牌 · 兵营页 1–9 派兵 · 选卡弹窗 1–3 选卡、R 重抽、按两下 X 跳过、Esc 稍后再选 · 空格 开战 · Ctrl+Z 撤销招兵或装上的技能卡 · Tab 看对手 · Esc 返回 · T 王座面板 · Q 镜头 · E 跟随派兵 · Z 告警 · 按住 B 记分板 · U 预览成长（← / → 换一项）、Enter 确认 · S 出售 · P 暂停 · +/− 速度'],
   ],
   en: [
     ['Goal', 'The Duskborn pour out of the rift at the top of your lane. Anything that slips past your line attacks your throne (its altar strikes back); whoever loses their throne first loses the match. After wave 20 come at most 3 Twilight Tide waves; then the higher throne HP wins; if equal, the throne that took less damage over the whole match wins (healing does not count).'],
-    ['Build', 'Each wave starts with 30 s of building (45 s before wave 1). Click a fighter card, then click cells to recruit (or drag the card onto a cell) — you pay when it lands; Ctrl+Z takes back this phase’s recruits (full refund) and skill-card equips (the card goes back to your rewards), newest first. Each card says what that recruit changes. Click one of your fighters and the bottom panel shows it: the right side lists only what you can do now (route A or B, fuse, evolve) — click one to preview, then confirm; Sell is next to it. Drag fighters to swap, or onto the dock to sell.'],
-    ['Battle', 'Fighters engage on their own; leaks only hurt your own throne. Everyone attacks the nearest enemy; within half a cell, it keeps its current target, then takes the one ahead. Creeps and mercenaries go for the nearest fighter anywhere on the lane; they no longer slip past an open side. Click a fighter: it is marked at its feet and the bottom bar shows its skills and cooldowns. Press Fight! to start early; switch speed 1×/2×/3× any time.'],
+    ['Build', 'You have 45 seconds to prepare for the first wave and 30 after that. Select a fighter and click cells, or drag it onto a cell. Gold is only spent on placement. Ctrl+Z undoes recruits or skill equips this round. Click a fighter to preview upgrades, fusions or evolutions. Drag to swap or drop in the sell zone to sell.'],
+    ['Battle', 'Fighters engage on their own; leaks only hurt your own throne. Everyone attacks the nearest enemy; within half a cell, it keeps its current target, then takes the one ahead. Creeps and mercenaries go for the nearest fighter anywhere on the lane; they no longer slip past an open side. Click a fighter: it is marked at its feet and the bottom bar shows its skills and cooldowns. Press Fight! to start early; 1×/2×/3× only affects battle speed.'],
     ['Economy', 'Gold is the only currency: 250 to start, a base 35 + 4 × (wave − 1) per wave plus what your sends add for good, and bounty for kills in your lane. Spend it on fighters, upgrades, fusions, evolutions, sends and expansions.'],
     ['Counters', 'Pierce beats light (×1.4), magic beats heavy (×1.4), impact beats arcane (×1.4). In the build phase the intel strip shows the next wave’s weakness — click it to highlight the matching shop units; in battle it only shows the enemies left in the current wave.'],
     ['Combos', 'Three of a kind trigger a Rally; three of a kind on the same route (none upgraded, or all on the same one) fuse into a Legend; meeting hidden conditions on the field unlocks an Evolution.'],
-    ['Barracks', 'Click your throne (or T, or the Barracks tab) for the throne panel: mercenaries in a 3 × 3 grid of attack type × tier, sendable from wave 3. Sends walk the enemy lane behind the wave, fighting the nearest fighters on the way, like creeps, and raise your income for good; crossing their leak line hurts their throne and pays you a bounty. Cancel for a full refund before the battle. If no enemy mercenary gets through in a wave, your throne recovers 4%.'],
+    ['Barracks', 'Click your throne (or T, or the Send tab) for the throne panel: mercenaries in a 3 × 3 grid of attack type × tier, sendable from wave 3. Sends walk the enemy lane behind the wave, fighting the nearest fighters on the way, like creeps, and raise your income for good; crossing their leak line hurts their throne and pays you a bounty. Cancel for a full refund before the battle. If no enemy mercenary gets through in a wave, your throne recovers 4%.'],
     ['Fog and view', 'The enemy side is mist: you see around your mercenaries while they walk their lane, then a “last seen” picture. Tab enemy lane / Esc or “Back to my side” · Q camera (lane / my side / both) · E follow your sends · Z latest alert · hold B scoreboard.'],
-    ['Population', '12 to start; Expand (Upgrades tab) 4 times for +4 each. Tiers 1–2 take 1, 3–5 take 2, 6–7 take 3, legends × 2; when it is full, expand first.'],
+    ['Population', '12 to start; Expand 4 times for +4 each. Tiers 1–2 take 1, 3–5 take 2, 6–7 take 3, legends × 2; when it is full, expand first.'],
     ['Cards', 'Elites (waves 2, 7, 12, 16), pickpockets (waves 3, 8) and the wave 5 / 10 / 15 bosses beaten in their wave give a pick of three that pops up in the middle of the screen when the wave ends (9 a match at most): click a card, then a glowing fighter, and confirm. The countdown keeps running; «Later» puts it away until you press «★ Reward» by the Fight button (phones: the gold Fight button). Each fighter has 2 skill-card slots and 1 item slot; the same skill card on the same fighter levels it up. Skip (two clicks) for gold, or reroll (2 a match); an offer still open when the battle starts turns into gold. Selling a fighter loses its skill cards; its item goes back to the bag.'],
     ['Hotkeys', '1–7 fighter cards · Barracks page: 1–9 sends · card popup: 1–3 pick, R reroll, X twice to skip, Esc later · Space fight · Ctrl+Z undo a recruit or skill-card equip · Tab enemy lane · Esc back · T throne panel · Q camera · E follow sends · Z alert · hold B scoreboard · U preview growth (← / → next), Enter confirm · S sell · P pause · +/− speed'],
   ],
@@ -30448,23 +30540,14 @@ const CELL = {
 })();
 // ── src/ui/hud.js
 __m[76] = await (async () => {
-// Top bar and intel strip (docs/UI.md §4.9, §1.2–§1.3.1). The top bar only compares the two sides:
-//   [me: race · throne▮% · ⚔ army · +income/wave · ↯ leaks] │ wave plate │ [opponent, mirrored, through the fog] │
-//   1× 2× 3× ‖ 镜头 ☰        (phones: each side in two rows, only ☰ on the right)
-// Clicking the numbers opens the scoreboard; the opponent's portrait / race views their lane (then it reads
-// 「‹ 返回我方 Esc」). The wave plate: build 「第 3/20 波 · 备战 0:24」, battle only the time limit (the wave number and
-// the enemies left are in the intel strip, user 11-25), 「已暂停」 / 「演示」, the camera tier for 2 s.
-// The intel strip, build: next wave groups · ✔ how to beat them (click = light those shop cards) · ⚠ what of yours
-// they punish · drops; alerts, tutorial lines and GPU notes inline. Battle: 「第 7 波 · 剩 9 敌」 │ 王座 96%.
-// Phones: a one-line summary; tapping it opens the intel page in the content area (never a drop-down).
+// Keep throne health and the clock visible. The scoreboard and intel page carry the breakdowns.
 const { h, setText, setClass, setStyle, setHidden, fmtTime, clear, fitText } = __m[70];
 const { t, L, isZh } = __m[71];
 const { svg, uiIcon, creepPortrait } = __m[72];
-const { esc, thronePct, weakness, threat, mult, abilityChip } = __m[73];
+const { esc, thronePct, weakness, mult, abilityChip } = __m[73];
 const { CREEPS } = __m[6];
-const { ATTACK, ARMOR } = __m[14];
+const { ATTACK } = __m[14];
 const { FACTIONS } = __m[16];
-const { UNITS } = __m[1];
 const { CARD_DROPS } = __m[3];
 const { cardView } = __m[75];
 const { HARD_RUSH_T } = __m[0];
@@ -30486,22 +30569,17 @@ const SPEED_UP_T = 45;
     o.bar = h('i');
     o.pct = h('b.sd-pct');
     o.hp = h('span.sd-hp', { 'data-tip': '' }, h('span.sd-bar', o.bar), o.pct);
-    o.army = h('span.sd-n.n-army');
-    o.inc = h('span.sd-n.n-inc');
-    o.leak = h('span.sd-n.n-leak');
-    o.nums = h('button.sd-nums', { type: 'button', 'data-tip': '' }, o.army, o.inc, o.leak);
-    o.el = h('div.side.' + cls, o.who, o.hp, o.nums);
+    o.el = h('div.side.' + cls, o.who, o.hp);
     return o;
   }
   const me = side('me');
   const opp = side('opp');
-  // phones: each side is ONE tap target (UI §1.3): mine = the intel page, the opponent's = look at them / back
-  me.el.addEventListener('click', (e) => { if (ctx.layout.phoneLike) { e.stopPropagation(); ctx.dock.openPage(view.page === 'intel' ? null : 'intel'); } }, true);
-  opp.el.addEventListener('click', (e) => { if (ctx.layout.phoneLike) { e.stopPropagation(); if (view.lane === 1) actions.viewMine(); else actions.toggleLane(); } }, true);
-  me.who.addEventListener('click', () => { if (ctx.layout.phoneLike) ctx.dock.openPage(view.page === 'intel' ? null : 'intel'); else openBoard(); });
-  me.nums.addEventListener('click', () => { if (ctx.layout.phoneLike) ctx.dock.openPage(view.page === 'intel' ? null : 'intel'); else openBoard(); });
-  opp.who.addEventListener('click', () => { if (view.lane === 1) actions.viewMine(); else actions.toggleLane(); });
-  opp.nums.addEventListener('click', () => { if (ctx.layout.phoneLike) { if (view.lane === 1) actions.viewMine(); else actions.toggleLane(); } else openBoard(); });
+  function toggleIntel() {
+    if (ctx.match?.state.phase === 'battle') openBoard();
+    else if (!view.tutorialHold) ctx.dock.openPage(view.page === 'intel' ? null : 'intel');
+  }
+  me.el.addEventListener('click', () => ctx.layout.phoneLike ? toggleIntel() : openBoard());
+  opp.el.addEventListener('click', () => view.lane === 1 ? actions.viewMine() : actions.toggleLane());
   function openBoard() { if (ctx.viewctl) ctx.viewctl.toggleBoard(); }
 
   const plate = {};
@@ -30509,20 +30587,20 @@ const SPEED_UP_T = 45;
   plate.l2 = h('span.wp-l2');
   plate.sum = h('span.wp-sum', { hidden: true });
   plate.bar = h('i');
-  plate.el = h('button.wplate', { type: 'button', 'data-tip': '', onclick: () => { if (ctx.layout.merged && ctx.layout.phoneLike) ctx.dock.openPage(view.page === 'intel' ? null : 'intel'); } },
+  plate.el = h('button.wplate', { type: 'button', 'data-tip': '', onclick: toggleIntel },
     plate.l1, plate.l2, plate.sum, h('span.wp-prog', plate.bar));
   // sideways phones: the intel summary sits in the top bar (UI §1.3.1)
-  const topIntel = h('button.top-intel', { type: 'button', hidden: true, onclick: () => ctx.dock.openPage(view.page === 'intel' ? null : 'intel') });
+  const topIntel = h('button.top-intel', { type: 'button', hidden: true, onclick: toggleIntel });
 
   const ctrl = {};
-  ctrl.speed = [1, 2, 3].map((n) => h('button.spd', { type: 'button', 'data-speed': n, onclick: () => actions.setSpeed(n), 'aria-label': `${t('speed')} ${n}×` }, `${n}×`));
   ctrl.cycle = h('button.spd.spd-cycle', { type: 'button', onclick: () => actions.setSpeed((view.speed % 3) + 1) });
-  ctrl.speedBox = h('div.speed', { 'data-tip': '', role: 'group' }, ctrl.speed, ctrl.cycle);
+  ctrl.speedBox = h('div.speed', { 'data-tip': '', role: 'group' }, ctrl.cycle);
   ctrl.pause = h('button.icon-btn.pause-btn', { type: 'button', 'data-tip': '', onclick: () => actions.togglePause() });
   ctrl.cam = h('button.cam-btn', { type: 'button', 'data-tip': '', onclick: () => ctx.viewctl && ctx.viewctl.cycleTier() });
   ctrl.menu = h('button.icon-btn.menu-btn', { type: 'button', 'aria-label': t('menu'), onclick: () => actions.openPause(), html: svg('menu') });
-  const ctrlEl = h('div.tb-ctrl', ctrl.speedBox, ctrl.pause, ctrl.cam, ctrl.menu);
-  clear(top, me.el, topIntel, plate.el, opp.el, ctrlEl);
+  const controls = h('div.tb-ctrl.playback', ctrl.speedBox, ctrl.pause);
+  const tools = h('div.tb-ctrl.tools', ctrl.cam, ctrl.menu);
+  clear(top, controls, me.el, topIntel, plate.el, opp.el, tools);
 
   // the top bar's second layer: drops over the intel strip only (its height, ≤ 2 lines) — UI §2 #7
   const topTip = h('div.top-tip', { hidden: true, role: 'tooltip' });
@@ -30536,11 +30614,9 @@ const SPEED_UP_T = 45;
   intel.addEventListener('click', (e) => {
     const b = e.target.closest('[data-atk]');
     if (b) { e.stopPropagation(); actions.highlightAttack(view.hlAttack === b.dataset.atk ? null : b.dataset.atk); sigIntel = ''; return; }
-    if (e.target.closest('[data-tutskip]')) { e.stopPropagation(); ctx.tutorial.finish(true); sigIntel = ''; return; }
-    if (e.target.closest('[data-drop]')) { e.stopPropagation(); ctx.dock.openPage('intel'); return; }   // the intel page shows the card
     const al = e.target.closest('[data-alert]');
     if (al) { ctx.viewctl && ctx.viewctl.jumpAlert(); return; }
-    if (ctx.layout.phoneLike || intel.classList.contains('clipped')) ctx.dock.openPage(view.page === 'intel' ? null : 'intel');
+    toggleIntel();
   });
 
   let sigIntel = '';
@@ -30564,28 +30640,12 @@ const SPEED_UP_T = 45;
     return n;
   }
 
-  function sideNums(o, d, phone) {
-    // phones, narrow desktops and English below 1600: 「⚔310 ↑56 ↯0」 (P1c-1 review D1: the numbers never get cut);
-    // otherwise 「战力 310 · +56/波 · 漏 0」 (the fog's 「?」)
-    const q = (v) => (v == null ? '?' : v);
-    if (phone) {
-      setText(o.army, `⚔${q(d.army)}`); setText(o.inc, `↑${q(d.inc)}`); setText(o.leak, `↯${q(d.leak)}`);
-    } else {
-      setText(o.army, `${t('armyLbl')} ${q(d.army)}`);
-      setText(o.inc, d.inc == null ? `${t('incomeLbl')} ?` : t('perWaveInc', { n: d.inc }));
-      setText(o.leak, `${t('leakLbl')} ${q(d.leak)}`);
-    }
-  }
-
-  // sides that do not fit their labels switch to the icon form for this width (checked when the numbers change)
-  let fitKey = '', numSig = '';
   function updateTop(state) {
     const meP = state.players[0], opP = state.players[1] || meP;
     const lay = ctx.layout;
     const phone = lay.phoneLike;
     const zh = isZh();
-    const wKey = `${lay.w}|${zh}|${lay.tier}|${view.lane}`;
-    const compact = phone || lay.tier === 'narrow' || (!zh && lay.tier !== 'wide') || fitKey === wKey;
+    const compact = phone || lay.tier === 'narrow' || (!zh && lay.tier !== 'wide');
     const mergedPhone = lay.merged && lay.tier === 'phone';
     // the wave plate
     const over = state.wave > state.maxWaves;
@@ -30650,7 +30710,7 @@ const SPEED_UP_T = 45;
     setText(me.race, phone ? race3(mf, meP.faction) : compact ? L(mf || {}, 'short') : `${t('mySide')} ${L(mf || {}, 'short')}`);
     setText(opp.race, viewing ? (phone ? '‹' : '') : (phone ? race3(of, opP.faction) : L(of || {}, 'short')));
     setHidden(opp.back, !viewing || phone);
-    setText(opp.back, viewing && !phone ? (lay.tier === 'narrow' && !zh ? `‹ ${t('viewBackShort')}` : compact ? `‹ ${t('viewBack')}` : `‹ ${t('viewBack')} Esc`) : '');
+    setText(opp.back, viewing && !phone ? `‹ ${t('viewBack')}` : '');
 
     setClass(opp.el, 'viewing', viewing);
     const myLane = state.lanes[0];
@@ -30662,46 +30722,31 @@ const SPEED_UP_T = 45;
       theirs = { army: iv.stats.value, inc: iv.stats.income, leak: iv.stats.leaks };
       fogTxt = iv.live ? t('ageLive') : iv.ageWaves ? t(iv.ageWaves === 1 ? 'ageWave1' : 'ageWaves', { n: iv.ageWaves }) : t('ageNow');
     }
-    sideNums(me, mine, compact);
-    sideNums(opp, theirs, compact);
-    // labels that do not fit this width → the icon form until the width changes (never cut a number)
-    const ns = `${wKey}|${compact}|${me.nums.textContent}|${opp.nums.textContent}|${me.race.textContent}|${opp.back.textContent}`;
-    if (!compact && ns !== numSig) {
-      numSig = ns;
-      if (me.el.scrollWidth > me.el.clientWidth + 1 || opp.el.scrollWidth > opp.el.clientWidth + 1) fitKey = wKey;
-    }
-    // the side that leads gets the light (army, income: more; leaks: fewer)
-    setClass(me.army, 'lead', theirs.army != null && mine.army > theirs.army);
-    setClass(me.inc, 'lead', theirs.inc != null && mine.inc > theirs.inc);
-    setClass(me.leak, 'lead', theirs.leak != null && mine.leak < theirs.leak);
     setClass(opp.el, 'fog', !(iv && iv.live));
     setClass(opp.el, 'stale', !!(iv && iv.seen && !iv.live));
-    opp.nums.dataset.tip = `${t('oppKing')} ${thronePct(opP.king)}% · ${iv && iv.stats ? (iv.live ? t('oppLiveLong', { v: theirs.army, i: theirs.inc, l: theirs.leak, p: `${iv.stats.pop}/${iv.stats.popCap}` }) : t('oppSeenLong', { age: fogTxt, v: theirs.army, i: theirs.inc, l: theirs.leak, p: `${iv.stats.pop}/${iv.stats.popCap}` })) : t('oppFogLong')} · ${t('scoreTip')}`;
+    opp.hp.dataset.tip = `${t('oppKing')} ${thronePct(opP.king)}% · ${iv && iv.stats ? (iv.live ? t('oppLiveLong', { v: theirs.army, i: theirs.inc, l: theirs.leak, p: `${iv.stats.pop}/${iv.stats.popCap}` }) : t('oppSeenLong', { age: fogTxt, v: theirs.army, i: theirs.inc, l: theirs.leak, p: `${iv.stats.pop}/${iv.stats.popCap}` })) : t('oppFogLong')} · ${t('scoreTip')}`;
     opp.who.dataset.tip = viewing ? t('viewMine') : t('viewOpp');
-    me.nums.dataset.tip = `${t('statLine', { v: mine.army, i: mine.inc, l: mine.leak, p: `${meP.pop}/${meP.popCap}` })} · ${t('scoreTip')}`;
+    me.who.dataset.tip = `${t('statLine', { v: mine.army, i: mine.inc, l: mine.leak, p: `${meP.pop}/${meP.popCap}` })} · ${t('scoreTip')}`;
     me.hp.dataset.tip = `${t('myKing')} ${Math.ceil(meP.king.hp)}/${Math.ceil(meP.king.maxHp)}`;
-    opp.hp.dataset.tip = `${t('oppKing')} ${thronePct(opP.king)}%`;
-    for (const o of [me, opp]) {
-      if (phone) o.el.setAttribute('role', 'button'); else o.el.removeAttribute('role');
-    }
+    me.who.setAttribute('aria-label', me.race.textContent + ' ' + me.pct.textContent);
+    opp.who.setAttribute('aria-label', opp.race.textContent + ' ' + opp.pct.textContent + ' ' + opp.who.dataset.tip);
     setClass(top, 'race-elf', meP.faction === 'elf');
     setClass(top, 'race-orc', meP.faction === 'orc');
     if (of) top.style.setProperty('--opp-color', of.color);
 
     // controls
-    for (const b of ctrl.speed) setClass(b, 'on', +b.dataset.speed === view.speed);
+    ctrl.cycle.setAttribute('aria-label', t('speed') + ' ' + view.speed + '×');
     setText(ctrl.cycle, `${view.speed}×`);
     ctrl.speedBox.dataset.tip = t('speedTip');
     const paused = view.paused;
-    const camIcon = lay.tier === 'narrow' || (!zh && lay.tier !== 'wide');
-    if (sigTop !== (paused ? 'p' : 'r') + isZh() + camIcon) {
-      sigTop = (paused ? 'p' : 'r') + isZh() + camIcon;
+    if (sigTop !== (paused ? 'p' : 'r') + isZh()) {
+      sigTop = (paused ? 'p' : 'r') + isZh();
       ctrl.pause.innerHTML = paused ? svg('play') : svg('pause');
       ctrl.pause.setAttribute('aria-label', paused ? t('resume') : t('pause'));
       ctrl.pause.dataset.tip = `${paused ? t('resume') : t('pause')} (P)`;
       // narrow desktops: the camera button is an icon (review D1)
-      if (camIcon) ctrl.cam.innerHTML = svg('eye'); else setText(ctrl.cam, t('camBtn'));
-      setClass(ctrl.cam, 'ico', camIcon);
+      ctrl.cam.innerHTML = svg('eye');
+      setClass(ctrl.cam, 'ico', true);
       ctrl.cam.setAttribute('aria-label', t('camBtn'));
       ctrl.cam.dataset.tip = t('camTip');
     }
@@ -30721,36 +30766,16 @@ const SPEED_UP_T = 45;
       return d ? `${x.name}${colon}${d}` : x.name;
     }).join(' · ');
   }
-  function groupHTML(g, phone, withSkills = false, noTypes = false) {
-    const name = isZh() ? L(g).replace(/^(.+?) · 精英$/, '$1（精英）') : L(g);   // review R2-ELITE-NAME
-    // P1c-3 收尾 UD-GUIDE-1024: the first pick's guide line may drop the brackets (the strip's tip and the intel page keep them)
-    const types = g.attackType && !noTypes ? `${L(ATTACK[g.attackType] || {})}·${L(ARMOR[g.armorType] || {})}${g.ranged ? '·' + t('rangedShort') : ''}` : '';
-    if (phone) return `${g.boss ? '★' : ''}${esc(shortName(name))}×${g.count}`;
-    // a boss names its skills in the brackets (review D11): 「冲击·灵甲 · 再生：每秒回 0.8% · 践踏：晕 1 秒」
-    const sk = g.boss && withSkills ? bossSkills(g.creep) : '';
-    return `<span class="in-g${g.boss ? ' boss' : ''}"${g.boss ? ` data-tip="${esc(bossSkills(g.creep))}"` : ''}><img class="in-face corrupt" src="${creepPortrait(g.creep)}" alt=""><b>${g.boss ? '★' : ''}${esc(name)} ×${g.count}</b>${types ? `<small>（${esc(types)}${sk ? ' · ' + esc(sk) : ''}）</small>` : ''}</span>`;
+  function groupHTML(g, phone) {
+    const name = shortName(L(g));
+    const label = `${g.boss ? '★' : ''}${esc(name)} ×${g.count}`;
+    if (phone) return label;
+    const tip = g.boss ? bossSkills(g.creep) : '';
+    return `<span class="in-g${g.boss ? ' boss' : ''}" data-tip="${esc(tip)}"><img class="in-face corrupt" src="${creepPortrait(g.creep)}" alt=""><b>${label}</b></span>`;
   }
   // review R2-ELITE-NAME: 「暮生裂魂者 · 精英」 reads as two entries next to the summary's own 「·」 → 「精英裂魂者」
   const shortName = (n) => (isZh() ? n.replace(/^(.+?) · 精英$/, '精英$1').replace(/^精英暮生/, '精英').replace(/^暮生/, '') : n.replace(/^Duskborn /, ''));
 
-  function counters(pv) {
-    const armors = [...new Set(pv.groups.map((g) => g.armorType))];
-    return armors.map((a) => ({ armor: a, w: weakness(a) })).filter((x) => x.w);
-  }
-  function warns(state, pv) {
-    const mine = state.players[0].board;
-    const out = [];
-    for (const atk of [...new Set(pv.groups.map((g) => g.attackType))]) {
-      const th = threat(atk);
-      if (!th) continue;
-      const hit = mine.filter((b) => UNITS[b.unitId] && UNITS[b.unitId].armorType === th.armor);
-      if (!hit.length) continue;
-      const by = {};
-      for (const b of hit) by[L(UNITS[b.unitId])] = (by[L(UNITS[b.unitId])] || 0) + 1;
-      out.push({ atk, armor: th.armor, list: Object.entries(by).map(([n, c]) => `${n}×${c}`).join(isZh() ? '、' : ', ') });
-    }
-    return out;
-  }
 
   function updateIntel(state) {
     const match = ctx.match;
@@ -30780,117 +30805,50 @@ const SPEED_UP_T = 45;
     setHidden(it.temp, !pl || repOn);
     setClass(intel, 'has-temp', !!pl && !repOn);
     if (pl) { it.temp.innerHTML = pl.html; it.temp.dataset.kind = pl.kind; }
-    let line = '', sum = '', plateSum = '', sumNoDrop = null;
-    let lineBrief = null, lineNoDrop = null, lineShortDrop = null, lineGuide = null, lineGuideBare = null, lineGuideFirst = null;
-    if (ph === 'ended') {
-      line = `<b>${esc(t('phase.ended'))}</b> · ${esc(t('wave', { n: state.wave }))}`;
-      sum = line;
-    } else if (ph === 'battle' || ph === 'result') {
-      // user 11-25: only the wave being fought and the throne
-      const txt = ph === 'battle' ? t('curWave', { n: state.wave, k: countEnemies(state) }) : t('curWaveDone', { n: state.wave });
-      const low = meP.king.maxHp && meP.king.hp / meP.king.maxHp < 0.35;
-      line = `<b class="in-now">${esc(txt)}</b><span class="in-sep">│</span><span class="in-throne${low ? ' low' : ''}">${uiIcon('icon_crown')}<b>${esc(t('throneHp', { p: thronePct(meP.king) }))}</b></span>`;
-      sum = line;
-      const lw = meP.lastWave;
-      if (ph === 'result') plateSum = lw && lw.leaks > 0 ? `↯${lw.leaks}` : `✔ ${esc(t('clearShort'))}`;   // 「▸」 is the plate's corner mark (EDGE-10)
-
+    // Keep one decision in the strip. Full groups, counters and drop details live on the intel page.
+    let line = '', sum = '', plateSum = '';
+    setClass(intel, 'is-boss', false);
+    if (repOn) {
+      line = sum = `<b class="in-report">${esc(ctx.lastReport.phone)}</b>`;
+    } else if (ph === 'build') {
+      const { groups } = match.preview(0);
+      const lead = groups.find(g => g.boss) || groups[0];
+      const rest = groups.reduce((n, g) => n + (g === lead ? 0 : g.count), 0);
+      const extra = rest ? ' +' + rest : '';
+      const counter = lead && weakness(lead.armorType);
+      const drop = state.cards && groups.map(g => CARD_DROPS[g.creep]).find(Boolean);
+      const detail = `<button type="button" class="in-link">${esc(t('intelLink'))} ›</button>`;
+      if (lead) {
+        setClass(intel, 'is-boss', !!lead.boss);
+        line = `<span class="in-h">${esc(t('nextWave'))}</span>${groupHTML(lead, false)}${extra}`;
+        sum = groupHTML(lead, true) + extra;
+        plateSum = `<img class="wp-face corrupt" src="${creepPortrait(lead.creep)}" alt="">×${lead.count}${extra}`;
+      }
+      if (counter) {
+        const on = view.hlAttack === counter.attack;
+        const hint = esc(t('recommended', { atk: L(ATTACK[counter.attack]) }));
+        line += `<button type="button" class="in-ctr${on ? ' on' : ''}" data-atk="${counter.attack}" aria-pressed="${on}">${hint} ${mult(counter.mult)}</button>`;
+        sum += ' · ' + hint;
+        plateSum += ' ' + esc(t('typeShort2.' + counter.attack));
+      }
+      if (drop) {
+        const name = cardView({ id: drop.card, lv: drop.lv || 1 }).name;
+        line += `<span class="in-drop">${esc(drop.kind === 'thief' ? t('dropThiefShort') : t('dropCardShort', { card: name }))}</span>`;
+      }
+      if (alert) line += `<button type="button" class="in-alert" data-alert="1">${esc(alert.text)} <kbd>Z</kbd></button>`;
+      if (ctx.gpuNote) line += `<span class="in-gpu">${esc(ctx.gpuNote)}</span>`;
+      line += detail;
+      if (tut) line = sum = `<span class="in-tut">${esc(tut)}</span>`;
+      else if (lay.phonePages) line = `<span class="in-sum">${sum}</span>${detail}`;
     } else {
-      const pv = match.preview(0);
-      const bossG = pv.groups.find((g) => g.boss);
-      const groups = bossG ? [bossG, ...pv.groups.filter((g) => g !== bossG)] : pv.groups;
-      const ctr = counters(pv);
-      const shown = bossG ? ctr.filter((x) => x.armor === bossG.armorType) : ctr;
-      const wl = warns(state, pv);
-      const ctrHTML = shown.map((x) => {
-        const on = view.hlAttack === x.w.attack;
-        return `<button type="button" class="in-ctr${on ? ' on' : ''}" data-atk="${x.w.attack}" aria-pressed="${on}">✔ ${esc(t('ctrSentence', { atk: L(ATTACK[x.w.attack]), arm: L(ARMOR[x.armor]), m: mult(x.w.mult) }))}</button>`;
-      }).join('');
-      const warnHTML = wl.map((w) => `<span class="in-warn">⚠ ${esc(t('warnSentence', { atk: L(ATTACK[w.atk]), arm: L(ARMOR[w.armor]), list: w.list }))}</span>`).join('');
-      // too long for the strip (English, narrow desktops): the fighter list in the warning goes first (review D1)
-      const warnBrief = wl.map((w) => `<span class="in-warn">⚠ ${esc(t('warnSentenceShort', { atk: L(ATTACK[w.atk]), arm: L(ARMOR[w.armor]) }))}</span>`).join('');
-      const escort = bossG ? pv.groups.filter((g) => g !== bossG).reduce((s, g) => s + g.count, 0) : 0;
-      // the escort by name (review D11): 「＋随从 哥布林 ×8」
-      const escNames = bossG ? pv.groups.filter((g) => g !== bossG).map((g) => `${shortName(L(g))} ×${g.count}`).join(isZh() ? '、' : ', ') : '';
-      const escHTML = escort ? `<span class="in-esc">${esc(t('escortNamed', { list: escNames }))}</span>` : '';
-      // the card this wave drops (CARDS §2 怎么看得见): 「★精英带【毒刃】」「首领掉【巨魔之心】」「扒手偷金，带【掠夺】」
-      // (cards on only). Review D7-DROPINTEL: pickpockets too; it ends the line (UI §1.4 下一波 · 对策 · 警告 · 掉落) and is
-      // the first to go when the line is too long; a click opens the intel page with that card
-      const dropG = state.cards ? pv.groups.find((g) => CARD_DROPS[g.creep]) : null;
-      const dropD = dropG && CARD_DROPS[dropG.creep];
-      const dropName = dropD ? cardView({ id: dropD.card, lv: dropD.lv || 1 }).name : '';
-      const dropKey = dropD ? (dropD.kind === 'boss' ? 'dropBoss' : dropD.kind === 'thief' ? 'dropThief' : 'dropElite') : '';
-      const dropHTML = dropD ? `<span class="in-sep">│</span><button type="button" class="in-drop" data-drop="${esc(dropD.card)}">${esc(t(dropKey, { card: dropName }))}</button>` : '';
-      // fix-verify F3: the short preview (「★«Split»」「Thief steals」) before the preview gives way altogether
-      const dropShort = dropD ? `<span class="in-sep">│</span><button type="button" class="in-drop" data-drop="${esc(dropD.card)}">${esc(dropD.kind === 'thief' ? t('dropThiefShort') : t('dropCardShort', { card: dropName }))}</button>` : '';
-      const head = `<span class="in-h">${esc(t('nextWave'))}</span>`
-        + (bossG ? groupHTML(bossG, false, true) + escHTML : groups.map((g) => groupHTML(g, false)).join('<span class="in-plus">＋</span>'));
-      // too wide (1280): the boss skills go to the second layer (the group's tip), the names stay
-      const headBrief = `<span class="in-h">${esc(t('nextWave'))}</span>`
-        + (bossG ? groupHTML(bossG, false) + escHTML : groups.map((g) => groupHTML(g, false)).join('<span class="in-plus">＋</span>'));
-      const extra = (alert ? `<button type="button" class="in-alert" data-alert="1">${svg('skull')}${esc(alert.text)} <kbd>Z</kbd></button>` : '')
-        + (tutL ? `<span class="in-tut">${esc(tutL)}</span>${ctx.tutorial.step === 1 ? `<button type="button" class="in-skip" data-tutskip="1">${esc(t('tutSkip'))}</button>` : ''}` : '')
-        + (ctx.gpuNote ? `<span class="in-gpu">${esc(ctx.gpuNote)}</span>` : '');
-      // P1c-3 终审 D-F13-GUIDE (UI §4.6 首局): the first pick's guide comes right after 「下一波」, before the counters — the
-      // fallbacks below keep it and drop the rest first
-      const guideHTML = guide ? `<span class="in-sep">│</span><span class="in-tut">${esc(guide)}</span>` : '';
-      const body = `${ctrHTML ? `<span class="in-sep">│</span>${ctrHTML}` : ''}${warnHTML ? `<span class="in-sep">│</span>${warnHTML}` : ''}`;
-      const tail = extra ? `<span class="in-sep">│</span>${extra}` : '';
-      line = `${head}${guideHTML}${body}${dropHTML}${tail}`;
-      lineShortDrop = dropHTML ? `${head}${guideHTML}${body}${dropShort}${tail}` : null;
-      lineNoDrop = dropHTML ? `${head}${guideHTML}${body}${tail}` : null;
-      lineBrief = `${headBrief}${guideHTML}${ctrHTML ? `<span class="in-sep">│</span>${ctrHTML}` : ''}${warnBrief ? `<span class="in-sep">│</span>${warnBrief}` : ''}${tail}`;
-      lineGuide = guideHTML ? `${headBrief}${guideHTML}${tail}` : null;
-      // P1c-3 收尾 UD-GUIDE-1024 (English 1024 cut the card's name: 「…to give it Venom … ▸」): the guide keeps its words —
-      // the creeps' type brackets go, then every group but the first
-      const hBare = (gs) => `<span class="in-h">${esc(t('nextWave'))}</span>` + gs.map((g) => groupHTML(g, false, false, true)).join('<span class="in-plus">＋</span>');
-      lineGuideBare = guideHTML ? `${hBare(groups)}${bossG ? escHTML : ''}${guideHTML}${tail}` : null;
-      lineGuideFirst = guideHTML && groups.length > 1 ? `${hBare(groups.slice(0, 1))}${guideHTML}${tail}` : null;
-      // fallback ① (review E02): the plate's second row in icons and numbers — 「[敌]×12 ✔穿 ⚠1 ▸」, no names
-      const lead = bossG || groups[0];
-      plateSum = lead ? `${bossG ? '★' : ''}<img class="wp-face corrupt" src="${creepPortrait(lead.creep)}" alt="">×${lead.count}` : '';
-      if (shown[0]) plateSum += ` ✔${esc(t('typeShort2.' + shown[0].w.attack))}`;   // two letters in English (review EDGE-10)
-      if (wl.length) plateSum += ` <span class="in-warn">⚠${wl.length}</span>`;
-      // 「▸」 sits in the plate's bottom-right corner (CSS), not in the text width (review EDGE-10)
-      // phones: 「投矛手×12 · ✔穿刺 · ⚠2 ▸」, a boss wave leads with the boss
-      const ctrS = shown.slice(0, 2).map((x) => `✔${esc(L(ATTACK[x.w.attack]))}`).join(' ');
-      sum = (bossG ? `${groupHTML(bossG, true)}${ctrS ? ' · ' + ctrS : ''}${escort ? ' · ' + esc(t('escort', { n: escort })) : ''}`
-        : `${groups.map((g) => groupHTML(g, true)).join('＋')}${ctrS ? ' · ' + ctrS : ''}`)
-        // fix-verify PH-R4 (UI §142: 对策 · 克制警告 · 掉落预告): ⚠N before the drop preview, so a cut drops the preview
-        // first; English writes «»
-        + (wl.length ? ` <span class="in-warn">⚠${wl.length}</span>` : '')
-        + (dropD ? ` · <span class="in-drop">${dropD.kind === 'thief' ? esc(t('dropThiefShort')) : esc(t('dropCardShort', { card: dropName }))}</span>` : '') + (tut ? ` · ${esc(tut)}` : '');
-      if (dropD) sumNoDrop = sum.replace(/ · <span class="in-drop">.*?<\/span>/, '');
-      setClass(intel, 'is-boss', !!bossG);
+      const txt = ph === 'battle' ? t('curWave', { n: state.wave, k: countEnemies(state) })
+        : ph === 'result' ? t('curWaveDone', { n: state.wave }) : t('phase.ended');
+      line = sum = `<b class="in-now">${esc(txt)}</b>`;
     }
-    if (ph !== 'build') setClass(intel, 'is-boss', false);
-    // the report owns the strip during the result and the first 3 s of the build (review PH-06 / PHN-02): both branches
-    if (repOn) { line = `<b class="in-report">${esc(ctx.lastReport.phone)}</b>`; sum = line; lineBrief = null; lineNoDrop = null; lineShortDrop = null; lineGuide = null; lineGuideBare = null; lineGuideFirst = null; }
-    // tablets (review E04) write the desktop's whole sentence; phones the summary
-    const sumOnly = lay.phonePages;
-    it.line.innerHTML = sumOnly ? `<span class="in-sum">${sum}</span><span class="in-more">▸</span>` : line;
-    // fix-verify PH-R4: a summary that does not fit loses its drop preview whole — never 「⚠1 · …」
-    if (sumOnly && sumNoDrop && !repOn) { const ss = it.line.querySelector('.in-sum'); if (ss && ss.scrollWidth > ss.clientWidth + 1) ss.innerHTML = sumNoDrop; }
-    // desktop: a line wider than the strip drops the fighter lists, then ends in 「… ▸」 (click = the intel page)
-    let clipped = false;
-    if (!sumOnly && !lay.merged) {
-      // too long: the drop preview goes short, then goes (review D7-DROPINTEL), then the fighter lists; a line that lost
-      // its preview counts as clipped — 「… ▸」 and a click opens the intel page, which has the drop row (fix-verify F3)
-      let lostDrop = false;
-      if (lineShortDrop && it.line.scrollWidth > it.line.clientWidth + 2) it.line.innerHTML = lineShortDrop;
-      if (lineNoDrop && it.line.scrollWidth > it.line.clientWidth + 2) { it.line.innerHTML = lineNoDrop; lostDrop = true; }
-      if (lineBrief && it.line.scrollWidth > it.line.clientWidth + 2) { it.line.innerHTML = lineBrief; lostDrop = lostDrop || !!lineNoDrop; }
-      if (lineGuide && it.line.scrollWidth > it.line.clientWidth + 2) { it.line.innerHTML = lineGuide; lostDrop = true; }
-      if (lineGuideBare && it.line.scrollWidth > it.line.clientWidth + 2) { it.line.innerHTML = lineGuideBare; lostDrop = true; }
-      if (lineGuideFirst && it.line.scrollWidth > it.line.clientWidth + 2) { it.line.innerHTML = lineGuideFirst; lostDrop = true; }
-      clipped = lostDrop || it.line.scrollWidth > it.line.clientWidth + 2;
-    }
-    setClass(intel, 'clipped', clipped);
+    it.line.innerHTML = line;
     plate.sum.innerHTML = plateSum || sum;
     if (lay.merged && lay.tier === 'phone') fitText(plate.sum, 11);
-    // P1c-3 终审 P-PV-6: landscape's top-bar summary — 「▸」 stays outside the ellipsis, a summary that does not fit loses its
-    // drop preview whole (as the portrait intel strip does)
-    topIntel.innerHTML = `<span class="ti-sum">${sum}</span><span class="ti-more">▸</span>`;
-    if (sumNoDrop && !repOn && lay.tier === 'land') { const ts = topIntel.querySelector('.ti-sum'); if (ts && ts.scrollWidth > ts.clientWidth + 1) ts.innerHTML = sumNoDrop; }
+    topIntel.innerHTML = `<span class="ti-sum">${sum}</span><span class="ti-more">›</span>`;
   }
 
   // ───────────────────────────── second layer of the top bar (over the intel strip only)
@@ -30997,10 +30955,8 @@ function attrs(o) {
 })();
 // ── src/ui/dock.js
 __m[78] = await (async () => {
-// The bottom bar (docs/UI.md §1–§5): the only place you act, one fixed-height content area whose pages replace each
-// other (never growing over the battlefield). Desktop build:
-//   resource bar  gold · +income/wave · population · send slots · ↶ undo │ right segment (msgline.js)
-//   body          item bar 2×3 │ tabs 兵种 / 兵营 / 强化 / 选卡 │ content (the page) │ start column (开战)
+// Desktop build: action tabs and resources above a row of recruits, items when owned and Fight.
+// The recruit shelf can be shorter than the unit, barracks and reward pages.
 // Desktop battle: item bar (read-only) │ content (the selected fighter's skill bar, else the army bar, or a temporary
 // page) │ right segment (the opponent lane's thumbnail, sends alive / arrived, incoming, gold · income · population).
 // Phones: resource row (gold block · 囊 · ↶ · 开战) over a tab strip + content; battle: skill bar over a status row.
@@ -31014,9 +30970,9 @@ const { h, setText, setClass, setAttr, setHidden, clear, fmtTime, fitText, pulse
 const { t, L, isZh } = __m[71];
 const { svg, uiIcon, formPortrait } = __m[72];
 const { abilityChip, weakness, esc } = __m[73];
-const { card, typeLine } = __m[77];
+const { card } = __m[77];
 const { cardView } = __m[75];
-const { ATTACK, ARMOR, typeMult } = __m[14];
+const { ATTACK, ARMOR } = __m[14];
 const { UNITS, unitsOfFaction } = __m[1];
 const { RALLY } = __m[15];
 const { popOfTier } = __m[8];
@@ -31076,18 +31032,6 @@ function numWordOf(n) { return isZh() ? (['零', '一', '两', '三', '四', '�
     .replace(/\//g, '/\u2060').replace(/(→|·|，|、)/g, '$1<wbr>');   // a Chinese line breaks after 「，」「、」 too, never before
 }
 
-/** Lines a result line needs without its 2-line clamp (the clamp makes scrollHeight lie in some layouts). */
-function linesOfRes(el) {
-  const cs = getComputedStyle(el);
-  const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.25 || 16;
-  const prev = [el.style.webkitLineClamp, el.style.maxHeight, el.style.display];
-  el.style.webkitLineClamp = 'unset'; el.style.maxHeight = 'none'; el.style.display = 'block';
-  const pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
-  const n = Math.round((el.scrollHeight - pad) / lh);
-  [el.style.webkitLineClamp, el.style.maxHeight, el.style.display] = prev;
-  return n;
-}
-
 /** The fighter's signature line for the shop card: its first innate skill, 「闪避 20%」. */
  function signatureLine(u, brief) {
   const a = (u.abilities || [])[0];
@@ -31127,8 +31071,6 @@ function linesOfRes(el) {
   rb.pop = h('button.rb-pop', { type: 'button', 'data-tip': '', onclick: () => { selectTab('upgrades', true); ctx.refresh && ctx.refresh(); } },
     h('span.rb-ico', { html: uiIcon('icon_helmet') }), h('span.rb-lbl.pop-lbl'), rb.popV);
   rb.goldBox = h('div.rb-goldbox', { 'data-tip': '' }, h('span.rb-ico', { html: uiIcon('icon_gold') }), rb.gold, rb.goldAfter, rb.inc);
-  rb.slotsV = h('b');
-  rb.slots = h('span.rb-slots', { hidden: true }, h('span.rb-lbl.slots-lbl'), rb.slotsV);
   rb.undoLabel = h('span.undo-label');
   rb.undoCount = h('b.undo-count');
   rb.undo = h('button.rb-undo', { type: 'button', 'data-tip': '', onclick: () => actions.undo(rb.undo) },
@@ -31141,7 +31083,7 @@ function linesOfRes(el) {
   rb.startDot = h('i.start-dot', { hidden: true });
   rb.start = h('button.rb-start', { type: 'button', onclick: () => startPress(rb.start) }, rb.startLabel, rb.startTime, rb.startDot);
   const msg = ctx.msg.el;
-  const rbar = h('div.rb', rb.goldBox, rb.pop, rb.slots, rb.bag, rb.undo, msg, rb.start);
+  const rbar = h('div.rb', rb.goldBox, rb.pop, rb.bag, rb.undo, msg, rb.start);
 
   // ───────────────────────────── item bar (desktop wide / desk)
   const itemsCol = h('div.items', { role: 'group' });
@@ -31225,6 +31167,7 @@ function linesOfRes(el) {
 
   // ───────────────────────────── tabs / pages
   function selectTab(id, user) {
+    if (user && id !== 'fighters' && ctx.tutorial.blocks('tab')) return;
     if (!tabs[id]) id = 'fighters';
     view.tab = id;
     if (user) {
@@ -31255,6 +31198,10 @@ function linesOfRes(el) {
   let startArm = false, armSig = '';
   function startPress(btn) {
     const st = ctx.match && ctx.match.state;
+    if (view.tutorialHold) {
+      if (ctx.tutorial.step === 1) ctx.tutorial.finish(true);
+      return;
+    }
     if (st && st.phase === 'ended') { ctx.openGameOver && ctx.openGameOver(); return; }
     const anchor = btn || (ctx.layout.phoneLike ? rb.start : startBig);
     if (st && ctx.pick && ctx.layout.phoneLike && ctx.pick.entryWanted(st)) { ctx.pick.open(); return; }
@@ -31295,8 +31242,8 @@ function linesOfRes(el) {
       const u = UNITS[id];
       const el = document.createElement('div');
       el.innerHTML = card({ layout: 'v', kind: 'unit', cls: 'shop-card', attrs: { 'data-unit': id, 'data-idx': i + 1 },
-        cost: u.cost, img: formPortrait(id), name: L(u), type: '', sig: '', result: '',
-        extra: `<span class="cf-counter"></span><span class="cf-key">${i + 1}</span><span class="cf-info" role="button" aria-label="i">i</span><span class="cf-back"></span>` });
+        cost: u.cost, img: formPortrait(id), name: L(u), type: '', result: '',
+        extra: `<span class="cf-info" role="button" aria-label="${esc(t('detailTip'))}">i</span>` });
       const c = el.firstChild;
       // touch: holding still for 480 ms opens the fighter's details (UI §4.1); the click that follows is swallowed.
       // Judged from the events' own time stamps (a busy main thread must not turn a tap into a long press)
@@ -31326,6 +31273,7 @@ function linesOfRes(el) {
   }
 
   function focusId() {
+    if (view.tutorialHold) return ctx.tutorial.unitId;
     if (view.armed) return view.armed;
     const hot = cards.find((c) => c.el.classList.contains('counter'));
     return (hot || cards[0] || {}).id || null;
@@ -31338,8 +31286,7 @@ function linesOfRes(el) {
     const lay = ctx.layout;
     const phone = lay.phoneLike;
     const zh = isZh();
-    // English below 1600: short type words and the short result (review D6); names shrink to fit, never cut
-    const brief = phone || (!zh && lay.tier !== 'wide');
+    const guideId = view.tutorialHold ? ctx.tutorial.unitId : null;
     shopRow.style.setProperty('--n', String(cards.length || 7));
     for (const c of cards) {
       const short = c.u.cost - gold;
@@ -31347,7 +31294,7 @@ function linesOfRes(el) {
       const armed = view.armed === c.id;
       const need = popOfTier(c.u.tier);
       const popFull = me.pop + need > me.popCap;
-      const s = `${short > 0 ? short : 0}|${rc}|${armed}|${zh}|${lay.tier}|${lay.w}|${hl}|${view.tutorialCard === c.id}|${popFull}|${me.pop >= me.popCap}|${ctr.has(c.u.attackType)}`;
+      const s = `${short > 0 ? short : 0}|${rc}|${armed}|${zh}|${lay.tier}|${lay.w}|${hl}|${guideId === c.id}|${popFull}|${me.pop >= me.popCap}|${ctr.has(c.u.attackType)}`;
       if (s === c.lastSig) continue;
       c.lastSig = s;
       const br = buyResult(me, c.id);
@@ -31356,57 +31303,45 @@ function linesOfRes(el) {
       nameEl.textContent = L(c.u);
       const cost = el.querySelector('.cf-cost');
       cost.classList.toggle('short', short > 0);
-      cost.innerHTML = short > 0 ? `<b>${esc(t('shortGold', { n: short }))}</b>` : `${uiIcon('icon_gold')}<b>${c.u.cost}</b>`;
+      cost.innerHTML = `${uiIcon('icon_gold')}<b>${c.u.cost}</b>`;
       const at = L(ATTACK[c.u.attackType]), ar = L(ARMOR[c.u.armorType]);
       const typeEl = el.querySelector('.cf-type');
-      typeEl.innerHTML = phone ? typeLine(t('typeShort.' + c.u.attackType), t('armShort.' + c.u.armorType))
-        : brief ? typeLine(t('typeShort.' + c.u.attackType), t('armShort.' + c.u.armorType), L(c.u, 'role')) : typeLine(at, ar, L(c.u, 'role'));
-      const sigEl = el.querySelector('.cf-sig');
-      sigEl.textContent = phone ? '' : signatureLine(c.u, brief);
+      typeEl.textContent = L(c.u, 'role') || at;
       const res = el.querySelector('.cf-res');
-      // population: full = 「人口已满 · 去强化扩营」; only not enough for this one = 「人口不够（占 2）· 去扩营」 (review D13)
-      const popTxt = me.pop >= me.popCap ? t('popFullCard') : t('popShortCard', { n: need });
-      res.innerHTML = breakable(popFull ? popTxt : (brief ? br.short : br.text));
-      // two lines at most (review EDGE-05 / R2-D03): measured without the clamp — more than two lines takes the short form
-      if (!popFull && !brief && br.short && linesOfRes(res) > 2) res.innerHTML = breakable(br.short);
-      // still more than its lines (phones, review D10-NARROW 「Leaf Storm / ✓ ·…」): the icon form 「✓ +1 ⟲」
-      if (!popFull && br.tiny && linesOfRes(res) > 2) res.textContent = br.tiny;   // (brief or not: phones start from the short form)
-      // fix-verify PH-R7: a population line that needs more than its two lines goes short — 「占 2 人口 · 去扩营」, then
-      // 「占 2 人口」 (「2 pop needed」) — never a word cut in two or a 「·…」 stub (P1c-3 收尾 F1: 「Needs 2 pop」 was one
-      // glued unit, so a 78-px phone card broke it inside 「pop」; now only 「2 pop」 stays together)
-      if (popFull && (phone || linesOfRes(res) > 2)) {   // phones start from the short form
-        const full = me.pop >= me.popCap;
-        res.innerHTML = breakable(full ? t('popFullCardMid') : t('popShortCardMid', { n: need }));
-        if (linesOfRes(res) > 2) res.innerHTML = breakable(full ? t('popFullCardTiny') : t('popShortCardTiny', { n: need }));
-      }
+      // One secondary line. A purchase that completes a rally or exceeds the cap takes priority.
+      const special = !guideId && (popFull || br.kind === 'next');
+      setHidden(typeEl, special);
+      setHidden(res, !special);
       res.dataset.kind = popFull ? 'bad' : br.kind;
-      // a name still too long at 11 px uses the short name (English: 「Spear-thrower」 for Goblin Spear-thrower; review PH-09)
-      if (!fitText(nameEl, 11) && !isZh() && c.u.shortEn) { nameEl.textContent = c.u.shortEn; fitText(nameEl, 11); }
-      if (!phone) { fitText(typeEl, 11); fitText(sigEl, 11); }
-      const counter = el.querySelector('.cf-counter');
-      counter.textContent = ctr.has(c.u.attackType) ? t(phone ? 'counterNextShort' : 'counterNext') : '';   // one line on phones
+      res.textContent = !special ? '' : popFull ? (me.pop >= me.popCap ? t('popFullCardTiny') : t('popShortCardTiny', { n: need })) : br.short;
+      if (!fitText(nameEl, 11) && !zh && c.u.shortEn) { nameEl.textContent = c.u.shortEn; fitText(nameEl, 11); }
+      if (special && !fitText(res, 11) && !popFull && br.tiny) res.textContent = br.tiny;
+      if (!special) fitText(typeEl, 11);
+      if (phone) delete el.dataset.tip;
+      else el.dataset.tip = [L(c.u), at, ar, t('popShort') + ' ' + need, signatureLine(c.u), br.text].filter(Boolean).join(' · ');
       setClass(el, 'counter', ctr.has(c.u.attackType));
       setClass(el, 'armed', armed);
       setClass(el, 'is-short', short > 0);
       setClass(el, 'pop-full', popFull);
       setClass(el, 'hl-atk', !!hl && c.u.attackType === hl);
       setClass(el, 'hl-dim', !!hl && c.u.attackType !== hl);
-      setClass(el, 'tut-glow', view.tutorialCard === c.id);
+      setClass(el, 'tut-glow', guideId === c.id);
       setAttr(el, 'aria-pressed', armed ? 'true' : 'false');
-      el.querySelector('.cf-info').title = t('detailTip');
-      // the second layer: the card turns over in place (desktop hover 300 ms) — armour multipliers, DPS, population
-      el.querySelector('.cf-back').innerHTML = backHTML(c.id);
+      const info = el.querySelector('.cf-info');
+      info.title = t('detailTip');
+      setAttr(info, 'aria-label', info.title);
     }
     // the focus row (phones): the picked card's signature skill and full result, else the 「克下一波」 card;
     // nothing affordable and no card picked: 「下波收入 +47 · 可先开战」 (UI §4.1 空状态, review D13)
     const fid = focusId();
     const fu = fid && UNITS[fid];
-    const tut = ctx.layout.merged && ctx.tutorial ? ctx.tutorial.line() : '';
+    const tut = view.tutorialHold ? (ctx.layout.merged ? ctx.tutorial.line() : t('tutRally', rallyWords(me, fid))) : '';
     const cheapest = cards.reduce((m, c) => Math.min(m, c.u.cost), Infinity);
     const allShort = state.phase === 'build' && !view.armed && cards.length && cheapest > gold;
     // fallback ① / landscape phones have no intel strip: the battle report takes the focus row (review PH-06)
     const rep = !tut && ctx.layout.phoneLike && (ctx.layout.merged || ctx.layout.tier === 'land') && ctx.reportOn && ctx.reportOn();
     focusRow.dataset.rep = rep ? '1' : '';
+    if (tut || rep || allShort) delete focusText.dataset.sig;
     if (tut) { setText(focusText, tut); focusMore.innerHTML = esc(t('detailMore')); }
     else if (rep) { setText(focusText, ctx.lastReport.phone); focusMore.innerHTML = '›'; }
     else if (allShort) { setText(focusText, t('allShortFocus', { n: me.income })); focusMore.innerHTML = esc(t('detailMore')); }
@@ -31428,18 +31363,6 @@ function linesOfRes(el) {
     }
     setClass(focusText, 'is-short', !!allShort && !tut);
   }
-
-  function backHTML(id) {
-    const ci = ctx.match && ctx.match.cardInfo(0, id);
-    if (!ci) return '';
-    const s = ci.stats;
-    const m = Object.entries(ARMOR).map(([k]) => {
-      const w = matrixOf(s.attackType, k);
-      return `<span class="bk-m${w > 1 ? ' good' : w < 1 ? ' bad' : ''}">${esc(t('armShort.' + k))} ×${w}</span>`;
-    }).join('');
-    return `<b>${esc(L(UNITS[id]))}</b><span>${esc(t('dps'))} ${s.dps} · ${esc(t('popShort'))} ${popOfTier(UNITS[id].tier)}</span><span class="bk-ms">${m}</span>`;
-  }
-  function matrixOf(atk, arm) { const v = typeMult(atk, arm); return Math.round(v * 100) / 100; }
 
   // ───────────────────────────── 强化
   let upgSig = '';
@@ -31495,9 +31418,12 @@ function linesOfRes(el) {
     const ended = state.phase === 'ended';
     const page = pageOf(state);
     const pending = ctx.cards ? ctx.cards.pendingCount() : 0;
+    setClass(root, 'opening', !!view.tutorialHold);
     const s = `${view.tab}|${page}|${state.phase}|${isZh()}|${lay.tier}|${lay.merged}|${pending}`;
     if (s !== sig) {
       sig = s;
+      if (lay.phoneLike && tabBar.parentElement !== body) body.insertBefore(tabBar, content);
+      if (!lay.phoneLike && tabBar.parentElement !== rbar) rbar.prepend(tabBar);
       for (const p of Object.keys(pages)) setHidden(pages[p], p !== page);
       for (const id of Object.keys(tabs)) {
         const on = TAB_PAGE[id] === page;
@@ -31516,7 +31442,6 @@ function linesOfRes(el) {
       setText(rb.undoLabel, t('undo'));
       rb.undo.dataset.tip = t('undoTip');
       setText(rb.pop.querySelector('.pop-lbl'), lay.phoneLike ? '' : t('popLabel'));
-      setText(rb.slots.querySelector('.slots-lbl'), t('slotsLabel'));
       setText(rb.bag.querySelector('.bag-lbl'), t('bagLabel'));
       rb.bag.dataset.tip = t('bagTip');
     }
@@ -31533,15 +31458,12 @@ function linesOfRes(el) {
     setClass(rb.pop, 'full', me.pop >= me.popCap);
     rb.pop.dataset.tip = `${t('popLine', { p: me.pop, c: me.popCap })} · ${t('popRules')}`;
     const bk = ctx.match ? ctx.match.barracks(0) : null;
-    const slotTxt = bk && bk.cap > 0 ? `${bk.used}/${bk.cap}` : '';
-    setHidden(rb.slots, !slotTxt || lay.phoneLike);
-    setText(rb.slotsV, slotTxt);
-    const nu = undoable(state);
+    const nu = view.tutorialHold ? 0 : undoable(state);
     setAttr(rb.undo, 'aria-disabled', nu ? 'false' : 'true');
     setText(rb.undoCount, nu > 1 ? String(nu) : '');
     const items = ctx.cards ? ctx.cards.bar() : [];
     setText(rb.bagV, `${items.length}/6`);
-    setHidden(rb.bag, false);   // review D1-ITEMBAR: desktops reach the item page too (a fighter's ◇, 卸回 / 移给…)
+    setHidden(rb.bag, page !== 'bag' && !items.length && !me.board.some(b => b.item));
     // phones: a fixed grid from the right (开战 82 │ ↶ 44 │ 囊 44); the gold block takes the rest — too wide → smaller
     // type, then no population, then no 「+income」 (review PH-04)
     if (lay.phoneLike) fitResRow(); else if (rbar.dataset.fit) { delete rbar.dataset.fit; resSig = ''; }
@@ -31586,7 +31508,7 @@ function linesOfRes(el) {
 
   let resSig = '';
   function fitResRow() {
-    const s = `${rb.gold.textContent}|${rb.goldAfter.hidden ? '' : rb.goldAfter.textContent}|${rb.inc.textContent}|${rb.popV.textContent}|${rb.undoCount.textContent}|${ctx.layout.w}|${ctx.layout.tier}|${isZh()}`;
+    const s = `${rb.gold.textContent}|${rb.goldAfter.hidden ? '' : rb.goldAfter.textContent}|${rb.inc.textContent}|${rb.popV.textContent}|${rb.undoCount.textContent}|${rb.bag.hidden}|${view.tutorialHold}|${ctx.layout.w}|${ctx.layout.tier}|${isZh()}`;
     if (s === resSig) return;
     resSig = s;
     for (let lvl = 0; lvl <= 3; lvl++) {
@@ -31603,7 +31525,11 @@ function linesOfRes(el) {
     const arm = startArm && ph === 'build' && pending > 0;
     const entry = !!(ctx.pick && ctx.pick.entryWanted(state));
     const skipN = ctx.cards && ctx.cards.skipTotal ? ctx.cards.skipTotal() : 0;
-    if (ph === 'build') {
+    if (view.tutorialHold) {
+      live = ctx.tutorial.step === 1;
+      label = live ? t('tutSkipStart') : t('tutStarting');
+      if (!live) key = '';
+    } else if (ph === 'build') {
       time = fmtTime(state.phaseLeft);
       if (me.ready) { label = t('readyDone'); key = ''; }
       else live = true;
@@ -31634,7 +31560,7 @@ function linesOfRes(el) {
     const pe = entry && lay.phoneLike;
     setClass(rb.start, 'pend', pe);
     setClass(rb.start, 'arm', arm && !pe);
-    setText(rb.startLabel, ph === 'ended' ? t('reportBtn') : pe ? t('kpPendPhone') : arm ? t('kpStartArmPhone') : lay.phoneLike ? t('readyShort') : label);
+    setText(rb.startLabel, view.tutorialHold ? (live && !isZh() ? t('tutSkip') : label) : ph === 'ended' ? t('reportBtn') : pe ? t('kpPendPhone') : arm ? t('kpStartArmPhone') : lay.phoneLike ? t('readyShort') : label);
     setText(rb.startTime, pe ? t('kpPendPhoneSub') : arm ? t('kpStartArmPhoneSub', { n: skipN }) : ph === 'build' || ph === 'result' ? time : '');
     setHidden(rb.startDot, !pending || pe || arm);
     setClass(rb.start, 'is-live', live || pe);
@@ -31676,7 +31602,8 @@ function linesOfRes(el) {
     bright.__s = s;
     // review R2-EDGE04-SENDS: phones use the short form 「3/4 alive · 2 in」; the line ends in an ellipsis, never a hard cut
     // fix-verify F7: English desktops too — 「Sends alive 0/2 · arri…」 never showed the arrivals
-    bright.sends.innerHTML = sent ? `${svg('flag')}<span>${esc(t(lay.phoneLike || !isZh() ? 'brSendsShort' : 'brSends', { a: alive, n: sent, r: arr }))}</span>` : `<span class="dim">${esc(t('brNoSends'))}</span>`;
+    setHidden(bright.sends, !sent);
+    if (sent) bright.sends.innerHTML = `${svg('flag')}<span>${esc(t(lay.phoneLike || !isZh() ? 'brSendsShort' : 'brSends', { a: alive, n: sent, r: arr }))}</span>`;
     bright.incoming.innerHTML = `${svg('sword')}<span>${esc(t('brIncoming', { n: nIn }))}</span>`;
     setHidden(bright.incoming, !nIn);
     bright.res.innerHTML = `<span>${uiIcon('icon_gold')}<b>${Math.floor(me.gold)}</b></span><span>+${me.income}${lay.phoneLike ? '' : `/${esc(t('perWave'))}`}</span><span>${uiIcon('icon_helmet')}<b>${me.pop}/${me.popCap}</b></span>`;
@@ -31749,6 +31676,7 @@ __m[79] = await (async () => {
 //   one started (tap, fighter drag, card drag), and no stage pointer places / selects / moves anything until all are up.
 const { BUILD_COLS, BUILD_ROWS, cellCenter } = __m[0];
 const { UNITS } = __m[1];
+const { popOfTier } = __m[8];
 const { RALLY } = __m[15];
 const { t, L } = __m[71];
 const { rallyWords } = __m[78];
@@ -31782,7 +31710,11 @@ const DRAG_PX = 7;
     return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
   }
   function overStage(x, y) { return inRect(x, y, stage); }
-  function overSell(x, y) { return inRect(x, y, ctx.dock.root); }
+  function overSell(x, y) {
+    if (S().phase !== 'build' || ctx.cards.picking) return false;
+    const zone = ctx.dock.sellZone.querySelector('.sz');
+    return !!zone && zone.contains(document.elementFromPoint(x, y));
+  }
 
   function cellAt(x, y) {
     const r = R();
@@ -31824,6 +31756,8 @@ const DRAG_PX = 7;
     if (!ci.free) return { ok: false, text: t('place.occupied'), occupied: ci.uid };
     const short = Math.ceil(u.cost - me.gold);
     if (short > 0) return { ok: false, text: t('place.gold', { n: short }) };
+    const need = popOfTier(u.tier);
+    if (me.pop + need > me.popCap) return { ok: false, text: t('popShortCardMid', { n: need }) };
     return { ok: true, text: t('place.ok', { n: u.cost }) };
   }
 
@@ -31898,6 +31832,14 @@ const DRAG_PX = 7;
     if (!overStage(x, y)) { setGhost(null); hideTip(); lastCellKey = ''; rallyPreview(null); return; }
     const cell = cellAt(x, y);
     const j = judgePlace(view.armed, cell);
+    // A click on a friendly fighter selects it. Never paint the new recruit as an invalid placement.
+    if (j.occupied && g?.kind !== 'cardDrag') {
+      lastCellKey = '';
+      setGhost(null);
+      hideTip();
+      rallyPreview(null);
+      return;
+    }
     if (cell && validCell(cell) && cell.lane === 0) {
       const key = `${cell.col},${cell.row},${j.ok}`;
       if (key !== lastCellKey) { lastCellKey = key; setGhost({ unitId: view.armed, col: cell.col, row: cell.row, valid: j.ok }); }
@@ -31941,8 +31883,13 @@ const DRAG_PX = 7;
     const r = actions.place(unitId, cell.col, cell.row, { x, y });
     if (r && r.ok) {
       // keep placing the same card until the player stops — or until the next one is unaffordable
-      if (!keepArmed || S().players[0].gold < UNITS[unitId].cost) disarm();
-      else { lastCellKey = ''; rallyKey = '#'; previewArmed(x, y); }
+      if (view.tutorialHold || !keepArmed || S().players[0].gold < UNITS[unitId].cost) disarm();
+      else {
+        lastCellKey = '';
+        setGhost(null);
+        hideTip();
+        rallyPreview(null);
+      }
       return true;
     }
     return false;
@@ -31950,6 +31897,7 @@ const DRAG_PX = 7;
 
   // ───────────────────────────── unit drag (move / swap / sell)
   function startUnitDrag(uid, x, y) {
+    if (ctx.tutorial.blocks('move')) return false;
     const st = S();
     const b = st.players[0].board.find((q) => q.uid === uid);
     if (!b) return false;
@@ -31989,6 +31937,8 @@ const DRAG_PX = 7;
 
   function endUnitDrag(x, y, cancel, gest) {
     const uid = (gest || g || {}).uid;
+    // Hit-test before refresh removes the drop zone.
+    const sellDrop = !cancel && overSell(x, y);
     view.dragging = null;
     cameraInput(true);
     setClass(document.body, 'dragging-unit', false);
@@ -31998,7 +31948,11 @@ const DRAG_PX = 7;
     hideDragImg();
     lastCellKey = '';
     if (cancel) return;
-    if (overSell(x, y)) { actions.sell(uid, { x, y }); return; }
+    if (sellDrop) {
+      actions.select({ uid, lane: 0 });
+      ctx.inspector.sellKey(); // Same first press and confirmation as the unit panel.
+      return;
+    }
     const cell = cellAt(x, y);
     const j = judgeMove(uid, cell);
     if (!j.ok) { if (overStage(x, y)) actions.errorAt({ x, y }, j.text.replace(/^✗\s*/, '')); return; }
@@ -32012,13 +31966,16 @@ const DRAG_PX = 7;
     lastPointer.type = e.pointerType || 'mouse';
   }
 
-  /** A card you cannot afford is not picked up: its price spot flashes 「差 19」 instead (review D12). */
+  /** Keep the unit cost visible. Report a shortfall in the message line. */
   function refuseShort(unitId) {
+    if (ctx.tutorial.blocks('place', unitId)) return true;
     const st = S();
-    if (!st || !UNITS[unitId] || st.players[0].gold >= UNITS[unitId].cost) return false;
-    const el = ctx.dock.cardEl && ctx.dock.cardEl(unitId);
-    const cost = el && el.querySelector('.cf-cost');
-    if (cost) { cost.classList.remove('err-flash'); void cost.offsetWidth; cost.classList.add('err-flash'); }
+    if (!st || !UNITS[unitId]) return false;
+    const me = st.players[0], u = UNITS[unitId];
+    const short = Math.ceil(u.cost - me.gold);
+    const need = popOfTier(u.tier);
+    if (short <= 0 && me.pop + need <= me.popCap) return false;
+    ctx.msg.say(esc(short > 0 ? t('place.gold', { n: short }) : t('popShortCardMid', { n: need })), { kind: 'err', ms: 1600 });
     ctx.audio.play('Denied');
     return true;
   }
@@ -32842,7 +32799,8 @@ const CONFIRM_GAP = 400;   // ms between preview and confirm (UI §4.3: a double
     // the first match (UI §5.1, review E12): the tutorial sentence sits right of the lit cell, one line, until the next step
     const tu = ctx.tutorial;
     const tl = tu && tu.active && tu.step >= 3 && tu.unitId && RALLY[tu.unitId] ? t(tu.step >= 4 ? 'tutDoneShort' : 'tutWatchShort', { rally: L(RALLY[tu.unitId]) }) : '';
-    return `<div class="bb army${phone ? ' phone' : ''}"><div class="bb-army-h">${esc(t('armyHead'))}</div><div class="bb-cells">${cells.join('') || `<span class="dim">${esc(t('armyNone'))}</span>`}</div>`
+    if (!cells.length && !tl) return `<div class="bb army empty${phone ? ' phone' : ''}"><span>${esc(t('armyNone'))}</span></div>`;
+    return `<div class="bb army${phone ? ' phone' : ''}"><div class="bb-army-h">${esc(t('armyHead'))}</div><div class="bb-cells">${cells.join('')}</div>`
       + (tl ? `<div class="bb-tut">${esc(tl)}</div>` : '') + `</div>`;
   }
 
@@ -33760,7 +33718,7 @@ const { settings } = __m[74];
  function createScreens(ctx) {
   const { modals, audio } = ctx;
 
-  // ───────────────────────────── story intro (first run; replayable)
+  // The story is available from the main menu.
   function showIntro(onDone) {
     const { lines, goal } = storyLines();
     let finished = false;
@@ -33791,45 +33749,43 @@ const { settings } = __m[74];
     const faces = RACE_FACES[id].map((v, i) => `<img class="rf rf${i}" src="${portraitUrl(v)}" alt="" draggable="false">`).join('');
     return h('button.race-card.race-' + id, { type: 'button', 'data-race': id, 'aria-pressed': menuState.race === id ? 'true' : 'false',
       onclick: () => { menuState.race = id; settings.set('race', id); audio.unlock(); audio.play('Confirm', { vol: 0.6 }); renderMenu(); },
-      html: `<span class="rc-faces">${faces}</span><span class="rc-body"><span class="rc-name">${esc(L(f))}</span>`
-        + `<span class="rc-desc">${esc(L(f, 'desc'))}</span>`
-        + `<span class="rc-traits">${(getLang() === 'en' ? f.traitsEn : f.traits).map((x) => `<span class="trait-chip">${esc(x)}</span>`).join('')}</span></span>` });
+    },
+      h('span.rc-faces', { html: faces }),
+      h('span.rc-body', h('span.rc-name', L(f, 'short')), h('span.rc-desc', t('raceHint.' + id))));
   }
 
   function randomCard() {
-    return h('button.race-card.race-random', { type: 'button', 'data-race': 'random', 'aria-pressed': menuState.race === 'random' ? 'true' : 'false',
+    return h('button.race-card.race-random', { type: 'button', 'data-race': 'random', 'aria-pressed': String(menuState.race === 'random'),
       onclick: () => { menuState.race = 'random'; settings.set('race', 'random'); audio.unlock(); audio.play('Coin'); renderMenu(); },
-      html: `<span class="rc-faces"><span class="rc-q">?</span></span><span class="rc-body"><span class="rc-name">${esc(t('random'))} <b class="gold">+${RANDOM_RACE_BONUS}</b></span>`
-        + `<span class="rc-desc">${esc(t('randomDesc'))}</span></span>` });
+    }, t('random'), h('b.gold', '+' + RANDOM_RACE_BONUS + ' ' + t('gold')));
   }
 
   let menuEntry = null;
   function renderMenu() {
     if (!menuEntry) return;
     const body = menuEntry.panel.querySelector('.menu-inner');
-    const diffs = ['easy', 'normal', 'hard'].map((d) => h('button.seg' + (menuState.difficulty === d ? '.on' : ''), { type: 'button', 'aria-pressed': menuState.difficulty === d ? 'true' : 'false',
-      onclick: () => { menuState.difficulty = d; settings.set('difficulty', d); audio.unlock(); audio.play('Hover', { vol: 1.5 }); renderMenu(); } }, t('diff.' + d)));
-    const oppRace = menuState.race === 'random' ? null : menuState.race === 'elf' ? 'orc' : 'elf';
-    const langs = ['zh', 'en'].map((l) => h('button.seg.small' + (getLang() === l ? '.on' : ''), { type: 'button', onclick: () => { setLang(l); settings.set('lang', l); renderMenu(); } }, l === 'zh' ? '中文' : 'English'));
+    const prev = body.contains(document.activeElement) ? [...body.querySelectorAll('button')].indexOf(document.activeElement) : -1;
+    const diffs = ['easy', 'normal', 'hard'].map((d) => h('button.seg' + (menuState.difficulty === d ? '.on' : ''), {
+      type: 'button', 'aria-pressed': String(menuState.difficulty === d),
+      onclick: () => { menuState.difficulty = d; settings.set('difficulty', d); audio.unlock(); audio.play('Hover', { vol: 1.5 }); renderMenu(); }
+    }, t('diff.' + d)));
+    const lang = getLang() === 'en' ? 'zh' : 'en';
+    const link = (label, onclick) => h('button', { type: 'button', onclick: () => { audio.unlock(); onclick(); } }, t(label));
     clear(body,
-      h('header.menu-title', h('div.menu-crest'), h('h1', t('title')), h('div.menu-sub', t('subtitle'))),
-      h('section.menu-sec',
-        h('h2.sec-h', t('chooseRace')),
-        h('div.races', raceCard('elf'), raceCard('orc'), randomCard())),
-      h('section.menu-sec.diff',
-        h('h2.sec-h', t('difficulty')),
-        h('div.segs', diffs),
-        h('p.diff-desc', t('diffDesc.' + menuState.difficulty))),
-      h('div.menu-vs', oppRace ? t('vsLine', { name: L(FACTIONS[oppRace]) }) + ` · ${t('diff.' + menuState.difficulty)}` : `${t('random')} · ${t('diff.' + menuState.difficulty)}`),
-      h('div.menu-start', h('button.btn.primary.big.start-btn', { type: 'button', autofocus: true, onclick: () => start() },
-        h('span', { html: uiIcon('icon_flag') }), t('start'))),
+      h('header.menu-title', h('h1', t('title'))),
+      h('section.menu-sec', { role: 'group', 'aria-label': t('chooseRace') },
+        h('div.races', raceCard('elf'), raceCard('orc')), randomCard()),
+      h('div.menu-play',
+        h('div', h('section.diff',
+          h('h2.sec-h', t('difficulty')),
+          h('div.segs', { role: 'group', 'aria-label': t('difficulty') }, diffs)),
+          h('p.diff-desc', { 'aria-live': 'polite' }, t('diffDesc.' + menuState.difficulty))),
+        h('button.btn.primary.start-btn', { type: 'button', autofocus: true, onclick: start }, t('start'))),
       h('nav.menu-links',
-        h('button.btn.ghost', { type: 'button', onclick: () => { audio.unlock(); showIntro(() => {}); } }, h('span', { html: uiIcon('icon_scroll') }), t('story')),
-        h('button.btn.ghost', { type: 'button', onclick: () => { audio.unlock(); ctx.openCodex(); } }, h('span', { html: uiIcon('icon_book') }), t('codex')),
-        h('button.btn.ghost', { type: 'button', onclick: () => { audio.unlock(); showSettings(); } }, h('span', { html: svg('gear') }), t('settings')),
-        h('button.btn.ghost', { type: 'button', onclick: () => { audio.unlock(); showHelp(); } }, h('span', { html: svg('help') }), t('help'))),
-      h('div.menu-lang', h('span.lang-k', t('language')), h('div.segs', langs)),
-      h('footer.menu-foot', t('menuFoot')));
+        link('codex', () => ctx.openCodex()), link('help', () => showHelp()),
+        link('story', () => showIntro()), link('settings', () => showSettings()),
+        h('button.menu-lang', { type: 'button', lang, onclick: () => { settings.set('lang', lang); setLang(lang); } }, lang === 'en' ? 'English' : '中文')));
+    if (prev >= 0) body.querySelectorAll('button')[prev].focus({ preventScroll: true });
   }
 
   function start() {
@@ -33844,7 +33800,7 @@ const { settings } = __m[74];
 
   function showMenu() {
     if (menuEntry && modals.isOpen('menu')) { renderMenu(); return; }
-    const content = h('div.menu-screen', h('div.menu-bg'), h('div.menu-inner'));
+    const content = h('div.menu-screen', h('div.menu-inner'));
     menuEntry = modals.open('menu', content, { cls: 'screen', bare: true, closable: false, pause: true });
     renderMenu();
   }
@@ -34158,7 +34114,6 @@ const DONE_S = 3.6;                                   // the skill marker + last
     step = 1;
     stepAt = performance.now();
     view.tutorialHold = true;
-    view.tutorialCard = unitId;
     ctx.marks.set('tut', pre.map((uid) => ({ lane: 0, uid, icon: RALLY[unitId].icon || 'aura', cls: 'rally' })));
     render();
     return true;
@@ -34177,12 +34132,19 @@ const DONE_S = 3.6;                                   // the skill marker + last
     step = 0;
     pre = [];
     view.tutorialHold = false;
-    view.tutorialCard = null;
     settings.set('openingDone', true);
     ctx.marks.clear('tut');
     ctx.marks.clear('tutcell');
     lineTxt = '';
-    if (skipped) ctx.audio.play('Cancel', { vol: 0.5 });
+    if (skipped) {
+      ctx.placement.cancel();
+      ctx.inspector.close();
+      view.page = null;
+      view.tab = 'fighters';
+      ctx.audio.play('Cancel', { vol: 0.5 });
+      ctx.msg.say(t('tutSkipped'), { kind: 'tip', ms: 1600 });
+      ctx.refresh();
+    }
   }
 
   function go(to) {
@@ -34194,7 +34156,7 @@ const DONE_S = 3.6;                                   // the skill marker + last
   let lineTxt = '';
   function render() {
     const w = words();
-    lineTxt = step === 1 ? t(ctx.layout && ctx.layout.phoneLike ? 'tutPlaceShort' : 'tutPlace', w) : step === 2 ? t('tutLit', w) : step === 3 ? t('tutWatch', w) : t('tutDone', w);
+    lineTxt = step === 1 ? t('tutPlace', w) : step === 2 ? t('tutLit', w) : step === 3 ? t('tutWatch', w) : t('tutDone', w);
     if (ctx.hud) ctx.hud.invalidate();
   }
 
@@ -34224,7 +34186,6 @@ const DONE_S = 3.6;                                   // the skill marker + last
       const need = (me.combos.rallyNeed && me.combos.rallyNeed[unitId]) || 3;
       if (n >= need) {
         // the copies light up together; the battle starts on its own a moment later
-        view.tutorialCard = null;
         ctx.marks.clear('tutcell');
         ctx.marks.set('tut', copies(state).map((b) => ({ lane: 0, uid: b.uid, icon: RALLY[unitId].icon || 'aura', cls: 'rally lit' })));
         ctx.audio.synth('discover');
@@ -34253,8 +34214,13 @@ const DONE_S = 3.6;                                   // the skill marker + last
 
   return {
     start, finish, update, onEvents,
+    blocks(type, id) {
+      if (!view.tutorialHold || (step === 1 && type === 'place' && id === unitId)) return false;
+      if (step === 1) ctx.msg.say(t('tutFirst'), { kind: 'err', ms: 1600 });
+      return true;
+    },
     /** The current tutorial sentence (the intel strip / the battle bar show it), or ''. */
-    line() { return step ? lineTxt : ''; },
+    line() { return step === 1 && view.armed === unitId ? t('tutCell', words()) : step ? lineTxt : ''; },
     skipLabel: () => t('tutSkip'),
     get active() { return step > 0; },
     get step() { return step; },
@@ -34566,8 +34532,11 @@ const COLS = ['pierce', 'impact', 'magic'];
   host.addEventListener('pointercancel', () => { lp = null; });
   host.addEventListener('pointerout', (e) => { const to = e.relatedTarget; if (!to || !to.closest || !to.closest('.bk-cell')) ctx.msg.release('hover'); });
   host.addEventListener('keydown', (e) => {
-    const cell = e.target.closest && e.target.closest('.bk-cell');
-    if (cell && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); hire(cell.dataset.merc, cell); }
+    if (e.defaultPrevented || e.key !== 'Enter') return;
+    const control = e.target.closest('button, .bk-cell');
+    if (!control) return;
+    e.preventDefault();
+    if (!e.repeat) control.click(); // Preserve the nested minus button's cancel action.
   });
   host.addEventListener('pointerdown', (e) => e.stopPropagation());
 
@@ -34693,6 +34662,7 @@ const TIERS = ['lane', 'home', 'both'];
 
   // ───────────────────────────── scoreboard (a page of the bottom bar)
   function showBoard(on, pinned) {
+    if (on && view.tutorialHold) return;
     if (pinned !== undefined) boardPinned = !!pinned;
     view.boardHeld = !!on;
     ctx.refresh && ctx.refresh();
@@ -34773,6 +34743,7 @@ const TIERS = ['lane', 'home', 'both'];
     rendererChanged() { buildFrame = ''; },
     showBoard,
     toggleBoard() {
+      if (view.tutorialHold) return;
       const st = ctx.match && ctx.match.state;
       if (st && st.phase === 'battle') { view.battlePage = view.battlePage === 'score' ? null : 'score'; ctx.refresh && ctx.refresh(); return; }
       ctx.dock.openPage(view.page === 'score' ? null : 'score');
@@ -34806,9 +34777,9 @@ const { setClass } = __m[70];
 
  const TIER_SIZES = {
   //        top  intel  res  body  battle  items  tabs  start
-  wide:   { top: 48, intel: 36, res: 30, body: 178, battle: 96, items: 124, tabs: 76, start: 132, cell: 52 },
-  desk:   { top: 44, intel: 32, res: 28, body: 156, battle: 88, items: 104, tabs: 68, start: 120, cell: 40 },
-  narrow: { top: 44, intel: 32, res: 28, body: 156, battle: 88, items: 0, tabs: 68, start: 120, cell: 40 },
+  wide:   { top: 48, intel: 36, res: 40, body: 178, battle: 96, items: 124, tabs: 0, start: 132, cell: 52 },
+  desk:   { top: 44, intel: 32, res: 40, body: 156, battle: 88, items: 104, tabs: 0, start: 120, cell: 40 },
+  narrow: { top: 44, intel: 32, res: 40, body: 156, battle: 88, items: 0, tabs: 0, start: 120, cell: 40 },
   phone:  { top: 52, intel: 36, res: 44, body: 216, battle: 132, items: 0, tabs: 48, start: 0, cell: 48 },
   land:   { top: 44, intel: 0, res: 44, body: 216, battle: 140, items: 0, tabs: 48, start: 0, cell: 48, side: 360 },
 };
@@ -36025,9 +35996,14 @@ const { CARD_DROPS } = __m[3];
   const reasonOf = (r) => (isZh() ? r.reason : (r.reasonEn || r.reason));
   function cmd(c, anchor) {
     if (!ctx.match) return { ok: false };
+    if (ctx.tutorial.blocks(c.type, c.unitId)) return { ok: false, code: 'tutorial' };
     const r = ctx.match.command(0, c);
     if (!r.ok) ctx.modals.errorAt(anchor, reasonOf(r));
-    else refresh();
+    else {
+      // Lock the rally immediately, even if another input arrives before the next frame.
+      if (view.tutorialHold) ctx.tutorial.update(ctx.match.state);
+      refresh();
+    }
     return r;
   }
   /** Bring the dock, the unit details and the foot markers up to date NOW (not at the next frame): an action's result
@@ -36148,6 +36124,7 @@ const { CARD_DROPS } = __m[3];
     },
     /** Click the throne / T / the 「兵营」 tab: the throne panel replaces the recruit shelf (battle: the dock opens). */
     openThrone() {
+      if (ctx.tutorial.blocks('tab')) return;
       const st = ctx.match && ctx.match.state;
       if (st && st.phase === 'battle') { view.battlePage = view.battlePage === 'throne' ? null : 'throne'; refresh(); return; }
       ctx.inspector.close();
@@ -36222,6 +36199,7 @@ const { CARD_DROPS } = __m[3];
     showReport() { ctx.dock.openPage(view.page === 'report' ? null : 'report'); },
     select(s) {
       if (!s) { ctx.inspector.close(); refresh(); return; }
+      if (s.uid && ctx.tutorial.blocks('inspect')) return;
       const pk = ctx.cards.picking;
       if (s.uid && s.lane === 0 && pk && (pk.step === 1 || (pk.step === 2 && !pk.item && pk.uid !== s.uid)) && ctx.pick.pickTarget(s.uid)) return;
       view.page = null;
@@ -36364,17 +36342,9 @@ const { CARD_DROPS } = __m[3];
     const el = e.target.closest && e.target.closest('[data-tip]');
     if (el === tipTarget) return;
     hideTip();
-    // shop cards turn over in place after 300 ms (their back: armour multipliers, DPS, population)
-    const cardEl = e.target.closest && e.target.closest('.shop-card');
-    document.querySelectorAll('.shop-card.flip').forEach((c) => { if (c !== cardEl) c.classList.remove('flip'); });
-    if (cardEl && !view.armed) { clearTimeout(cardEl.__flipT); cardEl.__flipT = setTimeout(() => { if (cardEl.matches(':hover')) cardEl.classList.add('flip'); }, 300); }
     if (!el) return;
     tipTarget = el;
     tipTimer = setTimeout(() => showTip(el), 300);
-  });
-  document.addEventListener('pointerout', (e) => {
-    const c = e.target.closest && e.target.closest('.shop-card');
-    if (c && !(e.relatedTarget && c.contains(e.relatedTarget))) { clearTimeout(c.__flipT); c.classList.remove('flip'); }
   });
   document.addEventListener('pointerdown', (e) => {
     hideTip();
@@ -36388,7 +36358,7 @@ const { CARD_DROPS } = __m[3];
 
   // ───────────────────────────── lane view
   function setLane(i) {
-    if (!ctx.renderer || view.lane === i) return;
+    if (!ctx.renderer || view.lane === i || (i && view.tutorialHold)) return;
     view.lane = i;
     ctx.placement.cancel();
     ctx.inspector.close();
@@ -36682,8 +36652,13 @@ const { CARD_DROPS } = __m[3];
 
   // ───────────────────────────── hotkeys
   window.addEventListener('keydown', (e) => {
-    if (isTyping(e)) return;
+    if (e.defaultPrevented || isTyping(e)) return;
     const k = e.key;
+    if (e.repeat) {
+      // Block native button activation too, even if the first press moved focus.
+      if (['Enter', ' ', 'Spacebar', 'Tab'].includes(k) || ((e.ctrlKey || e.metaKey) && k.toLowerCase() === 'z')) e.preventDefault();
+      return;
+    }
     if (k === 'Escape') {
       if (ctx.modals.any()) { if (ctx.modals.closeTop()) e.preventDefault(); return; }
       // the card popup: Esc = 稍后再选; a reward card in hand (or its 装卡确认): back to the popup (ui-v3 §二 3)
@@ -36797,7 +36772,6 @@ const { CARD_DROPS } = __m[3];
       view.dockPeek = false;
       view.tab = 'fighters';
       view.hlAttack = null;
-      view.tutorialCard = null;
       view.page = null;
       view.battlePage = null;
       view.boardHeld = false;
@@ -36850,7 +36824,7 @@ const { CARD_DROPS } = __m[3];
       const st = ctx.match && ctx.match.state;
       return view.paused || ctx.modals.anyPausing() || (view.tutorialHold && !!st && st.phase === 'build');
     },
-    get speedMult() { return view.speed; },
+    get speedMult() { return ctx.match?.state.phase === 'battle' ? view.speed : 1; },
     /** UI frames run so far (tests wait on it instead of wall-clock sleeps). */
     get frames() { return uiFrames; },
   };
@@ -37590,6 +37564,7 @@ async function ready(G) {
     await clickAt(p.x, p.y);
     const lan = me().board.find((b) => b.col === 4 && b.row === 1);
     check('place (card stays armed)', !!lan && lan.unitId === lancerId && Math.round(gold0 - me().gold) === 40 && ui.view.armed === lancerId, `gold ${Math.round(gold0)}→${Math.round(me().gold)}, armed ${ui.view.armed}`);
+    check('successful placement clears the preview and any occupied-cell error', !ui.ctx.msg.has('armed') && !msgEl.textContent.includes(t('place.occupied')));
     key('Escape');
     await frames(2);
     // 3 select → the unit panel takes the content area (four blocks, below the battlefield)
@@ -37627,10 +37602,10 @@ async function ready(G) {
     for (const c of [2, 3]) { p = cellXY(G, c, 2); await clickAt(p.x, p.y); }
     const buy = card(0).querySelector('.cf-res');
     const gain = RALLY[scoutId] ? (isZh() ? RALLY[scoutId].gain : RALLY[scoutId].gainEn) : '?';
-    check('card shows the purchase result', buy.dataset.kind === 'next' && buy.textContent.includes('→') && buy.textContent.includes(gain), `"${buy.textContent}"`);
+    check('card shows the purchase result', !buy.hidden && buy.dataset.kind === 'next' && buy.textContent.includes('→') && buy.textContent.includes(gain), `"${buy.textContent}"`);
     const face = card(0);
-    check('card face: price · portrait · name · type · signature · result', !!face.querySelector('.cf-cost') && !!face.querySelector('.cf-img img') && !!face.querySelector('.cf-name b').textContent
-      && /·/.test(face.querySelector('.cf-type').textContent) && !!face.querySelector('.cf-sig').textContent && !!face.querySelector('.cf-res').textContent);
+    check('shop: one secondary line and details on demand', !!face.querySelector('.cf-cost') && !!face.querySelector('.cf-img img') && !!face.querySelector('.cf-name b').textContent
+      && face.querySelector('.cf-type').hidden && !!face.dataset.tip && !face.querySelector('.cf-counter, .cf-sig, .cf-back'));
     // aiming at a free cell lights up the two already placed (and the resource bar says the rally completes)
     p = cellXY(G, 4, 2);
     hover(p.x, p.y);
@@ -37700,6 +37675,9 @@ async function ready(G) {
     // drag fighter → the content area turns into the sell zone
     if (dl) {
       gold0 = me().gold;
+      const goldBox = center(document.querySelector('#dock .rb-goldbox'));
+      await drag(tgt.x, tgt.y, goldBox.x, goldBox.y, 12);
+      check('drag outside sell zone keeps the fighter', me().board.some(b => b.uid === dl.uid) && me().gold === gold0);
       const dockC = center(ui.dock.content);
       await drag(tgt.x, tgt.y, dockC.x, dockC.y, 12);
       check('drag → sell zone', !me().board.some((b) => b.uid === dl.uid) && Math.round(me().gold - gold0) === 40, `refund ${Math.round(me().gold - gold0)}`);
@@ -37718,11 +37696,12 @@ async function ready(G) {
     const popTxt = (document.querySelector('#dock .rb-pop b') || {}).textContent || '';
     const goldTxt = (document.querySelector('#dock .rb-gold-v') || {}).textContent || '';
     check('resource bar: gold + income + population', goldTxt === String(Math.floor(me().gold)) && popTxt === `${me().pop}/${me().popCap}` && belowStage(document.querySelector('#dock .rb')), `gold "${goldTxt}", pop "${popTxt}"`);
-    const sides = ['#topbar .side.me .sd-nums', '#topbar .side.opp .sd-nums'].map((q) => document.querySelector(q));
-    check('top bar: both sides, mirrored numbers', sides.every((x) => x && x.querySelectorAll('.sd-n').length === 3) && !!document.querySelector('#topbar .side.opp .sd-pct'));
+    const sides = [...document.querySelectorAll('#topbar .side')];
+    check('top bar: two throne bars, stats on demand', sides.length === 2 && sides.every(x => x.querySelector('.sd-pct').textContent.includes('%') && x.querySelector('.sd-who').dataset.tip && !x.querySelector('.sd-nums')));
     // 13 the tabs: 兵种 / 兵营 / 强化 (no 「选卡」 tab: the three-choice is the card popup, ui-v3 §二 4)
     const tabsVis = [...document.querySelectorAll('#dock .tab')].filter((x) => !x.hidden).length;
     check('tabs: fighters / barracks / upgrades (no 「选卡」 tab)', tabsVis === 3 && !!ui.dock.tabEl('fighters') && !!ui.dock.tabEl('barracks') && !!ui.dock.tabEl('upgrades') && !ui.dock.tabEl('pick') && !document.querySelector('#dock .tab[data-tab="pick"]'), `tabs ${tabsVis}`);
+    check('desktop: recruit tabs share the resource row, empty item cells stay hidden', ui.dock.tabEl('fighters').closest('.rb') && !document.querySelector('#dock .items').offsetWidth);
     check('start button in the bottom bar', belowStage(ui.hud.readyButton()));
     // 14 clicking your throne opens the throne panel (造兵选择) in the content area
     insp.close();
@@ -37739,7 +37718,7 @@ async function ready(G) {
     await frames(2);
     check('esc → back to the shop', ui.view.tab === 'fighters' && th.hidden && ui.dock.page === 'shop');
     // 15 intel strip (build): the next wave and what beats it; a ✔ sentence highlights the shop units that deal it
-    check('intel strip', !!document.querySelector('#intel .in-g') && !!document.querySelector('#intel .in-ctr'));
+    check('intel strip: primary enemy, one recommendation and details', !!document.querySelector('#intel .in-g') && document.querySelectorAll('#intel .in-ctr').length === 1 && !!document.querySelector('#intel .in-link'));
     const wb = document.querySelector('#intel .in-ctr[data-atk]');
     if (wb) {
       wb.click();
@@ -37759,8 +37738,16 @@ async function ready(G) {
     check('pause (on the wave plate)', ui.isPaused() && /暂停|Paused/i.test((document.querySelector('#topbar .wplate') || {}).textContent || ''));
     key('p');
     check('resume', !ui.isPaused());
-    await clickEl(document.querySelector('#topbar .spd[data-speed="2"]'));
-    check('speed 2×', ui.view.speed === 2);
+    // The user's saved speed can be any of the three values. One full cycle must restore it.
+    const speedBtn = document.querySelector('#topbar .spd-cycle');
+    const beforeSpeed = ui.view.speed;
+    const cycle = [];
+    for (let i = 0; i < 3; i++) {
+      await clickEl(speedBtn);
+      cycle.push([ui.view.speed, ui.speedMult, speedBtn.textContent]);
+    }
+    check('speed cycles through 1×, 2× and 3× without accelerating preparation',
+      cycle.every(([n, buildSpeed, label], i) => n === (beforeSpeed + i) % 3 + 1 && buildSpeed === 1 && label === n + '×'), JSON.stringify(cycle));
     key('Tab');
     await frames(2);
     check('view enemy lane (opponent block → 「返回我方」)', ui.view.lane === 1 && !!document.querySelector('#topbar .side.opp.viewing .sd-back:not([hidden])'));
@@ -37772,10 +37759,10 @@ async function ready(G) {
       await until(() => st().phase === 'battle', 60, 30);
     }
     check('early start', st().phase === 'battle', `phase ${st().phase}`);
-    // battle: the intel strip shows only the wave being fought (enemies left + throne), not the next one
+    // In combat the two health bars stay visible. Only the enemy count belongs in the intel strip.
     await frames(6);
     const lb = (document.querySelector('#intel .in-now') || {}).textContent || '';
-    check('battle intel: current wave only', lb.startsWith(t('curWave', { n: st().wave, k: '#' }).split('#')[0]) && !document.querySelector('#intel .in-g') && !!document.querySelector('#intel .in-throne'), `"${lb}"`);
+    check('battle intel: current wave only', lb.startsWith(t('curWave', { n: st().wave, k: '#' }).split('#')[0]) && !document.querySelector('#intel .in-g') && !document.querySelector('#intel .in-throne') && ui.speedMult === ui.view.speed, `"${lb}"`);
     // battle: no fighter picked = the army bar; a picked fighter = its skill cells (cooldowns), no buttons
     check('battle: army bar when nothing is picked', ui.dock.page === 'battle' && !!ui.dock.pages.battle.querySelector('.bb.army'));
     const fe = G.match.state.lanes[0].entities.find((e) => e.kind === 'fighter' && e.owner === 0 && e.alive && e.periodic && e.periodic.length);
@@ -38588,6 +38575,14 @@ async function ready(G) {
     await frames(6);
     settings.set('openingDone', false);
     const tut = ui.tutorial;
+    const freeGold = me().gold;
+    tut.start(st());
+    await frames(3);
+    await clickEl(ui.hud.readyButton());
+    check('opening: skip refunds the pair, restores the shop and keeps build active',
+      !tut.active && !me().board.length && me().gold === freeGold && !me().ready && st().phase === 'build'
+      && [...document.querySelectorAll('#dock .shop-card')].every(c => c.offsetWidth > 0));
+    settings.set('openingDone', false);
     tut.start(st());
     await frames(3);
     const tu = tut.unitId;
@@ -38595,6 +38590,8 @@ async function ready(G) {
     {
       const gl = !!glow && glow.classList.contains('tut-glow'), held = ui.isPaused(), line = !!document.querySelector('#intel .in-tut');
       const cell = !!document.querySelector('.foot-marks .fm.tutcell:not([hidden])'), fl = floatingOverStage();
+      const visible = [...document.querySelectorAll('#dock .shop-card')].filter(c => c.offsetWidth > 0);
+      check('opening: only the tutorial recruit and skip action are offered', visible.length === 1 && visible[0] === glow && ui.hud.readyButton().textContent.includes(t('tutSkipStart')));
       check('opening: two placed, third card glows, timer held, the line in the intel strip', tut.step === 1 && U(tu).length === 2 && gl && held && line && cell && fl.length === 0,
         `step ${tut.step}, ${U(tu).length} placed, glow ${gl}, held ${held}, line ${line}, cell ${cell}, floats [${fl.slice(0, 3).map(descr).join(' | ')}]`);
     }
@@ -39864,7 +39861,7 @@ function tick(render, updateUI = true) {
   }
   if (!match || !renderer) return;
   const paused = ui.isPaused();
-  const speed = testSpeed || ui.view.speed;
+  const speed = testSpeed || ui.speedMult;
   // window.__freezeSim (screenshot states): the sim holds still while the UI keeps drawing — the build countdown must
   // not run out between the first and the last size of a state
   if (!paused && dt > 0 && !window.__freezeSim) match.step(dt * speed);
@@ -39916,7 +39913,7 @@ function boot() {
   if (P.autostart || P.selftest || (P.demo && !/^(menu|intro|webgl)$/.test(P.demo))) {
     audio.unlock();
     app.startMatch({ race, difficulty, opp: P.opp, bonusGold: 0 });
-  } else if (P.demo === 'intro' || (!P.skipIntro && !settings.get('introSeen'))) {
+  } else if (P.demo === 'intro') {
     ui.screens.showIntro(() => ui.screens.showMenu());
   } else {
     ui.screens.showMenu();
